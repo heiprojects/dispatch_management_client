@@ -1,0 +1,186 @@
+import {IObservableValue, observable, runInAction} from "mobx";
+
+export type TLanguage = "ENG"
+
+export type TI18nKeys =
+    "PROJECT_TITLE"
+    | "DASHBOARD_NAVBAR"
+    | "AGENTS_NAVBAR"
+    | "PATIENTS_NAVBAR"
+    | "EVENTS_NAVBAR"
+    | "ITEMS_NAVBAR"
+    | "CANCEL"
+    | "CREATE_AGENT_MODAL_TITLE"
+    | "UPDATE_AGENT_MODAL_TITLE"
+    | "SHOW_AGENTS"
+    | "SIGN_IN_BUTTON"
+    | "GENDER_LIST_LABEL"
+    | "DATE_PICKER_LABEL"
+    | "STATION_INPUT_LABEL"
+    | "CREATE_AGENT_BUTTON"
+    | "PHONE_INPUT_LABEL"
+    | "NAME_INPUT_LABEL"
+    | "SHOW_PATIENTS"
+    | "CREATE_PATIENT_BUTTON"
+    | "CREATE_PATIENT_MODAL_TITLE"
+    | "CREATE_INSTRUMENT_BUTTON"
+    | "CREATE_INSTRUMENT_MODAL_TITLE"
+    | "QUANTITY_INPUT_LABEL"
+    | "SHOW_INSTRUMENTS"
+    | "ROWS_PER_PAGE"
+    | "NO_DATA_AVAILABLE"
+    | "EDIT_COLUMN"
+    | "DEACTIVATE_COLUMN"
+    | "DELETE_COLUMN"
+    | "UPDATE_AGENT_BUTTON"
+    | "GENDER_NONE"
+    | "GENDER_MALE"
+    | "GENDER_FEMALE"
+    | "HAPPENING_NOW"
+    | "COMPLETED_EVENTS"
+
+export type TI18nData = {
+    ENG: string;
+};
+export type TI18n = {
+    language: IObservableValue<TLanguage>;
+    LANGUAGES: { [key in TI18nKeys]: TI18nData };
+    setLanguage: (language: TLanguage) => void;
+    get: (message: TI18nKeys) => string;
+    getWithExtraData: (key: TI18nKeys, extraData: string) => string;
+};
+
+const i18n: TI18n = {
+    language: observable.box<TLanguage>("ENG"),
+    LANGUAGES: {
+        PROJECT_TITLE: {
+            ENG: "Dispatch System",
+        },
+        DASHBOARD_NAVBAR: {
+            ENG: "Dashboard",
+        },
+        AGENTS_NAVBAR: {
+            ENG: "Agents",
+        },
+        PATIENTS_NAVBAR: {
+            ENG: "Patients",
+        },
+        EVENTS_NAVBAR: {
+            ENG: "Events",
+        },
+        ITEMS_NAVBAR: {
+            ENG: "Instruments",
+        },
+        CANCEL: {
+            ENG: "Cancel"
+        },
+        CREATE_AGENT_MODAL_TITLE: {
+            ENG: "Create agents"
+        },
+        SHOW_AGENTS: {
+            ENG: "Show agents"
+        },
+        SIGN_IN_BUTTON: {
+            ENG: "Sign in"
+        },
+        GENDER_LIST_LABEL: {
+            ENG: "Gender"
+        },
+        DATE_PICKER_LABEL: {
+            ENG: "Date of Birth"
+        },
+        STATION_INPUT_LABEL: {
+            ENG: "Station"
+        },
+        QUANTITY_INPUT_LABEL: {
+            ENG: "Quantity"
+        },
+        CREATE_AGENT_BUTTON: {
+            ENG: "Create agent"
+        },
+        PHONE_INPUT_LABEL: {
+            ENG: "Phone"
+        },
+        NAME_INPUT_LABEL: {
+            ENG: "Name"
+        },
+        SHOW_PATIENTS: {
+            ENG: "Show patients"
+        },
+        CREATE_PATIENT_BUTTON: {
+            ENG: "Create patient"
+        },
+        CREATE_PATIENT_MODAL_TITLE: {
+            ENG: "Create patients"
+        },
+        CREATE_INSTRUMENT_BUTTON: {
+            ENG: "Create instrument"
+        },
+        CREATE_INSTRUMENT_MODAL_TITLE: {
+            ENG: "Create instruments"
+        },
+        SHOW_INSTRUMENTS: {
+            ENG:"Show Instruments"
+        },
+        ROWS_PER_PAGE: {
+            ENG: "Rows per page"
+        },
+        NO_DATA_AVAILABLE: {
+            ENG: "No data available"
+        },
+        EDIT_COLUMN: {
+          ENG: "Edit"
+        },
+        DEACTIVATE_COLUMN: {
+            ENG: "Deactivate"
+        },
+        DELETE_COLUMN: {
+            ENG: "Delete"
+        },
+        UPDATE_AGENT_BUTTON: {
+            ENG: "Update agent"
+        },
+        UPDATE_AGENT_MODAL_TITLE: {
+            ENG: "Update Agents"
+        },
+        GENDER_NONE: {
+            ENG: "None"
+        },
+        GENDER_MALE: {
+            ENG:"Male"
+        },
+        GENDER_FEMALE: {
+            ENG:"Female"
+        },
+        HAPPENING_NOW: {
+            ENG: "Happening now"
+        },
+        COMPLETED_EVENTS: {
+            ENG: "Completed events"
+        }
+    },
+    setLanguage(language: TLanguage) {
+        runInAction(() => {
+            this.language.set(language)
+        })
+    },
+    get(key: TI18nKeys) {
+        const language = this.language.get();
+        return this.LANGUAGES[key] === undefined ||
+        this.LANGUAGES[key][language] === undefined
+            ? key
+            : this.LANGUAGES[key][language];
+    },
+    getWithExtraData(key: TI18nKeys, extraData: string) {
+        const language = this.language.get();
+        const newMessage =
+            !this.LANGUAGES[key] || this.LANGUAGES[key][language] === undefined
+                ? key
+                : this.LANGUAGES[key][language];
+        if (newMessage.indexOf("%EXTRA_DATA%") >= 0) {
+            return newMessage.replace(`%EXTRA_DATA%`, extraData);
+        }
+        return newMessage;
+    },
+}
+export default i18n

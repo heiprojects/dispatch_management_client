@@ -1,0 +1,163 @@
+import {
+    Container,
+    Box,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    Paper,
+    TableSortLabel,
+    TablePagination,
+    IconButton
+} from '@mui/material';
+import {observer} from "mobx-react-lite";
+import React from 'react';
+import EditIcon from '@mui/icons-material/Edit';
+import BlockIcon from '@mui/icons-material/Block';
+import DeleteIcon from '@mui/icons-material/Delete';
+import i18n from "../../i18n/i18n.ts";
+
+interface Column<T> {
+    id: keyof T;
+    label: string;
+}
+
+interface CustomTableProps<T> {
+    columns: Column<T>[];
+    data: T[];
+    onRequestSort: (property: keyof T) => void;
+    order: 'asc' | 'desc';
+    orderBy: keyof T;
+    page: number;
+    rowsPerPage: number;
+    onPageChange: (event: unknown, newPage: number) => void;
+    onRowsPerPageChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    isEditable?: boolean;
+    onEditRow?: (row: T) => void;
+    isDeactivatable?: boolean;
+    onDeactivateRow?: (row: T) => void;
+    isDeletable?: boolean,
+    onDeleteRow?: (row: T) => void
+}
+
+const CustomTable = observer(<T, >({
+                                       columns,
+                                       data,
+                                       onRequestSort,
+                                       order,
+                                       orderBy,
+                                       page,
+                                       rowsPerPage,
+                                       onPageChange,
+                                       onRowsPerPageChange,
+                                       isEditable = false,
+                                       onEditRow = () => {
+                                       },
+                                       isDeactivatable = false,
+                                       onDeactivateRow = () => {
+                                       },
+                                       isDeletable = false,
+                                       onDeleteRow = () => {
+                                       },
+                                   }: CustomTableProps<T>) => {
+
+    const paginatedData = data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+
+    return (
+        <Container component="main" maxWidth="lg">
+            <Box>
+                <TableContainer component={Paper}>
+                    <Table>
+                        <TableHead>
+                            <TableRow>
+                                {columns.map((column) => (
+                                    <TableCell
+                                        key={String(column.id)}
+                                        sortDirection={orderBy === column.id ? order : false}
+                                    >
+                                        <TableSortLabel
+                                            active={orderBy === column.id}
+                                            direction={orderBy === column.id ? order : 'asc'}
+                                            onClick={() => onRequestSort(column.id as keyof T)}
+                                            aria-label={`sort by ${column.label}`}
+                                        >
+                                            {column.label}
+                                        </TableSortLabel>
+                                    </TableCell>
+                                ))}
+                                {isEditable && <TableCell>{i18n.get("EDIT_COLUMN")}</TableCell>}
+                                {isDeactivatable && <TableCell>{i18n.get("DEACTIVATE_COLUMN")}</TableCell>}
+                                {isDeletable && <TableCell>{i18n.get("DELETE_COLUMN")}</TableCell>}
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {paginatedData.length > 0 ? (
+                                paginatedData.map((row, index) => (
+                                    <TableRow key={index}>
+                                        {columns.map((column) => (
+                                            <TableCell key={String(column.id)}>
+                                                {String(row[column.id])}
+                                            </TableCell>
+                                        ))}
+                                        {isEditable && (
+                                            <TableCell>
+                                                <IconButton onClick={(event) => {
+                                                    event.preventDefault()
+                                                    onEditRow(row)
+                                                }}>
+                                                    <EditIcon/>
+                                                </IconButton>
+                                            </TableCell>
+                                        )}
+                                        {isDeactivatable && (
+                                            <TableCell>
+                                                <IconButton onClick={(event) => {
+                                                    event.preventDefault()
+                                                    onDeactivateRow(row)
+                                                }}>
+                                                    <BlockIcon/>
+                                                </IconButton>
+                                            </TableCell>
+                                        )}
+                                        {isDeletable && (
+                                            <TableCell>
+                                                <IconButton onClick={(event) => {
+                                                    event.preventDefault()
+                                                    onDeleteRow(row)
+                                                }}>
+                                                    <DeleteIcon/>
+                                                </IconButton>
+                                            </TableCell>
+                                        )}
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell
+                                        colSpan={columns.length + (isEditable ? 1 : 0) + (isDeactivatable ? 1 : 0)}
+                                        align="center">
+                                        {i18n.get("NO_DATA_AVAILABLE")}
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+                <TablePagination
+                    rowsPerPageOptions={[5, 10, 25]}
+                    component="div"
+                    count={data.length}
+                    rowsPerPage={rowsPerPage}
+                    page={page}
+                    onPageChange={onPageChange}
+                    onRowsPerPageChange={onRowsPerPageChange}
+                    labelRowsPerPage={i18n.get("ROWS_PER_PAGE")}
+                />
+            </Box>
+        </Container>
+    );
+});
+
+export default CustomTable;
