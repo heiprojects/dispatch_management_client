@@ -158,7 +158,7 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                     </Table>
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[5, 10, 25]}
+                    rowsPerPageOptions={[5, 10]}
                     component="div"
                     count={totalRows}
                     rowsPerPage={rowsPerPage}

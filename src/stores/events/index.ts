@@ -13,7 +13,7 @@ class EventsStore {
     id = observable.box<number>(-1);
     selectedAgentsIDs = observable.box<number[]>([])
     selectedPatientsIDs = observable.box<number[]>([])
-    isAIAssisted = observable.box<boolean>(false)
+    isAIAssisted = observable.box<boolean>(true)
 
     setID = (id: number) => {
         runInAction(() => {

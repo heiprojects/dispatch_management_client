@@ -5,6 +5,7 @@ export type TAgent = {
     gender: number,
     phone: string,
     station: number,
+    role: number
     date_of_birth: string,
     is_active: boolean,
     created_at: string,
@@ -24,7 +25,7 @@ export type TPatient = {
 
 export type TInstrument = {
     id: number,
-    admin_id: number,
+    admin: number,
     name: string,
     quantity: number,
     station: string,
@@ -90,6 +91,11 @@ export type TAuthObject = {
     email: string,
     token: string,
     permissions: TPermissionID[]
+}
+
+export type TRoleObject = {
+    id: number,
+    role: string
 }
 
 export type TPermissionID = 1 | 2 | 3 | 4 | 5 | 6;

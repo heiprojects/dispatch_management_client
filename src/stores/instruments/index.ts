@@ -1,5 +1,5 @@
 import memoize from "lodash/memoize";
-import {observable, runInAction} from "mobx";
+import {computed, observable, runInAction} from "mobx";
 import {TInstrument, TStationObject} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import dateHelper from "../../utils/dateHelper.ts";
@@ -8,11 +8,36 @@ import getAuthStore from "../auth";
 
 class InstrumentsStore {
     instruments = observable.box<TInstrument[]>([])
+    totalRows = observable.box<number>(0)
+    previous = observable.box<number>(0)
+    next = observable.box<number>(0)
 
+    isLoading = observable.box<boolean>(false)
+    errorMessage = observable.box<string>("")
+    isEditModalOpen = observable.box<boolean>(false)
+
+    id = observable.box<number>(-1);
     station = observable.box<TStationObject>({id: -1, name: "", location: "", is_active: true});
-    quantity = observable.box<number>(-1);
-    name = observable.box("");
+    quantity = observable.box<number>(0);
+    name = observable.box("")
 
+    isCreateInstrumentSubmitButtonEnabled = computed(() => {
+        return this.name.get().length > 0
+            && this.station.get().id > -1
+            && this.quantity.get() > 0
+    })
+
+    setIsLoading = (isLoading: boolean) => {
+        runInAction(() => {
+            this.isLoading.set(isLoading)
+        })
+    }
+
+    setTotalRows = (totalRows: number) => {
+        runInAction(() => {
+            this.totalRows.set(totalRows)
+        })
+    }
 
     setInstruments = (instruments: TInstrument[]) => {
         runInAction(() => {
@@ -58,7 +83,7 @@ class InstrumentsStore {
         if (code === "SUCCESS") {
             this.addInstrument({
                 id: -1,
-                admin_id: -1,
+                admin: -1,
                 name: this.name.get(),
                 station: this.station.get().name,
                 quantity: this.quantity.get(),
@@ -77,7 +102,7 @@ class InstrumentsStore {
             const parsedInstruments = instruments.map(instrument => {
                 return {
                     id: instrument.id ?? -1,
-                    admin_id: instrument.admin_id ?? -1,
+                    admin: instrument.admin ?? -1,
                     name: instrument.name ?? "",
                     station: instrument.station ?? "",
                     quantity: instrument.quantity ?? -1,

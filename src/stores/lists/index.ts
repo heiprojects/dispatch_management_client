@@ -1,12 +1,13 @@
 import memoize from "lodash/memoize";
 import {computed, observable, runInAction} from "mobx";
-import {TGenderObject, TStationObject} from "../../types/data.ts";
+import {TGenderObject, TStationObject, TRoleObject} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import {TListEntry} from "../../types/ui.ts";
 
 
 class ListsStore {
     genders = observable.box<TGenderObject[]>([])
+    roles = observable.box<TRoleObject[]>([])
     stations = observable.box<TStationObject[]>([])
 
     gendersList = computed(() => {
@@ -33,6 +34,18 @@ class ListsStore {
         return stationsList
     })
 
+    rolesList = computed(() => {
+        const rolesList: TListEntry<string>[] = this.roles.get().map((role) => {
+            const listEntry: TListEntry<string> = {
+                id: role.id,
+                label: role.role,
+                value: role.role
+            }
+            return listEntry
+        })
+        return rolesList
+    })
+
     setGenders = (genders: TGenderObject[]) => {
         runInAction(() => {
             this.genders.set(genders)
@@ -42,6 +55,12 @@ class ListsStore {
     setStations = (stations: TStationObject[]) => {
         runInAction(() => {
             this.stations.set(stations)
+        })
+    }
+
+    setRoles = (roles: TRoleObject[]) => {
+        runInAction(() => {
+            this.roles.set(roles)
         })
     }
 
@@ -59,10 +78,15 @@ class ListsStore {
         }
     }
 
+    getRoleObject = (id: number): TRoleObject => {
+        return this.roles.get().find(roleObject => roleObject.id === id) ?? {id: -1, role: ""}
+    }
+
     initLists = async () => {
         await Promise.all([
             this.getGenders(),
-            this.getStations()
+            this.getStations(),
+            this.getRoles()
         ])
     }
 
@@ -78,6 +102,22 @@ class ListsStore {
                 }
             )
             this.setGenders(parsedGenders)
+        }
+    }
+
+    getRoles = async () => {
+        const result = await apiAdapter.getRoles()
+        if (result.status === "SUCCESS") {
+            const roles = result.data?.results ?? []
+            const parsedRoles = roles.map((role) => {
+                    return {
+                        id: role.id ?? -1,
+                        role: role.role ?? "",
+                    }
+                }
+            )
+            console.log("parsedRoles", parsedRoles)
+            this.setRoles(parsedRoles)
         }
     }
 

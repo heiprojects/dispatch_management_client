@@ -6,6 +6,7 @@ export const AGENTS_TABLE_COLUMNS: Array<{ id: keyof TAgent, label: string }> = 
     {id: 'name', label: 'Name'},
     {id: 'phone', label: 'Phone'},
     {id: 'station', label: 'Address'},
+    {id: 'role', label: "Role"},
     {id: 'gender', label: 'Gender'},
     {id: 'admin', label: 'Admin ID'},
     {id: 'is_active', label: 'Is Active'},
@@ -30,7 +31,7 @@ export const INSTRUMENTS_TABLE_COLUMNS: Array<{ id: keyof TInstrument, label: st
     {id: 'name', label: 'Name'},
     {id: 'station', label: 'station'},
     {id: 'quantity', label: 'quantity'},
-    {id: 'admin_id', label: 'Admin ID'},
+    {id: 'admin', label: 'Admin ID'},
     {id: 'created_at', label: 'Created On'},
     {id: 'updated_at', label: 'Updated On'},
 ]

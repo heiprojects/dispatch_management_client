@@ -178,6 +178,7 @@ class AgentsStore {
                     gender: agent.gender ?? "",
                     phone: agent.phone ?? "",
                     station: agent.station ?? "",
+                    role: agent.role ?? -1,
                     date_of_birth: agent.date_of_birth ?? "",
                     is_active: agent.is_active ?? true,
                     created_at: dateHelper.getFormattedDate(new Date(agent.created_at)) ?? "",

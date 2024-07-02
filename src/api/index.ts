@@ -5,6 +5,7 @@ import instrumentsAPIAdapter from "./controllers/instruments.ts";
 import eventsAPIAdapter from "./controllers/events.ts";
 import stationsAPIAdapter from "./controllers/station.ts";
 import gendersAPIAdapter from "./controllers/genders.ts";
+import rolesAPIAdapter from "./controllers/roles.ts";
 
 const apiAdapter = {
     ...agentsAPIAdapter,
@@ -13,6 +14,7 @@ const apiAdapter = {
     ...instrumentsAPIAdapter,
     ...eventsAPIAdapter,
     ...stationsAPIAdapter,
-    ...gendersAPIAdapter
+    ...gendersAPIAdapter,
+    ...rolesAPIAdapter
 }
 export default apiAdapter

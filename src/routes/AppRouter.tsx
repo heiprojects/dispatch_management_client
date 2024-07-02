@@ -16,7 +16,7 @@ const AppRouter = () => {
     React.useEffect(() => {
         getNavigationStore().setNavigator(navigator)
         getListsStore().initLists()
-    }, [navigator])
+    }, [])
 
     return <Routes>
         <Route path="/" element={<LoginRoute/>}/>
