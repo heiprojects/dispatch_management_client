@@ -3,6 +3,7 @@ import {styled} from '@mui/system';
 import {NAVBAR_ENTRIES} from "../../../constants/navigation.ts";
 import {Link, useLocation} from 'react-router-dom';
 import i18n from "../../i18n/i18n.ts";
+import getNavigationStore from "../../../stores/navigation";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 //@ts-ignore
@@ -22,10 +23,23 @@ const Navbar = () => {
 
                 {isInLoginPage ? null : <Toolbar>
                     <Box>
-                        <Tabs>
+                        <Tabs
+                            value={getNavigationStore().selectedTab.get()}
+                            onChange={(_, newValue) => {
+                                getNavigationStore().setSelectedTab(newValue)
+                            }}
+                            sx={{
+                                '& .Mui-selected': {
+                                    color: "text.secondary", // Change this to your desired color,
+                                    textDecoration: "underline"
+                                },
+                            }}
+                        >
                             {NAVBAR_ENTRIES.map((entry) => {
                                 return (
-                                    <Tab key={entry.link} label={i18n.get(entry.title)} component={Link} to={entry.link}/>
+                                    <Tab key={entry.link} label={i18n.get(entry.title)}
+                                         component={Link}
+                                         to={entry.link}/>
                                 )
                             })}
                         </Tabs>

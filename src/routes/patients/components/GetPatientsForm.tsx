@@ -11,7 +11,7 @@ const GetPatientsForm = ComponentThemeWrapper(() => {
         variant="contained"
         color="primary"
         size={'large'}
-        onClick={() => getPatientsStore().getPatients()}
+        onClick={() => getPatientsStore().getPatients(1)}
         sx={{mt: 2, mb: 2}}
     >
         {i18n.get('SHOW_PATIENTS')}

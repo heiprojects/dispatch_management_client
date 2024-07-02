@@ -1,24 +1,27 @@
-import {TInstrument} from "../../types/data.ts";
+import {apiRequest, CustomApiPostResponse} from "../utils/fetch.ts";
+import {TCreateInstrumentRequest, TGetInstrumentsResponse} from "../../types/server.ts";
 
 
 const instrumentsAPIAdapter = {
-    async createInstrument(formData: object) {
-        console.log("formData", formData)
-        return {code: "SUCCESS", data: {}}
-
+    async createInstrument({instrument}:{instrument: TCreateInstrumentRequest}) {
+        return apiRequest<TGetInstrumentsResponse>({method: "POST", data: instrument, path: "instrument/", type: "PRIVATE"})
     },
-    async getInstruments(filters: object): Promise<{ code: "SUCCESS" | "ERROR", data: TInstrument[] }> {
-        console.log("getInstruments", filters)
-        return {
-            code: "SUCCESS", data: []
-        }
+    async getInstruments(): Promise<CustomApiPostResponse<TGetInstrumentsResponse>> {
+        return apiRequest<TGetInstrumentsResponse>({method: "GET", data: {}, path: "instrument/", type: "PRIVATE"})
     },
-    async deleteInstrument({id}:{id: number}) {
-        console.log("deleteInstrument", id)
-        return {
-            code: "SUCCESS", data: {}
-        }
-    }
+    async updateInstrument({instrumentID, instrument}:{instrumentID: number, instrument: TCreateInstrumentRequest}){
+        return apiRequest<TGetInstrumentsResponse>({method: "PATCH", data: instrument, path: `instrument/${instrumentID}/`, type: "PRIVATE"})
+    },
+    async deleteInstrument({
+                              id,
+                          }: { id: number }): Promise<CustomApiPostResponse<object>> {
+        return apiRequest<object>({
+            method: "POST",
+            data: {id},
+            path: `instrument/${id}/delete/`,
+            type: "PRIVATE"
+        })
+    },
 }
 export default instrumentsAPIAdapter
 

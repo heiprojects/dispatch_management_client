@@ -36,6 +36,7 @@ const InstrumentTable = ComponentThemeWrapper(() => {
             onRequestSort={handleRequestSort}
             order={order}
             orderBy={orderBy}
+            totalRows={0}
             page={page}
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}

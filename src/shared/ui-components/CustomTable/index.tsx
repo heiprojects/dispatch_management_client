@@ -24,12 +24,23 @@ interface Column<T> {
     label: string;
 }
 
-interface CustomTableProps<T> {
+interface TWithIsActive {
+    is_active: boolean;
+}
+
+interface TWithIsDeleted {
+    is_deleted: boolean;
+}
+
+type TWithIsActiveOrDeleted = TWithIsActive | TWithIsDeleted;
+
+interface CustomTableProps<T extends TWithIsActiveOrDeleted> {
     columns: Column<T>[];
     data: T[];
     onRequestSort: (property: keyof T) => void;
     order: 'asc' | 'desc';
     orderBy: keyof T;
+    totalRows: number;
     page: number;
     rowsPerPage: number;
     onPageChange: (event: unknown, newPage: number) => void;
@@ -42,31 +53,31 @@ interface CustomTableProps<T> {
     onDeleteRow?: (row: T) => void
 }
 
-const CustomTable = observer(<T, >({
-                                       columns,
-                                       data,
-                                       onRequestSort,
-                                       order,
-                                       orderBy,
-                                       page,
-                                       rowsPerPage,
-                                       onPageChange,
-                                       onRowsPerPageChange,
-                                       isEditable = false,
-                                       onEditRow = () => {
-                                       },
-                                       isDeactivatable = false,
-                                       onDeactivateRow = () => {
-                                       },
-                                       isDeletable = false,
-                                       onDeleteRow = () => {
-                                       },
-                                   }: CustomTableProps<T>) => {
-
+const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
+                                                                      columns,
+                                                                      data,
+                                                                      onRequestSort,
+                                                                      order,
+                                                                      orderBy,
+                                                                      totalRows,
+                                                                      page,
+                                                                      rowsPerPage,
+                                                                      onPageChange,
+                                                                      onRowsPerPageChange,
+                                                                      isEditable = false,
+                                                                      onEditRow = () => {
+                                                                      },
+                                                                      isDeactivatable = false,
+                                                                      onDeactivateRow = () => {
+                                                                      },
+                                                                      isDeletable = false,
+                                                                      onDeleteRow = () => {
+                                                                      },
+                                                                  }: CustomTableProps<T>) => {
     const paginatedData = data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
 
     return (
-        <Container component="main" maxWidth="lg">
+        <Container component="main" maxWidth={false}>
             <Box>
                 <TableContainer component={Paper}>
                     <Table>
@@ -95,6 +106,7 @@ const CustomTable = observer(<T, >({
                         <TableBody>
                             {paginatedData.length > 0 ? (
                                 paginatedData.map((row, index) => (
+
                                     <TableRow key={index}>
                                         {columns.map((column) => (
                                             <TableCell key={String(column.id)}>
@@ -111,17 +123,17 @@ const CustomTable = observer(<T, >({
                                                 </IconButton>
                                             </TableCell>
                                         )}
-                                        {isDeactivatable && (
+                                        {isDeactivatable && 'is_active' in row ? (
                                             <TableCell>
                                                 <IconButton onClick={(event) => {
                                                     event.preventDefault()
                                                     onDeactivateRow(row)
                                                 }}>
-                                                    <BlockIcon/>
+                                                    <BlockIcon color={row.is_active ? "error" : "success"}/>
                                                 </IconButton>
                                             </TableCell>
-                                        )}
-                                        {isDeletable && (
+                                        ) : null}
+                                        {isDeletable ? (
                                             <TableCell>
                                                 <IconButton onClick={(event) => {
                                                     event.preventDefault()
@@ -130,7 +142,7 @@ const CustomTable = observer(<T, >({
                                                     <DeleteIcon/>
                                                 </IconButton>
                                             </TableCell>
-                                        )}
+                                        ) : null}
                                     </TableRow>
                                 ))
                             ) : (
@@ -148,7 +160,7 @@ const CustomTable = observer(<T, >({
                 <TablePagination
                     rowsPerPageOptions={[5, 10, 25]}
                     component="div"
-                    count={data.length}
+                    count={totalRows}
                     rowsPerPage={rowsPerPage}
                     page={page}
                     onPageChange={onPageChange}

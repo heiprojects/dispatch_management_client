@@ -3,25 +3,29 @@ import i18n, {TI18nKeys} from "../../i18n/i18n.ts";
 import {TListEntry} from "../../../types/ui.ts";
 import {observer} from "mobx-react-lite";
 
-const ListPicker = <T,>(props: {
+const ListPicker = <T, >(props: {
     label: TI18nKeys
     items: TListEntry<T>[],
-    selectedItem: TListEntry<T>,
-    onChange: (selectedItem: TListEntry<T>) => void
+    selectedItemID: number,
+    onChange: (selectedItemID: number) => void
 }) => {
-    const { label, items, selectedItem, onChange} = props;
+    const {label, items, selectedItemID, onChange} = props;
 
     const handleChange = (event: SelectChangeEvent<number>) => {
         const selectedItem = items.find(item => item.id === event.target.value);
         if (selectedItem) {
-            onChange(selectedItem);
+            onChange(selectedItem.id);
         }
     };
 
+    const selectedItem = items.find(item => item.id === selectedItemID) ?? {id: -1, value: "", label: ""}
+
     return (
-        <FormControl style={{verticalAlign: "center"}} fullWidth>
+        <FormControl
+            sx={{marginTop: 2, marginBottom: 2}}
+            fullWidth>
             <InputLabel
-                id="list-picker-label" color={"secondary"} >{i18n.get(label)}</InputLabel>
+                id="list-picker-label" color={"secondary"}>{i18n.get(label)}</InputLabel>
             <Select
                 labelId="list-picker-label"
                 value={selectedItem.id || ''}

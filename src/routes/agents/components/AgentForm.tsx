@@ -5,12 +5,11 @@ import {
 } from '@mui/material';
 import getAgentsStore from "../../../stores/agents";
 import CustomListPicker from "../../../shared/ui-components/CustomListPicker";
-import {GENDER_LIST} from "../../../constants/lists.ts";
-import {TGender} from "../../../types/data.ts";
 import {observer} from "mobx-react-lite";
 import DatePickerComponent from "../../../shared/ui-components/CustomDatePicker";
 import CustomTextInput from "../../../shared/ui-components/CustomTextInput";
 import i18n, {TI18nKeys} from "../../../shared/i18n/i18n.ts";
+import getListsStore from "../../../stores/lists";
 
 const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
     actionLabel: TI18nKeys,
@@ -47,20 +46,23 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                     />
                 </Grid>
                 <Grid item xs={4}>
-                    <CustomTextInput
+                    <CustomListPicker
                         label={"STATION_INPUT_LABEL"}
-                        value={getAgentsStore().station.get()}
-                        onChange={(e) => {
-                            getAgentsStore().setStation(e.target.value)
+                        items={getListsStore().stationsList.get()}
+                        selectedItemID={getAgentsStore().station.get().id}
+                        onChange={(selectedItemID) => {
+                            const stationObject = getListsStore().getStationObject(selectedItemID)
+                            getAgentsStore().setStation(stationObject)
                         }}/>
                 </Grid>
                 <Grid item xs={4}>
-                    <CustomListPicker<TGender>
+                    <CustomListPicker<string>
                         label={"GENDER_LIST_LABEL"}
-                        items={GENDER_LIST}
-                        selectedItem={getAgentsStore().gender.get()}
-                        onChange={(selectedItem) => {
-                            getAgentsStore().setGender(selectedItem)
+                        items={getListsStore().gendersList.get()}
+                        selectedItemID={getAgentsStore().gender.get().id}
+                        onChange={(selectedItemID) => {
+                            const genderObject = getListsStore().getGenderObject(selectedItemID)
+                            getAgentsStore().setGender(genderObject)
                         }}
                     />
                 </Grid>
@@ -74,11 +76,11 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                     />
                 </Grid>
             </Grid>
-            {/*{error && <Typography color="error">{error}</Typography>}*/}
             <Button
                 type="submit"
                 variant="contained"
                 color="primary"
+                disabled={!getAgentsStore().isCreateAgentSubmitButtonEnabled.get()}
                 sx={{mt: 3, mb: 2}}
             >
                 {i18n.get(actionLabel)}

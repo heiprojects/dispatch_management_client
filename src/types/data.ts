@@ -1,21 +1,23 @@
 export type TAgent = {
     id: number,
-    admin_id: number,
+    admin: number,
     name: string,
-    gender: TGender,
+    gender: number,
     phone: string,
-    station: string,
+    station: number,
     date_of_birth: string,
     is_active: boolean,
-    created_on: string,
+    created_at: string,
+    updated_at: string,
 }
 
 export type TPatient = {
     id: number,
-    admin_id: number,
+    admin: number,
     name: string,
     date_of_birth: string,
     location: string,
+    is_active: boolean,
     created_at: string,
     updated_at: string,
 }
@@ -32,7 +34,7 @@ export type TInstrument = {
 }
 
 export type TEvent = {
-    id: string,
+    id: number
     admin_id: number,
     patient: TPatient,
     agents: TAgent[],
@@ -46,16 +48,19 @@ export type TEvent = {
 
 export type TAdmin = {
     id: number,
-    name: string,
-    email: string,
-    role: TRole,
-    station: TStation,
+    username: string,
+    password: string,
+    role: number,
+    station: number,
     is_active: boolean,
     created_at: string,
     updated_at: string,
 }
 
-export type TRole = string
+export type TRole = {
+    id: number,
+    role: string
+}
 
 export type TStation = {
     id: string,
@@ -68,7 +73,18 @@ export type TEventCategory = string
 
 export type TEventStatus = string
 
-export type TGender = "m" | "f" | ""
+
+export type TGenderObject = {
+    "id": number,
+    "gender": string
+}
+
+export type TStationObject = {
+    "id": number,
+    "name": string,
+    "location": string,
+    "is_active": true
+}
 
 export type TAuthObject = {
     email: string,

@@ -12,6 +12,7 @@ const PatientTable = ComponentThemeWrapper(() => {
     const [rowsPerPage, setRowsPerPage] = useState(10);
 
 
+
     const handleRequestSort = (property: keyof TPatient) => {
         const isAsc = orderBy === property && order === 'asc';
         setOrder(isAsc ? 'desc' : 'asc');
@@ -19,6 +20,13 @@ const PatientTable = ComponentThemeWrapper(() => {
     };
 
     const handlePageChange = (_: unknown, newPage: number) => {
+        if(newPage >= page){
+            if ((newPage + 1) * rowsPerPage >= patients.length && patients.length < totalRows) {
+                getPatientsStore().loadMore();
+            }
+        }else {
+            // action needed when navigating to previous
+        }
         setPage(newPage);
     };
 
@@ -28,6 +36,7 @@ const PatientTable = ComponentThemeWrapper(() => {
     };
 
     const patients = getPatientsStore().patients.get()
+    const totalRows = getPatientsStore().totalRows.get()
 
     return (
         <CustomTable<TPatient>
@@ -36,6 +45,7 @@ const PatientTable = ComponentThemeWrapper(() => {
             onRequestSort={handleRequestSort}
             order={order}
             orderBy={orderBy}
+            totalRows={getPatientsStore().totalRows.get()}
             page={page}
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}
@@ -44,9 +54,9 @@ const PatientTable = ComponentThemeWrapper(() => {
             onEditRow={(row: TPatient) => {
                 getPatientsStore().showEditPatientModal(row)
             }}
-            isDeletable={true}
-            onDeleteRow={(row:TPatient) => {
-                getPatientsStore().deletePatient(row.id)
+            isDeactivatable={true}
+            onDeactivateRow={(row:TPatient) => {
+                getPatientsStore().changePatientStatus(row)
             }}
         />
     );

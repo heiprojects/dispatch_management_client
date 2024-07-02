@@ -5,7 +5,7 @@ export const authApiAdapter = {
     async signIn({email, password}: { email: string, password: string }): Promise<TSignInResponse> {
         console.log("email", email, "password", password)
         return {
-            data: {token: "TOKEN"}, status: "SUCCESS"
+            data: {admin_id: 1, token: "TOKEN"}, status: "SUCCESS"
         }
     }
 }

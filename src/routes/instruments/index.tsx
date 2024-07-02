@@ -1,11 +1,11 @@
 import {ComponentThemeWrapper} from "../../shared/theme";
 import {useState} from "react";
-import {Box, Fab, Typography} from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
+import {Box, Typography} from "@mui/material";
 import CustomModal from "../../shared/ui-components/CustomModal";
 import GetInstrumentsForm from "./components/GetInstrumentsForm.tsx";
 import InstrumentTable from "./components/InstrumentsTable.tsx";
 import CreateInstrumentForm from "./components/CreateInstrumentForm.tsx";
+import FloatingAddButton from "../../shared/ui-components/FloatingAddButton";
 
 const InstrumentsRoute= ComponentThemeWrapper(() => {
     const [open, setOpen] = useState(false);
@@ -29,14 +29,7 @@ const InstrumentsRoute= ComponentThemeWrapper(() => {
             <Box sx={{width: '100%', mt: 4}}>
                 <InstrumentTable/>
             </Box>
-            <Fab
-                color="primary"
-                aria-label="add"
-                onClick={handleClickOpen}
-                sx={{position: 'fixed', bottom: 16, right: 16}}
-            >
-                <AddIcon/>
-            </Fab>
+            <FloatingAddButton onClick={handleClickOpen}/>
             <CustomModal content={
                 <CreateInstrumentForm handleClose={handleClose}/>
             } modalTitle={"CREATE_INSTRUMENT_MODAL_TITLE"} handleClose={handleClose} isOpen={open}

@@ -17,6 +17,7 @@ export type TI18nKeys =
     | "GENDER_LIST_LABEL"
     | "DATE_PICKER_LABEL"
     | "STATION_INPUT_LABEL"
+    | "LOCATION_INPUT_LABEL"
     | "CREATE_AGENT_BUTTON"
     | "PHONE_INPUT_LABEL"
     | "NAME_INPUT_LABEL"
@@ -38,6 +39,14 @@ export type TI18nKeys =
     | "GENDER_FEMALE"
     | "HAPPENING_NOW"
     | "COMPLETED_EVENTS"
+    | "EVENT_MANAGEMENT"
+    | "CREATE_EVENT_MODAL_TITLE"
+    | "UPDATE_EVENT_MODAL_TITLE"
+    | "SHOW_EVENTS"
+    | "UPDATE_EVENT_BUTTON"
+    | "CREATE_EVENT_BUTTON"
+    | "UPDATE_PATIENT_MODAL_TITLE"
+    | "UPDATE_PATIENT_BUTTON"
 
 export type TI18nData = {
     ENG: string;
@@ -92,6 +101,9 @@ const i18n: TI18n = {
         STATION_INPUT_LABEL: {
             ENG: "Station"
         },
+        LOCATION_INPUT_LABEL: {
+            ENG: "Location"
+        },
         QUANTITY_INPUT_LABEL: {
             ENG: "Quantity"
         },
@@ -113,6 +125,12 @@ const i18n: TI18n = {
         CREATE_PATIENT_MODAL_TITLE: {
             ENG: "Create patients"
         },
+        UPDATE_PATIENT_MODAL_TITLE: {
+            ENG: "Update patients"
+        },
+        UPDATE_PATIENT_BUTTON: {
+            ENG: "Update Patient"
+        },
         CREATE_INSTRUMENT_BUTTON: {
             ENG: "Create instrument"
         },
@@ -120,7 +138,7 @@ const i18n: TI18n = {
             ENG: "Create instruments"
         },
         SHOW_INSTRUMENTS: {
-            ENG:"Show Instruments"
+            ENG: "Show Instruments"
         },
         ROWS_PER_PAGE: {
             ENG: "Rows per page"
@@ -129,7 +147,7 @@ const i18n: TI18n = {
             ENG: "No data available"
         },
         EDIT_COLUMN: {
-          ENG: "Edit"
+            ENG: "Edit"
         },
         DEACTIVATE_COLUMN: {
             ENG: "Deactivate"
@@ -147,16 +165,34 @@ const i18n: TI18n = {
             ENG: "None"
         },
         GENDER_MALE: {
-            ENG:"Male"
+            ENG: "Male"
         },
         GENDER_FEMALE: {
-            ENG:"Female"
+            ENG: "Female"
         },
         HAPPENING_NOW: {
             ENG: "Happening now"
         },
         COMPLETED_EVENTS: {
             ENG: "Completed events"
+        },
+        EVENT_MANAGEMENT: {
+            ENG: "Event Management"
+        },
+        CREATE_EVENT_MODAL_TITLE: {
+            ENG: "Create Events"
+        },
+        UPDATE_EVENT_MODAL_TITLE: {
+            ENG: "Update Events"
+        },
+        SHOW_EVENTS: {
+            ENG: "Get Events"
+        },
+        UPDATE_EVENT_BUTTON: {
+            ENG: "Update Event"
+        },
+        CREATE_EVENT_BUTTON: {
+            ENG: "Create Event"
         }
     },
     setLanguage(language: TLanguage) {

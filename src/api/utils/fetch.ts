@@ -1,6 +1,5 @@
 import axios from 'axios';
 import config from '../../config/index';
-import getAuthStore from '../../stores/auth';
 
 export type CustomError = {
     errorCode: string;
@@ -20,40 +19,41 @@ export const apiRequest = async <T>({
                                         data,
                                         type
                                     }: {
-    method: 'POST' | 'GET';
+    method: 'POST' | 'GET' | "PATCH"
     path: string;
     data: unknown;
     type: 'PUBLIC' | 'PRIVATE';
 }): Promise<CustomApiPostResponse<T>> => {
+    console.log("API REQUEST", "method", method, "path", path, "data", data)
     try {
         const publicHeaders: { [key: string]: string } = {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
         };
         const privateHeaders: { [key: string]: string } = {
             ...publicHeaders,
-            'token': '',
-            'adminID': `${getAuthStore().admin.get().id}`
+            // 'adminID': `${getAuthStore().admin.get().id}`
         };
 
         const headers = type === 'PRIVATE' ? privateHeaders : publicHeaders;
 
-        const response = await axios({
+        const response = await axios<T>({
             url: `${config.API_URL}${path}`,
             method,
             headers,
             data
         });
 
-        const serverData = response.data ?? {};
-        const serverStatusDefined = serverData.status ?? 'SUCCESS';
-        const errorCode = serverData.errorCode ?? '';
-        const errorMessage = serverData.errorMessage ?? '';
-        const errorNumber = serverData.errorNumber ?? 0;
+        const serverData = response.data ?? {} as T;
+        console.log("serverData", serverData)
+        const serverStatusCodeDefined = response.status ?? 404;
+        const serverStatus = serverStatusCodeDefined >= 200 && serverStatusCodeDefined < 300 ? 'SUCCESS' : 'ERROR';
+        const errorCode = '';
+        const errorMessage = '';
+        const errorNumber = 0;
 
         return {
-            data: serverData.data,
-            status: serverStatusDefined,
+            data: serverData,
+            status: serverStatus,
             error: {
                 errorMessage,
                 errorNumber,
@@ -61,6 +61,7 @@ export const apiRequest = async <T>({
             }
         };
     } catch (err) {
+        console.error("err", err)
         const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
         return {
             data: undefined,

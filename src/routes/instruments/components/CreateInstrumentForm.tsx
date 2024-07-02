@@ -7,6 +7,8 @@ import getInstrumentsStore from "../../../stores/instruments";
 import {observer} from "mobx-react-lite";
 import CustomTextInput from "../../../shared/ui-components/CustomTextInput";
 import i18n from "../../../shared/i18n/i18n.ts";
+import CustomListPicker from "../../../shared/ui-components/CustomListPicker";
+import getListsStore from "../../../stores/lists";
 
 const InstrumentForm = observer(({handleClose}: { handleClose: () => void }) => {
     return (
@@ -29,11 +31,13 @@ const InstrumentForm = observer(({handleClose}: { handleClose: () => void }) => 
                     />
                 </Grid>
                 <Grid item xs={4}>
-                    <CustomTextInput
+                    <CustomListPicker
                         label={"STATION_INPUT_LABEL"}
-                        value={getInstrumentsStore().station.get()}
-                        onChange={(e) => {
-                            getInstrumentsStore().setLocation(e.target.value)
+                        items={getListsStore().stationsList.get()}
+                        selectedItemID={getInstrumentsStore().station.get().id}
+                        onChange={(selectedItemID) => {
+                            const stationObject = getListsStore().getStationObject(selectedItemID)
+                            getInstrumentsStore().setStation(stationObject)
                         }}/>
                 </Grid>
                 <Grid item xs={4}>

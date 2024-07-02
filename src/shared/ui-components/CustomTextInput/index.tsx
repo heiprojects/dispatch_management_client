@@ -21,6 +21,7 @@ const CustomTextInput = ComponentThemeWrapper<TCustomTextInputProps>((props) => 
         type={type}
         value={value}
         onChange={onChange}
+        defaultValue={""}
     />
 })
 export default CustomTextInput

@@ -11,7 +11,6 @@ const AgentTable = ComponentThemeWrapper(() => {
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
 
-
     const handleRequestSort = (property: keyof TAgent) => {
         const isAsc = orderBy === property && order === 'asc';
         setOrder(isAsc ? 'desc' : 'asc');
@@ -19,6 +18,13 @@ const AgentTable = ComponentThemeWrapper(() => {
     };
 
     const handlePageChange = (_: unknown, newPage: number) => {
+        if(newPage >= page){
+            if ((newPage + 1) * rowsPerPage >= agents.length && agents.length < totalRows) {
+                getAgentsStore().loadMore();
+            }
+        }else {
+            // action needed when navigating to previous
+        }
         setPage(newPage);
     };
 
@@ -28,6 +34,7 @@ const AgentTable = ComponentThemeWrapper(() => {
     };
 
     const agents = getAgentsStore().agents.get()
+    const totalRows = getAgentsStore().totalRows.get()
 
     return (
         <CustomTable<TAgent>
@@ -36,6 +43,7 @@ const AgentTable = ComponentThemeWrapper(() => {
             onRequestSort={handleRequestSort}
             order={order}
             orderBy={orderBy}
+            totalRows={totalRows}
             page={page}
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}
@@ -46,7 +54,7 @@ const AgentTable = ComponentThemeWrapper(() => {
             }}
             isDeactivatable={true}
             onDeactivateRow={(row: TAgent) => {
-                getAgentsStore().deactivateAgent(row)
+                getAgentsStore().changeAgentStatus(row)
             }}
         />
     );

@@ -1,53 +1,63 @@
 import {TAgent} from "../../types/data.ts";
 import {apiRequest, CustomApiPostResponse} from "../utils/fetch.ts";
+import {TCreateAgentRequest, TGetAgentsResponse, TUpdateAgentRequest} from "../../types/server.ts";
 
 
 const agentsAPIAdapter = {
-    async createAgent(formData: object) {
-        console.log("formData", formData)
-        return {code: "SUCCESS", data: {}}
-
+    async createAgent({
+                          name,
+                          gender,
+                          station,
+                          phone,
+                          date_of_birth,
+                          admin,
+                          is_active
+                      }: TCreateAgentRequest): Promise<CustomApiPostResponse<TAgent>> {
+        return apiRequest<TAgent>({
+            method: "POST",
+            data: {admin, name, gender, station, phone, date_of_birth, is_active},
+            path: `agents/`,
+            type: "PRIVATE"
+        })
     },
-    async getAgents(): Promise<CustomApiPostResponse<TAgent[]>> {
-        const data = apiRequest<TAgent[]>({method: "GET", data: {}, path: "agents/", type: "PRIVATE"})
-        console.log("DATA", data)
-        return data
-        // return {
-        //     code: "SUCCESS", data: [{
-        //         id: 1,
-        //         name: 'John Doe 1',
-        //         phone: '1234567890',
-        //         station: '123 Street',
-        //         is_active: true,
-        //         created_on: dateHelper.getCurrentDate(),
-        //         date_of_birth: dateHelper.getCurrentDate(),
-        //         gender: "m",
-        //         admin_id: 1
-        //     },
-        //         {
-        //             id: 2,
-        //             name: 'John Doe 2',
-        //             phone: '1234567890',
-        //             station: '123 Street',
-        //             is_active: true,
-        //             created_on: dateHelper.getCurrentDate(),
-        //             date_of_birth: dateHelper.getCurrentDate(),
-        //             gender: "m",
-        //             admin_id: 1
-        //         },
-        //         {
-        //             id: 3,
-        //             name: 'John Doe 3',
-        //             phone: '1234567890',
-        //             station: '123 Street',
-        //             is_active: true,
-        //             created_on: dateHelper.getCurrentDate(),
-        //             date_of_birth: dateHelper.getCurrentDate(),
-        //             gender: "m",
-        //             admin_id: 1
-        //         }]
-        // }
-    }
+    async getAgents(pageNumber: number): Promise<CustomApiPostResponse<TGetAgentsResponse>> {
+        return apiRequest<TGetAgentsResponse>({method: "GET", data: {}, path: `agents/?page=${pageNumber}`, type: "PRIVATE"})
+    },
+    async updateAgent({
+                          id,
+                          name,
+                          gender,
+                          station,
+                          phone,
+                          date_of_birth
+                      }: TUpdateAgentRequest): Promise<CustomApiPostResponse<TAgent>> {
+        return apiRequest<TAgent>({
+            method: "PATCH",
+            data: {id, name, gender, station, phone, date_of_birth},
+            path: `agents/${id}/`,
+            type: "PRIVATE"
+        })
+    },
+    async deactivateAgent({
+                              id,
+                          }: { id: number }): Promise<CustomApiPostResponse<object>> {
+        return apiRequest<TAgent>({
+            method: "POST",
+            data: {id},
+            path: `agents/${id}/deactivate/`,
+            type: "PRIVATE"
+        })
+    },
+    async activateAgent({
+                            id,
+                        }: { id: number }): Promise<CustomApiPostResponse<object>> {
+        return apiRequest<TAgent>({
+            method: "POST",
+            data: {id},
+            path: `agents/${id}/activate/`,
+            type: "PRIVATE"
+        })
+    },
 }
 export default agentsAPIAdapter
 

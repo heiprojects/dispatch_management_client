@@ -11,7 +11,7 @@ const DashboardRoute = ComponentThemeWrapper(() => {
     const completedEvents = events.filter((event) => event.event_status === 'Completed');
 
     return (
-        <Container>
+        <Container maxWidth={false}>
             <EventSection title={"HAPPENING_NOW"} events={happeningNowEvents}
                           onCardClick={getDashboardStore().handleCardClick}/>
             <EventSection title={"COMPLETED_EVENTS"} events={completedEvents}

@@ -1,21 +1,24 @@
 import {ComponentThemeWrapper} from "../../../shared/theme";
-import {Button, Typography} from "@mui/material";
+import {Button, CircularProgress, Typography} from "@mui/material";
 import i18n from "../../../shared/i18n/i18n.ts";
 import getAgentsStore from "../../../stores/agents";
 
 
 const GetAgentsForm = ComponentThemeWrapper(() => {
+    const isLoading = getAgentsStore().isLoading.get()
     const errorMessage = getAgentsStore().errorMessage.get()
+
     return (<>
         <Button
             type="submit"
             variant="contained"
             color="primary"
             size={'large'}
-            onClick={() => getAgentsStore().getAgents()}
-            sx={{mt: 2, mb: 2}}
+            onClick={() => getAgentsStore().getAgents(1)}
+            disabled={isLoading}
+            sx={{mt: 2, mb: 2, minWidth: "15%"}}
         >
-            {i18n.get('SHOW_AGENTS')}
+            {isLoading ? <CircularProgress size={24} /> : i18n.get('SHOW_AGENTS')}
         </Button>
         {!!errorMessage && <Typography color="error">{errorMessage}</Typography>}
     </>)

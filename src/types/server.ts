@@ -1,4 +1,4 @@
-import { TAgent } from "./data"
+import {TAdmin, TAgent, TEvent, TGenderObject, TInstrument, TPatient, TStationObject} from "./data"
 
 
 export type TApiResponse<T> = {
@@ -6,14 +6,96 @@ export type TApiResponse<T> = {
     status: "ERROR" | "SUCCESS"
 }
 
-export type TGetAgentsResponse = TApiResponse<{
-    agents: TAgent[]
-}>
+export type TGetAgentsResponse = {
+    "count": number,
+    "next": string,
+    "previous": string,
+    "results": TAgent[]
+}
+
+export type TGetPatientsResponse = {
+    "count": number,
+    "next": string,
+    "previous": string,
+    "results": TPatient[]
+}
+
+export type TGetGendersResponse = {
+    "count": number,
+    "next": number,
+    "previous": number,
+    "results": TGenderObject[]
+}
+
+export type TGetInstrumentsResponse = {
+    "count": number,
+    "next": number,
+    "previous": number,
+    "results": TInstrument[]
+}
+
+export type TGetStationsResponse = {
+    "count": number,
+    "next": number,
+    "previous": number,
+    "results": TStationObject[]
+}
 
 export type TCreateAgentResponse = TApiResponse<{
     agentID: number
 }>
 
+
 export type TSignInResponse = TApiResponse<{
     token: string
+    admin_id: number
 }>
+
+export type TGetEventsResponse = {
+    "count": number,
+    "next": number,
+    "previous": number,
+    "results": TEvent[]
+}
+
+export type TUpdateAgentRequest = {
+    id: number,
+    name: string,
+    station: number,
+    date_of_birth: string,
+    gender: number,
+    phone: string
+}
+
+export type TUpdatePatientRequest = {
+    id: number,
+    name: string,
+    date_of_birth: string,
+    location: string,
+}
+
+export type TCreateAgentRequest = {
+    admin: number, // Admin ID
+    name: string,
+    station: number, // Station ID
+    date_of_birth: string,
+    gender: number, // Gender ID
+    phone: string,
+    is_active: boolean
+}
+
+export type TCreatePatientRequest = {
+    admin: number, // Admin ID
+    name: string,
+    location: string,
+    date_of_birth: string,
+    is_active: boolean
+}
+
+export type TCreateInstrumentRequest = {
+    admin: TAdmin,
+    name: string,
+    station: TStationObject,
+    quantity: number,
+    is_deleted: boolean,
+}

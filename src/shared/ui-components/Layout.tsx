@@ -8,7 +8,7 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
     return (
-        <Container component="main" maxWidth="lg" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 8 }}>
+        <Container component="main" maxWidth={false} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 8 }}>
             <Box sx={{ width: '100%' }}>
                 {children}
             </Box>

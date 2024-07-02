@@ -35,9 +35,9 @@ const AgentsPage = ComponentThemeWrapper(() => {
                 color="primary"
                 aria-label="add"
                 onClick={handleClickOpen}
-                sx={{position: 'fixed', bottom: 16, right: 16}}
+                sx={{position: 'fixed', bottom: 16, right: 16, width: 65, height: 65}}
             >
-                <AddIcon/>
+                <AddIcon fontSize="large"/>
             </Fab>
             <CustomModal content={
                 <CreateAgentForm handleClose={handleClose}/>

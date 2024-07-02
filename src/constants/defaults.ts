@@ -1,19 +1,13 @@
 import {TAdmin} from "../types/data.ts";
-import dateHelper from "../utils/dateHelper.ts";
 
 
 export const DEFAULT_ADMIN: TAdmin = {
-    id: -1,
-    name: "",
-    email: "",
-    role: "",
-    station: {
-        id: "",
-        name: "",
-        location: "",
-        is_active: ""
-    },
-    is_active: false,
-    created_at: dateHelper.getCurrentDate(),
-    updated_at: dateHelper.getCurrentDate()
+    id: 1,
+    username: "SEF_Admin",
+    password: "123",
+    is_active: true,
+    created_at: "2024-06-16T19:02:52.694777Z",
+    updated_at: "2024-06-16T19:02:52.694837Z",
+    role: 1,
+    station: 1
 }

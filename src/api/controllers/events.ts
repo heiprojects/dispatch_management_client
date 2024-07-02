@@ -1,4 +1,5 @@
-import {TEvent} from "../../types/data.ts";
+import {apiRequest, CustomApiPostResponse} from "../utils/fetch.ts";
+import {TGetEventsResponse} from "../../types/server.ts";
 
 
 const eventsAPIAdapter = {
@@ -7,11 +8,11 @@ const eventsAPIAdapter = {
         return {code: "SUCCESS", data: {}}
 
     },
-    async getEvents(filters: object): Promise<{ code: "SUCCESS" | "ERROR", data: TEvent[] }> {
-        console.log("getEvents", filters)
-        return {
-            code: "SUCCESS", data: []
-        }
+    async getEvents(): Promise<CustomApiPostResponse<TGetEventsResponse>> {
+        return apiRequest<TGetEventsResponse>({method: "GET", data: {}, path: "event/", type: "PRIVATE"})
+    },
+    async deleteEvent({id}: {id: number}): Promise<CustomApiPostResponse<object>> {
+        return apiRequest<object>({method: "POST", data: {}, path: `event/${id}/delete/`, type: "PRIVATE"})
     }
 }
 export default eventsAPIAdapter

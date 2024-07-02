@@ -10,10 +10,11 @@ import Layout from "./shared/ui-components/Layout.tsx";
 import BlockerModal from "./shared/ui-components/BlockerModal";
 
 const App: React.FC = () => {
+
     return (
         <ThemeProvider theme={muiTheme}>
             <CssBaseline/>
-            <Router>
+            <Router >
                 <Navbar/>
                 <BlockerModal/>
                 <Layout>

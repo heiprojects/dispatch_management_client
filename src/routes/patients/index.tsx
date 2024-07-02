@@ -1,13 +1,15 @@
 import {ComponentThemeWrapper} from "../../shared/theme";
 import {useState} from "react";
-import {Box, Fab, Typography} from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
+import {Box, Typography} from "@mui/material";
 import CustomModal from "../../shared/ui-components/CustomModal";
 import GetPatientsForm from "./components/GetPatientsForm.tsx";
 import PatientTable from "./components/PatientsTable.tsx";
 import CreatePatientForm from "./components/CreatePatientForm.tsx";
+import getPatientsStore from "../../stores/patients";
+import UpdatePatientForm from "./components/UpdatePatientForm.tsx";
+import FloatingAddButton from "../../shared/ui-components/FloatingAddButton";
 
-const PatientsRoute= ComponentThemeWrapper(() => {
+const PatientsRoute = ComponentThemeWrapper(() => {
     const [open, setOpen] = useState(false);
 
     const handleClickOpen = () => {
@@ -29,17 +31,15 @@ const PatientsRoute= ComponentThemeWrapper(() => {
             <Box sx={{width: '100%', mt: 4}}>
                 <PatientTable/>
             </Box>
-            <Fab
-                color="primary"
-                aria-label="add"
-                onClick={handleClickOpen}
-                sx={{position: 'fixed', bottom: 16, right: 16}}
-            >
-                <AddIcon/>
-            </Fab>
+            <FloatingAddButton onClick={handleClickOpen} />
             <CustomModal content={
                 <CreatePatientForm handleClose={handleClose}/>
             } modalTitle={"CREATE_PATIENT_MODAL_TITLE"} handleClose={handleClose} isOpen={open}
+            />
+            <CustomModal content={
+                <UpdatePatientForm handleClose={handleClose}/>
+            } modalTitle={"UPDATE_PATIENT_MODAL_TITLE"} handleClose={() => getPatientsStore().closeEditAgentModal()}
+                         isOpen={getPatientsStore().isEditModalOpen.get()}
             />
         </>
     );
