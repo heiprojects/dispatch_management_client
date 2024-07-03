@@ -1,5 +1,6 @@
+
 const production = {
     env: "PRODUCTION",
-    API_URL: "https://humble-widely-tahr.ngrok-free.app/",
+    API_URL: import.meta.env.API_URL,
 }
 export default  production
