@@ -30,7 +30,7 @@ const Navbar = () => {
                             }}
                             sx={{
                                 '& .Mui-selected': {
-                                    color: "text.secondary", // Change this to your desired color,
+                                    color: "white", // Change this to your desired color,
                                     textDecoration: "underline"
                                 },
                             }}

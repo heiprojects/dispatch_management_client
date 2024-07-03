@@ -14,6 +14,7 @@ const GetPatientsForm = ComponentThemeWrapper(() => {
         color="primary"
         size={'large'}
         onClick={() => getPatientsStore().getPatients(1)}
+        disabled={isLoading}
         sx={{ml: 3,mt: 2, mb: 2, minWidth: "15%"}}
     >
         {isLoading ? <CircularProgress size={24} /> : i18n.get('SHOW_PATIENTS')}
