@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {Typography, Fab, Box} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import AgentTable from "./components/AgentsTable.tsx";
@@ -10,15 +10,9 @@ import getAgentsStore from "../../stores/agents";
 import UpdateAgentForm from "./components/UpdateAgentForm.tsx";
 
 const AgentsPage = ComponentThemeWrapper(() => {
-    const [open, setOpen] = useState(false);
-
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
-
-    const handleClose = () => {
-        setOpen(false);
-    };
+    useEffect(() => {
+        getAgentsStore().getAgents(1)
+    }, []);
 
     return (
         <>
@@ -34,14 +28,14 @@ const AgentsPage = ComponentThemeWrapper(() => {
             <Fab
                 color="primary"
                 aria-label="add"
-                onClick={handleClickOpen}
+                onClick={() => getAgentsStore().setIsCreateModalOpen(true)}
                 sx={{position: 'fixed', bottom: 16, right: 16, width: 65, height: 65}}
             >
                 <AddIcon fontSize="large"/>
             </Fab>
             <CustomModal content={
-                <CreateAgentForm handleClose={handleClose}/>
-            } modalTitle={"CREATE_AGENT_MODAL_TITLE"} handleClose={handleClose} isOpen={open}
+                <CreateAgentForm handleClose={getAgentsStore().closeCreateAgentModal}/>
+            } modalTitle={"CREATE_AGENT_MODAL_TITLE"} handleClose={getAgentsStore().closeCreateAgentModal} isOpen={getAgentsStore().isCreateModalOpen.get()}
             />
             <CustomModal content={
                 <UpdateAgentForm handleClose={getAgentsStore().closeEditAgentModal}/>

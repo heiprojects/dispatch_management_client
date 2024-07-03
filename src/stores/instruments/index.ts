@@ -5,6 +5,7 @@ import apiAdapter from "../../api";
 import dateHelper from "../../utils/dateHelper.ts";
 import {TCreateInstrumentRequest} from "../../types/server.ts";
 import getAuthStore from "../auth";
+import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
 
 class InstrumentsStore {
     instruments = observable.box<TInstrument[]>([])
@@ -107,8 +108,8 @@ class InstrumentsStore {
                     station: instrument.station ?? "",
                     quantity: instrument.quantity ?? -1,
                     is_deleted: instrument.is_deleted ?? false,
-                    created_at: instrument.created_at ?? "",
-                    updated_at: instrument.updated_at ?? "",
+                    created_at: dateHelper.getFormattedDate(new Date(instrument.created_at ?? DEFAULT_DATE_TIME)),
+                    updated_at: dateHelper.getFormattedDate(new Date(instrument.updated_at ?? DEFAULT_DATE_TIME)),
                 }
             })
             this.setInstruments(parsedInstruments)

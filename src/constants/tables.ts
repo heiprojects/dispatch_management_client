@@ -5,14 +5,12 @@ export const AGENTS_TABLE_COLUMNS: Array<{ id: keyof TAgent, label: string }> = 
     {id: 'id', label: 'ID'},
     {id: 'name', label: 'Name'},
     {id: 'phone', label: 'Phone'},
-    {id: 'station', label: 'Address'},
-    {id: 'role', label: "Role"},
     {id: 'gender', label: 'Gender'},
-    {id: 'admin', label: 'Admin ID'},
-    {id: 'is_active', label: 'Is Active'},
-    {id: 'created_at', label: 'Created At'},
-    {id: 'updated_at', label: 'Updated At'},
+    {id: 'station', label: 'Station'},
     {id: 'date_of_birth', label: 'Date Of Birth'},
+    {id: 'role', label: "Role"},
+    {id: 'admin', label: 'Admin'},
+    {id: 'created_at', label: 'Added At'},
 ];
 
 
@@ -31,8 +29,7 @@ export const INSTRUMENTS_TABLE_COLUMNS: Array<{ id: keyof TInstrument, label: st
     {id: 'name', label: 'Name'},
     {id: 'station', label: 'station'},
     {id: 'quantity', label: 'quantity'},
-    {id: 'admin', label: 'Admin ID'},
-    {id: 'created_at', label: 'Created On'},
+    {id: 'admin', label: 'Admin'},
     {id: 'updated_at', label: 'Updated On'},
 ]
 

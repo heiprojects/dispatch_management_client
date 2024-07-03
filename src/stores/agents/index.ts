@@ -6,6 +6,7 @@ import dateHelper from "../../utils/dateHelper.ts";
 import {TCreateAgentRequest, TUpdateAgentRequest} from "../../types/server.ts";
 import getAuthStore from "../auth";
 import getListsStore from "../lists";
+import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
 
 class AgentsStore {
     agents = observable.box<TAgent[]>([])
@@ -15,6 +16,7 @@ class AgentsStore {
 
     isLoading = observable.box<boolean>(false)
     errorMessage = observable.box<string>("")
+    isCreateModalOpen = observable.box<boolean>(false)
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
@@ -24,9 +26,17 @@ class AgentsStore {
     name = observable.box("");
     phone = observable.box("");
 
+    isPhoneNumberValid = computed(() => {
+        return this.phone.get().length > 0
+            && this.phone.get().length === 8
+            && !isNaN(parseInt(this.phone.get()))
+            && `${parseInt(this.phone.get())}` === this.phone.get()
+    })
+
     isCreateAgentSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
             && this.phone.get().length > 0
+            && this.isPhoneNumberValid.get()
             && this.station.get().id > -1
             && this.gender.get().id > -1
             && this.dateOfBirth.get().length > 0
@@ -84,6 +94,13 @@ class AgentsStore {
                 this.agents.get()[agentIndex] = agent
             })
         }
+    }
+
+    setIsCreateModalOpen = (isOpen: boolean) => {
+        runInAction(() => {
+            this.isCreateModalOpen.set(isOpen)
+        })
+
     }
 
     setIsEditModalOpen = (isOpen: boolean) => {
@@ -181,8 +198,8 @@ class AgentsStore {
                     role: agent.role ?? -1,
                     date_of_birth: agent.date_of_birth ?? "",
                     is_active: agent.is_active ?? true,
-                    created_at: dateHelper.getFormattedDate(new Date(agent.created_at)) ?? "",
-                    updated_at: dateHelper.getFormattedDate(new Date(agent.updated_at)) ?? "",
+                    created_at: dateHelper.getFormattedDate(new Date(agent.created_at ?? DEFAULT_DATE_TIME)),
+                    updated_at: dateHelper.getFormattedDate(new Date(agent.updated_at ?? DEFAULT_DATE_TIME)),
                 }
                 if (this.checkUnique(agent)) {
                     this.addAgent(parsedAgent)
@@ -223,6 +240,12 @@ class AgentsStore {
             this.setStation(stationObject)
             this.setDateOfBirth(row.date_of_birth)
             this.setIsEditModalOpen(true)
+        })
+    }
+
+    closeCreateAgentModal = () => {
+        runInAction(() => {
+            this.setIsCreateModalOpen(false)
         })
     }
 

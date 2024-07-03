@@ -4,6 +4,8 @@ import {TPatient} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import getAuthStore from "../auth";
 import {TCreatePatientRequest, TUpdatePatientRequest} from "../../types/server.ts";
+import dateHelper from "../../utils/dateHelper.ts";
+import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
 
 class PatientsStore {
     patients = observable.box<TPatient[]>([])
@@ -13,6 +15,7 @@ class PatientsStore {
 
     isLoading = observable.box<boolean>(false)
     errorMessage = observable.box<string>("")
+    isCreateModalOpen = observable.box<boolean>(false)
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
@@ -31,6 +34,12 @@ class PatientsStore {
     setIsLoading = (isLoading: boolean) => {
         runInAction(() => {
             this.isLoading.set(isLoading)
+        })
+    }
+
+    setIsCreateModalOpen = (isOpen: boolean) => {
+        runInAction(() => {
+            this.isCreateModalOpen.set(isOpen)
         })
     }
 
@@ -125,14 +134,19 @@ class PatientsStore {
                 location: result.data?.location ?? "",
                 date_of_birth: result.data?.date_of_birth ?? "",
                 is_active: result.data?.is_active ?? false,
-                created_at: result.data?.created_at ?? "",
-                updated_at: result.data?.updated_at ?? "",
+                created_at: dateHelper.getFormattedDate(new Date(result.data?.created_at ?? DEFAULT_DATE_TIME)),
+                updated_at: dateHelper.getFormattedDate(new Date(result.data?.updated_at ?? DEFAULT_DATE_TIME)),
             }
             this.addPatient(newPatient)
         }
     }
 
     getPatients = async (pageNumber: number) => {
+        if(this.isLoading.get()){
+            return
+        }
+        this.setIsLoading(true)
+
         const result = await apiAdapter.getPatients(pageNumber)
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {
@@ -151,8 +165,8 @@ class PatientsStore {
                     location: patient.location ?? "",
                     date_of_birth: patient.date_of_birth ?? "",
                     is_active: patient.is_active ?? false,
-                    created_at: patient.created_at ?? "",
-                    updated_at: patient.updated_at ?? "",
+                    created_at: dateHelper.getFormattedDate(new Date(patient.created_at ?? DEFAULT_DATE_TIME)),
+                    updated_at: dateHelper.getFormattedDate(new Date(patient.updated_at ?? DEFAULT_DATE_TIME)),
                 }
                 if (this.checkUnique(parsedPatient)) {
                     this.addPatient(parsedPatient)
@@ -166,8 +180,8 @@ class PatientsStore {
                 this.setNext(nextNumber)
                 this.setPrevious(previousNumber)
             })
-
         }
+        this.setIsLoading(false)
     }
 
     loadMore = async () => {
@@ -187,7 +201,13 @@ class PatientsStore {
         })
     }
 
-    closeEditAgentModal = () => {
+    closeCreatePatientModal = () => {
+        runInAction(() => {
+            this.setIsCreateModalOpen(false)
+        })
+    }
+
+    closeEditPatientModal = () => {
         runInAction(() => {
             this.setIsEditModalOpen(false)
         })

@@ -12,7 +12,7 @@ const GetInstrumentsForm = ComponentThemeWrapper(() => {
         color="primary"
         size={'large'}
         onClick={() => getInstrumentsStore().getInstruments()}
-        sx={{mt: 2, mb: 2}}
+        sx={{ml: 3,mt: 2, mb: 2, minWidth: "15%"}}
     >
         {i18n.get('SHOW_INSTRUMENTS')}
     </Button>

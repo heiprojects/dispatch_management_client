@@ -87,7 +87,7 @@ const i18n: TI18n = {
             ENG: "Create agents"
         },
         SHOW_AGENTS: {
-            ENG: "Show agents"
+            ENG: "Refresh agents"
         },
         SIGN_IN_BUTTON: {
             ENG: "Sign in"
@@ -117,7 +117,7 @@ const i18n: TI18n = {
             ENG: "Name"
         },
         SHOW_PATIENTS: {
-            ENG: "Show patients"
+            ENG: "Refresh patients"
         },
         CREATE_PATIENT_BUTTON: {
             ENG: "Create patient"
@@ -138,7 +138,7 @@ const i18n: TI18n = {
             ENG: "Create instruments"
         },
         SHOW_INSTRUMENTS: {
-            ENG: "Show Instruments"
+            ENG: "Refresh Instruments"
         },
         ROWS_PER_PAGE: {
             ENG: "Rows per page"
@@ -186,7 +186,7 @@ const i18n: TI18n = {
             ENG: "Update Events"
         },
         SHOW_EVENTS: {
-            ENG: "Get Events"
+            ENG: "Refresh Events"
         },
         UPDATE_EVENT_BUTTON: {
             ENG: "Update Event"

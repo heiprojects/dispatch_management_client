@@ -40,6 +40,8 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                     <CustomTextInput
                         label={"PHONE_INPUT_LABEL"}
                         value={getAgentsStore().phone.get()}
+                        maxLength={8}
+                        error={getAgentsStore().phone.get().length > 0 && !getAgentsStore().isPhoneNumberValid.get()}
                         onChange={(e) => {
                             getAgentsStore().setPhone(e.target.value)
                         }}

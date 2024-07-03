@@ -11,3 +11,7 @@ export const DEFAULT_ADMIN: TAdmin = {
     role: 1,
     station: 1
 }
+
+
+export const DEFAULT_DATE= "1970-01-01"
+export const DEFAULT_DATE_TIME = "1970-01-01 00:00:00"

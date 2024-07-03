@@ -139,7 +139,7 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                                                     event.preventDefault()
                                                     onDeleteRow(row)
                                                 }}>
-                                                    <DeleteIcon/>
+                                                    <DeleteIcon color={"warning"}/>
                                                 </IconButton>
                                             </TableCell>
                                         ) : null}

@@ -1,5 +1,5 @@
 import {ComponentThemeWrapper} from "../../shared/theme";
-import {useState} from "react";
+import {useEffect} from "react";
 import {Box, Typography} from "@mui/material";
 import CustomModal from "../../shared/ui-components/CustomModal";
 import GetPatientsForm from "./components/GetPatientsForm.tsx";
@@ -10,15 +10,9 @@ import UpdatePatientForm from "./components/UpdatePatientForm.tsx";
 import FloatingAddButton from "../../shared/ui-components/FloatingAddButton";
 
 const PatientsRoute = ComponentThemeWrapper(() => {
-    const [open, setOpen] = useState(false);
-
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
-
-    const handleClose = () => {
-        setOpen(false);
-    };
+    useEffect(() => {
+        getPatientsStore().getPatients(1)
+    }, []);
 
     return (
         <>
@@ -31,14 +25,15 @@ const PatientsRoute = ComponentThemeWrapper(() => {
             <Box sx={{width: '100%', mt: 4}}>
                 <PatientTable/>
             </Box>
-            <FloatingAddButton onClick={handleClickOpen} />
+            <FloatingAddButton onClick={() => getPatientsStore().setIsCreateModalOpen(true)}/>
             <CustomModal content={
-                <CreatePatientForm handleClose={handleClose}/>
-            } modalTitle={"CREATE_PATIENT_MODAL_TITLE"} handleClose={handleClose} isOpen={open}
+                <CreatePatientForm handleClose={getPatientsStore().closeCreatePatientModal}/>
+            } modalTitle={"CREATE_PATIENT_MODAL_TITLE"} handleClose={getPatientsStore().closeCreatePatientModal}
+                         isOpen={getPatientsStore().isCreateModalOpen.get()}
             />
             <CustomModal content={
-                <UpdatePatientForm handleClose={handleClose}/>
-            } modalTitle={"UPDATE_PATIENT_MODAL_TITLE"} handleClose={() => getPatientsStore().closeEditAgentModal()}
+                <UpdatePatientForm handleClose={getPatientsStore().closeEditPatientModal}/>
+            } modalTitle={"UPDATE_PATIENT_MODAL_TITLE"} handleClose={getPatientsStore().closeEditPatientModal}
                          isOpen={getPatientsStore().isEditModalOpen.get()}
             />
         </>
