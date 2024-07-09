@@ -28,7 +28,7 @@ export type TInstrument = {
     admin: number,
     name: string,
     quantity: number,
-    station: string,
+    station: number,
     is_deleted: boolean
     created_at: string,
     updated_at: string,

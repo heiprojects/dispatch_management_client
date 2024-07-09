@@ -1,20 +1,25 @@
 import {apiRequest, CustomApiPostResponse} from "../utils/fetch.ts";
-import {TCreateInstrumentRequest, TGetInstrumentsResponse} from "../../types/server.ts";
+import {TCreateInstrumentRequest, TGetInstrumentsResponse, TUpdateInstrumentRequest} from "../../types/server.ts";
+import {TInstrument} from "../../types/data.ts";
 
 
 const instrumentsAPIAdapter = {
-    async createInstrument({instrument}:{instrument: TCreateInstrumentRequest}) {
-        return apiRequest<TGetInstrumentsResponse>({method: "POST", data: instrument, path: "instrument/", type: "PRIVATE"})
+    async createInstrument({instrument}: { instrument: TCreateInstrumentRequest }) {
+        return apiRequest<TInstrument>({method: "POST", data: instrument, path: "instrument/", type: "PRIVATE"})
     },
-    async getInstruments(): Promise<CustomApiPostResponse<TGetInstrumentsResponse>> {
-        return apiRequest<TGetInstrumentsResponse>({method: "GET", data: {}, path: "instrument/", type: "PRIVATE"})
+    async getInstruments(pageNumber: number): Promise<CustomApiPostResponse<TGetInstrumentsResponse>> {
+        return apiRequest<TGetInstrumentsResponse>({method: "GET", data: {}, path: `instrument/?page=${pageNumber}`, type: "PRIVATE"})
     },
-    async updateInstrument({instrumentID, instrument}:{instrumentID: number, instrument: TCreateInstrumentRequest}){
-        return apiRequest<TGetInstrumentsResponse>({method: "PATCH", data: instrument, path: `instrument/${instrumentID}/`, type: "PRIVATE"})
+    async updateInstrument({id, name, station, quantity, is_deleted}: TUpdateInstrumentRequest) {
+        return apiRequest<TInstrument>({
+            method: "PATCH", data: {
+                 name, station, quantity, is_deleted
+            }, path: `instrument/${id}/`, type: "PRIVATE"
+        })
     },
     async deleteInstrument({
-                              id,
-                          }: { id: number }): Promise<CustomApiPostResponse<object>> {
+                               id,
+                           }: { id: number }): Promise<CustomApiPostResponse<object>> {
         return apiRequest<object>({
             method: "POST",
             data: {id},

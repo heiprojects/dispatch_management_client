@@ -19,6 +19,13 @@ const InstrumentTable = ComponentThemeWrapper(() => {
     };
 
     const handlePageChange = (_: unknown, newPage: number) => {
+        if(newPage >= page){
+            if ((newPage + 1) * rowsPerPage >= instruments.length && instruments.length < totalRows) {
+                getInstrumentsStore().loadMore();
+            }
+        }else {
+            // action needed when navigating to previous
+        }
         setPage(newPage);
     };
 
@@ -28,6 +35,7 @@ const InstrumentTable = ComponentThemeWrapper(() => {
     };
 
     const instruments = getInstrumentsStore().instruments.get()
+    const totalRows = getInstrumentsStore().totalRows.get()
 
     return (
         <CustomTable<TInstrument>
@@ -36,7 +44,7 @@ const InstrumentTable = ComponentThemeWrapper(() => {
             onRequestSort={handleRequestSort}
             order={order}
             orderBy={orderBy}
-            totalRows={0}
+            totalRows={getInstrumentsStore().totalRows.get()}
             page={page}
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}

@@ -1,11 +1,12 @@
 import memoize from "lodash/memoize";
 import {computed, observable, runInAction} from "mobx";
-import {TInstrument, TStationObject} from "../../types/data.ts";
+import { TInstrument, TStationObject} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import dateHelper from "../../utils/dateHelper.ts";
-import {TCreateInstrumentRequest} from "../../types/server.ts";
+import {TCreateInstrumentRequest, TUpdateInstrumentRequest} from "../../types/server.ts";
 import getAuthStore from "../auth";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
+import getListsStore from "../lists";
 
 class InstrumentsStore {
     instruments = observable.box<TInstrument[]>([])
@@ -15,17 +16,18 @@ class InstrumentsStore {
 
     isLoading = observable.box<boolean>(false)
     errorMessage = observable.box<string>("")
+    isCreateModalOpen = observable.box<boolean>(false)
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
     station = observable.box<TStationObject>({id: -1, name: "", location: "", is_active: true});
-    quantity = observable.box<number>(0);
+    quantity = observable.box<number>(-1);
     name = observable.box("")
 
     isCreateInstrumentSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
             && this.station.get().id > -1
-            && this.quantity.get() > 0
+            && this.quantity.get() >= 0
     })
 
     setIsLoading = (isLoading: boolean) => {
@@ -34,9 +36,39 @@ class InstrumentsStore {
         })
     }
 
+    setErrorMessage = (errorMessage: string) => {
+        runInAction(() => {
+            this.errorMessage.set(errorMessage)
+        })
+    }
+
+    setIsCreateModalOpen = (isOpen: boolean) => {
+        runInAction(() => {
+            this.isCreateModalOpen.set(isOpen)
+        })
+    }
+
+    setIsEditModalOpen = (isOpen: boolean) => {
+        runInAction(() => {
+            this.isEditModalOpen.set(isOpen)
+        })
+    }
+
     setTotalRows = (totalRows: number) => {
         runInAction(() => {
             this.totalRows.set(totalRows)
+        })
+    }
+
+    setNext = (next: number) => {
+        runInAction(() => {
+            this.next.set(next)
+        })
+    }
+
+    setPrevious = (previous: number) => {
+        runInAction(() => {
+            this.previous.set(previous)
         })
     }
 
@@ -50,6 +82,21 @@ class InstrumentsStore {
         runInAction(() => {
             this.instruments.get().push(instrument)
         })
+    }
+
+    updateInstrument = (instrument: TInstrument) => {
+        const agentIndex = this.instruments.get().findIndex(a => a.id === instrument.id)
+        if (agentIndex > -1) {
+            runInAction(() => {
+                this.instruments.get()[agentIndex] = instrument
+            })
+        }
+    }
+
+    setID = (id: number) => {
+        runInAction(() => {
+            this.id.set(id);
+        });
     }
 
     setStation = (station: TStationObject) => {
@@ -70,38 +117,61 @@ class InstrumentsStore {
         });
     }
 
+    resetForm = () => {
+        runInAction(() => {
+            this.id.set(-1)
+            this.name.set("")
+            this.station.set({id: -1, name: "", location: "", is_active: true})
+            this.quantity.set(-1)
+        })
+    }
+
+
+    checkUnique = (instrument: TInstrument) => {
+        const instrumentIndex = this.instruments.get().findIndex(a => a.id === instrument.id)
+        return instrumentIndex === -1
+    }
+
 
     createInstrument = async () => {
         const newInstrument: TCreateInstrumentRequest = {
-            admin: getAuthStore().admin.get(),
+            admin: getAuthStore().admin_id.get(),
             name: this.name.get(),
-            station: this.station.get(),
+            station: this.station.get().id,
             quantity: this.quantity.get(),
             is_deleted: false,
         }
         const result = await apiAdapter.createInstrument({instrument: newInstrument})
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {
-            this.addInstrument({
-                id: -1,
-                admin: -1,
-                name: this.name.get(),
-                station: this.station.get().name,
-                quantity: this.quantity.get(),
-                is_deleted: false,
-                created_at: dateHelper.getCurrentDate(),
-                updated_at: dateHelper.getCurrentDate(),
+            runInAction(() => {
+                if (result?.data) {
+                    this.addInstrument(result?.data)
+                    this.resetForm()
+                }
+
             })
         }
     }
 
-    getInstruments = async () => {
-        const result = await apiAdapter.getInstruments()
+    getInstruments = async (pageNumber: number) => {
+        if (this.isLoading.get()) {
+            return;
+        }
+        this.setIsLoading(true)
+
+        const result = await apiAdapter.getInstruments(pageNumber)
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {
             const instruments = result.data?.results ?? []
-            const parsedInstruments = instruments.map(instrument => {
-                return {
+            const count = result.data?.count ?? 0
+            const next = result.data?.next ?? "=0"
+            const nextNumber = parseInt(next.split("=")[1])
+            const previous = result.data?.previous ?? "=0"
+            const previousNumber = parseInt(previous.split("=")[1])
+
+            instruments.forEach(instrument => {
+                const parsedInstrument=  {
                     id: instrument.id ?? -1,
                     admin: instrument.admin ?? -1,
                     name: instrument.name ?? "",
@@ -111,8 +181,30 @@ class InstrumentsStore {
                     created_at: dateHelper.getFormattedDate(new Date(instrument.created_at ?? DEFAULT_DATE_TIME)),
                     updated_at: dateHelper.getFormattedDate(new Date(instrument.updated_at ?? DEFAULT_DATE_TIME)),
                 }
+                if (this.checkUnique(instrument)) {
+                    this.addInstrument(parsedInstrument)
+                } else {
+                    this.updateInstrument(parsedInstrument)
+                }
             })
-            this.setInstruments(parsedInstruments)
+
+            runInAction(() => {
+                this.setNext(nextNumber)
+                this.setPrevious(previousNumber)
+                this.setTotalRows(count)
+            })
+        }else {
+            const errorMessage = result.error.errorMessage ?? ""
+            this.setErrorMessage(errorMessage)
+        }
+
+        this.setIsLoading(false)
+    }
+
+    loadMore = async () => {
+        const next = this.next.get()
+        if (next !== 0) {
+            await this.getInstruments(next)
         }
     }
 
@@ -128,9 +220,52 @@ class InstrumentsStore {
         }
     }
 
-    showEditInstrumentModal = (row: TInstrument) => {
-        console.log("row", row)
+    closeCreateInstrumentModal = () => {
+        runInAction(() => {
+            this.setIsCreateModalOpen(false)
+        })
     }
+
+    showEditInstrumentModal = (row: TInstrument) => {
+        const stationObject = getListsStore().getStationObject(row.station)
+        console.log()
+        runInAction(() => {
+            this.setID(row.id)
+            this.setName(row.name)
+            this.setQuantity(row.quantity)
+            this.setStation(stationObject)
+            this.setIsEditModalOpen(true)
+        })
+    }
+
+    closeEditInstrumentModal = () => {
+        runInAction(() => {
+            this.resetForm()
+            this.setIsEditModalOpen(false)
+        })
+    }
+
+    updateInstrumentData = async () => {
+        const editedInstrumentID = this.id.get()
+        const instrumentUpdateData: TUpdateInstrumentRequest = {
+            id: editedInstrumentID,
+            name: this.name.get(),
+            quantity: this.quantity.get(),
+            station: this.station.get().id,
+            is_deleted: false
+        }
+        const result = await apiAdapter.updateInstrument(instrumentUpdateData)
+        const status = result.status ?? 'ERROR'
+        if (status === "SUCCESS") {
+            const updatedAgentIndex = this.instruments.get().findIndex(agent => agent.id === editedInstrumentID)
+            if (updatedAgentIndex > -1) {
+                runInAction(() => {
+                    this.instruments.get()[updatedAgentIndex] = Object.assign(this.instruments.get()[updatedAgentIndex], instrumentUpdateData)
+                })
+            }
+        }
+    }
+
 
 }
 

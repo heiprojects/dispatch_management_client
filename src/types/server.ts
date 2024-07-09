@@ -1,4 +1,4 @@
-import {TAdmin, TAgent, TEvent, TGenderObject, TInstrument, TPatient, TRoleObject, TStationObject} from "./data"
+import {TAgent, TEvent, TGenderObject, TInstrument, TPatient, TRoleObject, TStationObject} from "./data"
 
 
 export type TApiResponse<T> = {
@@ -37,8 +37,8 @@ export type TGeRolesResponse = {
 
 export type TGetInstrumentsResponse = {
     "count": number,
-    "next": number,
-    "previous": number,
+    "next": string,
+    "previous": string,
     "results": TInstrument[]
 }
 
@@ -101,9 +101,17 @@ export type TCreatePatientRequest = {
 }
 
 export type TCreateInstrumentRequest = {
-    admin: TAdmin,
+    admin: number,
     name: string,
-    station: TStationObject,
+    station: number,
+    quantity: number,
+    is_deleted: boolean,
+}
+
+export type TUpdateInstrumentRequest = {
+    id: number,
+    name: string,
+    station: number,
     quantity: number,
     is_deleted: boolean,
 }

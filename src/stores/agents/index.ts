@@ -81,7 +81,6 @@ class AgentsStore {
     }
 
     addAgent = (agent: TAgent) => {
-        console.log("ADD AGENT", agent)
         runInAction(() => {
             this.agents.get().push(agent)
         })

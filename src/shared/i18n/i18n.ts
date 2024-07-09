@@ -26,6 +26,8 @@ export type TI18nKeys =
     | "CREATE_PATIENT_MODAL_TITLE"
     | "CREATE_INSTRUMENT_BUTTON"
     | "CREATE_INSTRUMENT_MODAL_TITLE"
+    | "UPDATE_INSTRUMENT_BUTTON"
+    | "UPDATE_INSTRUMENT_MODAL_TITLE"
     | "QUANTITY_INPUT_LABEL"
     | "SHOW_INSTRUMENTS"
     | "ROWS_PER_PAGE"
@@ -136,6 +138,12 @@ const i18n: TI18n = {
         },
         CREATE_INSTRUMENT_MODAL_TITLE: {
             ENG: "Create instruments"
+        },
+        UPDATE_INSTRUMENT_BUTTON: {
+            ENG: "Update instrument"
+        },
+        UPDATE_INSTRUMENT_MODAL_TITLE: {
+            ENG: "Update instruments"
         },
         SHOW_INSTRUMENTS: {
             ENG: "Refresh Instruments"
