@@ -49,6 +49,7 @@ export type TI18nKeys =
     | "CREATE_EVENT_BUTTON"
     | "UPDATE_PATIENT_MODAL_TITLE"
     | "UPDATE_PATIENT_BUTTON"
+    | "SIGN_OUT_BUTTON"
 
 export type TI18nData = {
     ENG: string;
@@ -201,6 +202,9 @@ const i18n: TI18n = {
         },
         CREATE_EVENT_BUTTON: {
             ENG: "Create Event"
+        },
+        SIGN_OUT_BUTTON: {
+            ENG: "Sign Out"
         }
     },
     setLanguage(language: TLanguage) {
