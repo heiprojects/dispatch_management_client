@@ -19,12 +19,9 @@ import BlockIcon from '@mui/icons-material/Block';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Link from '@mui/material/Link';
 import i18n from "../../i18n/i18n.ts";
+import {ITableColumn} from "../../../types/data.ts";
+import getListsStore from "../../../stores/lists";
 
-interface Column<T> {
-    id: keyof T;
-    label: string;
-    type?: "text" | "link";
-}
 
 interface TWithIsActive {
     is_active: boolean;
@@ -34,10 +31,10 @@ interface TWithIsDeleted {
     is_deleted: boolean;
 }
 
-type TWithIsActiveOrDeleted = TWithIsActive | TWithIsDeleted;
+type TWithIsActiveOrDeleted = (TWithIsActive | TWithIsDeleted);
 
 interface CustomTableProps<T extends TWithIsActiveOrDeleted> {
-    columns: Column<T>[];
+    columns: ITableColumn<T>[];
     data: T[];
     onRequestSort: (property: keyof T) => void;
     order: 'asc' | 'desc';
@@ -109,17 +106,41 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                             {paginatedData.length > 0 ? (
                                 paginatedData.map((row, index) => (
                                     <TableRow key={index}>
-                                        {columns.map((column) => (
-                                            <TableCell key={String(column.id)}>
-                                                {column.type === 'link' ? (
-                                                    <Link href={String(row[column.id])} target="_blank" rel="noopener noreferrer">
-                                                        {String(row[column.id])}
-                                                    </Link>
-                                                ) : (
-                                                    String(row[column.id])
-                                                )}
-                                            </TableCell>
-                                        ))}
+                                        {columns.map((column) => {
+                                                const value = row[column.id]
+                                                const isValueNumber = typeof value === "number"
+                                                return <TableCell key={String(column.id)}>
+                                                    {
+                                                        column.type === 'link' ? (
+                                                                <Link href={String(row[column.id])} target="_blank"
+                                                                      rel="noopener noreferrer">
+                                                                    {String(row[column.id])}
+                                                                </Link>
+                                                            ) :
+                                                            column.type === "gender" && isValueNumber ?
+                                                                (
+                                                                    String(getListsStore().getGenderObject(value).gender)
+                                                                )
+                                                                : column.type === "station" && isValueNumber ?
+                                                                    (
+                                                                        String(getListsStore().getStationObject(value).name)
+                                                                    )
+                                                                    :
+                                                                    column.type === "role" && isValueNumber ?
+                                                                        (
+                                                                            String(getListsStore().getRoleObject(value).role)
+                                                                        )
+                                                                        :
+                                                                        column.type === "admin" && isValueNumber ?
+                                                                            (
+                                                                                String(getListsStore().getAdminObject(value).username)
+                                                                            )
+                                                                            : (
+                                                                                String(value)
+                                                                            )}
+                                                </TableCell>
+                                            }
+                                        )}
                                         {isEditable && (
                                             <TableCell>
                                                 <IconButton onClick={(event) => {

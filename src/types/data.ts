@@ -99,3 +99,9 @@ export type TRoleObject = {
 }
 
 export type TPermissionID = 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface ITableColumn<T> {
+    id: keyof T;
+    label: string;
+    type?: "text" | "link" | "gender" | "station" | "role" | "admin";
+}
