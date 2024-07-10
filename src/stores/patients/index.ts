@@ -26,7 +26,6 @@ class PatientsStore {
     isCreatePatientSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
             && this.location.get().length > 0
-            && this.name.get().length > 0
             && this.dateOfBirth.get().length > 0
     })
 
@@ -113,7 +112,7 @@ class PatientsStore {
     }
 
     checkUnique = (patient: TPatient) => {
-        return this.patients.get().findIndex((p) => p.name === patient.name) === -1
+        return this.patients.get().findIndex((p) => p.id === patient.id) === -1
     }
 
     createPatient = async () => {
@@ -227,7 +226,7 @@ class PatientsStore {
             const updatedPatientIndex = this.patients.get().findIndex(patient => patient.id === editedPatientID)
             if (updatedPatientIndex > -1) {
                 runInAction(() => {
-                    this.patients.get()[editedPatientID] = Object.assign(this.patients.get()[editedPatientID], patientUpdateData)
+                    this.patients.get()[updatedPatientIndex] = Object.assign(this.patients.get()[updatedPatientIndex], patientUpdateData)
                 })
             }
         }

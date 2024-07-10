@@ -53,11 +53,11 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
                     />
                 </Grid>
             </Grid>
-            {/*{error && <Typography color="error">{error}</Typography>}*/}
             <Button
                 type="submit"
                 variant="contained"
                 color="primary"
+                disabled={!getPatientsStore().isCreatePatientSubmitButtonEnabled.get()}
                 sx={{mt: 3, mb: 2}}
             >
                 {i18n.get(actionLabel)}

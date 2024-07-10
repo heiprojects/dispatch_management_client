@@ -162,7 +162,6 @@ class AgentsStore {
         }
         const result = await apiAdapter.createAgent(newAgent)
         const code = result.status ?? "ERROR"
-        console.log("result", result)
         if (code === "SUCCESS") {
             if (result?.data) {
                 this.addAgent(result?.data)
@@ -230,7 +229,6 @@ class AgentsStore {
     showEditAgentModal = (row: TAgent) => {
         const genderObject = getListsStore().getGenderObject(row.gender)
         const stationObject = getListsStore().getStationObject(row.station)
-        console.log()
         runInAction(() => {
             this.setID(row.id)
             this.setName(row.name)
@@ -279,7 +277,6 @@ class AgentsStore {
     changeAgentStatus = async (row: TAgent) => {
         const targetAgentID = row.id
         const deactivatedAgentIndex = this.agents.get().findIndex(agent => agent.id === targetAgentID)
-        console.log("deactivatedAgentIndex", deactivatedAgentIndex)
         if (deactivatedAgentIndex === -1) {
             return
         }
@@ -295,7 +292,6 @@ class AgentsStore {
         const status = result.status ?? 'ERROR'
         if (status === "SUCCESS") {
             if (deactivatedAgentIndex > -1) {
-                console.log("UPDATE TO OTHER STATUS")
                 runInAction(() => {
                     this.agents.get()[deactivatedAgentIndex].is_active = !currentStatus
                 })

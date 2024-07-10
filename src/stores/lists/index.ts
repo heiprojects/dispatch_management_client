@@ -116,7 +116,6 @@ class ListsStore {
                     }
                 }
             )
-            console.log("parsedRoles", parsedRoles)
             this.setRoles(parsedRoles)
         }
     }

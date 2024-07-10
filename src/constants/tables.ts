@@ -14,10 +14,10 @@ export const AGENTS_TABLE_COLUMNS: Array<{ id: keyof TAgent, label: string }> = 
 ];
 
 
-export const PATIENTS_TABLE_COLUMNS: Array<{ id: keyof TPatient, label: string }> = [
+export const PATIENTS_TABLE_COLUMNS: Array<{ id: keyof TPatient, label: string, type?: "text" | "link" }> = [
     {id: 'id', label: 'ID'},
     {id: 'name', label: 'Name'},
-    {id: 'location', label: 'location'},
+    {id: 'location', label: 'location', type: "link"},
     {id: 'date_of_birth', label: 'Date of Birth'},
     {id: 'admin', label: 'Admin ID'},
     {id: 'created_at', label: 'Created On'},

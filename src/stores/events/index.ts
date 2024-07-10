@@ -88,7 +88,6 @@ class EventsStore {
     deleteEvent = async (row: TEvent) => {
         const targetEventID = row.id
         const deactivatedEventIndex = this.events.get().findIndex(agent => agent.id === targetEventID)
-        console.log("deactivatedEventIndex", deactivatedEventIndex)
         if (deactivatedEventIndex === -1) {
             return
         }

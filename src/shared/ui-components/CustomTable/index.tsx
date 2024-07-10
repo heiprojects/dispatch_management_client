@@ -17,11 +17,13 @@ import React from 'react';
 import EditIcon from '@mui/icons-material/Edit';
 import BlockIcon from '@mui/icons-material/Block';
 import DeleteIcon from '@mui/icons-material/Delete';
+import Link from '@mui/material/Link';
 import i18n from "../../i18n/i18n.ts";
 
 interface Column<T> {
     id: keyof T;
     label: string;
+    type?: "text" | "link";
 }
 
 interface TWithIsActive {
@@ -106,11 +108,16 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                         <TableBody>
                             {paginatedData.length > 0 ? (
                                 paginatedData.map((row, index) => (
-
                                     <TableRow key={index}>
                                         {columns.map((column) => (
                                             <TableCell key={String(column.id)}>
-                                                {String(row[column.id])}
+                                                {column.type === 'link' ? (
+                                                    <Link href={String(row[column.id])} target="_blank" rel="noopener noreferrer">
+                                                        {String(row[column.id])}
+                                                    </Link>
+                                                ) : (
+                                                    String(row[column.id])
+                                                )}
                                             </TableCell>
                                         ))}
                                         {isEditable && (

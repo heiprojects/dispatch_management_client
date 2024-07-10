@@ -210,7 +210,6 @@ class InstrumentsStore {
 
     deleteInstrument = async (id: number) => {
         const result = await apiAdapter.deleteInstrument({id})
-        console.log("result", result)
         const status = result.status ?? "ERROR"
         if (status === "SUCCESS") {
             runInAction(() => {
@@ -228,7 +227,6 @@ class InstrumentsStore {
 
     showEditInstrumentModal = (row: TInstrument) => {
         const stationObject = getListsStore().getStationObject(row.station)
-        console.log()
         runInAction(() => {
             this.setID(row.id)
             this.setName(row.name)
