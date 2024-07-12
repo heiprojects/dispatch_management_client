@@ -7,6 +7,7 @@ import getListsStore from "../lists";
 
 class AuthStore {
     admin = observable.box<TAdmin>(DEFAULT_ADMIN)
+    isSignedIn = observable.box<boolean>(false)
 
     email = observable.box<string>("");
     password = observable.box<string>("");
@@ -14,6 +15,18 @@ class AuthStore {
     admin_id = computed(() => {
         return this.admin.get().id ?? -1
     })
+
+    setAdmin = (admin: TAdmin) => {
+        runInAction(() => {
+            this.admin.set(admin)
+        })
+    }
+
+    setIsSignedIn = (isSignedIn: boolean) => {
+        runInAction(() => {
+            this.isSignedIn.set(isSignedIn)
+        })
+    }
 
     setEmail = (email: string) => {
         runInAction(() => {
@@ -30,6 +43,12 @@ class AuthStore {
     signIn = async () => {
         await getListsStore().initLists()
         getNavigationStore().replacePage("dashboard")
+        this.setIsSignedIn(true)
+    }
+
+    signOut = async () => {
+        this.setIsSignedIn(false)
+        getNavigationStore().replacePage("")
     }
 }
 

@@ -4,6 +4,7 @@ import {NAVBAR_ENTRIES} from "../../../constants/navigation.ts";
 import {Link, useLocation} from 'react-router-dom';
 import i18n from "../../i18n/i18n.ts";
 import getNavigationStore from "../../../stores/navigation";
+import getAuthStore from "../../../stores/auth";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 //@ts-ignore
@@ -23,15 +24,23 @@ const Navbar = () => {
                     <Typography color={"white"} variant="h5" sx={{flexGrow: 1, textAlign: 'center', pt: 2, pb: 2}}>
                         Health Agent Dispatch System
                     </Typography>
-                    <Box sx={{ flexGrow: 1, pl: 1, pr: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
-                        <Button
+                    <Box sx={{
+                        flexGrow: 1,
+                        pl: 1,
+                        pr: 1,
+                        display: 'flex',
+                        justifyContent: 'flex-end',
+                        alignItems: 'center'
+                    }}>
+                        {getAuthStore().isSignedIn.get() ? <Button
                             variant="contained"
                             color="secondary"
-                            onClick={() => {
+                            onClick={async () => {
+                                await getAuthStore().signOut()
                             }}
                         >
                             {i18n.get("SIGN_OUT_BUTTON")}
-                        </Button>
+                        </Button> : null}
                     </Box>
                 </Box>
 
