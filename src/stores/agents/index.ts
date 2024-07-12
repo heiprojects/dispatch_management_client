@@ -7,6 +7,7 @@ import {TCreateAgentRequest, TUpdateAgentRequest} from "../../types/server.ts";
 import getAuthStore from "../auth";
 import getListsStore from "../lists";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
+import {isLebaneseMobileNumber} from "../../utils/phone.ts";
 
 class AgentsStore {
     agents = observable.box<TAgent[]>([])
@@ -28,14 +29,11 @@ class AgentsStore {
 
     isPhoneNumberValid = computed(() => {
         return this.phone.get().length > 0
-            && this.phone.get().length === 8
-            && !isNaN(parseInt(this.phone.get()))
-            && `${parseInt(this.phone.get())}` === this.phone.get()
+            && isLebaneseMobileNumber(this.phone.get())
     })
 
     isCreateAgentSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
-            && this.phone.get().length > 0
             && this.isPhoneNumberValid.get()
             && this.station.get().id > -1
             && this.gender.get().id > -1

@@ -1,5 +1,5 @@
 const development = {
     env: "DEVELOPMENT",
-    API_URL: "https://humble-widely-tahr.ngrok-free.app/"
+    API_URL: "https://humanitarianengineering.xyz/"
 }
 export default  development
