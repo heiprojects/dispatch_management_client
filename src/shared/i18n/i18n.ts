@@ -50,6 +50,7 @@ export type TI18nKeys =
     | "UPDATE_PATIENT_MODAL_TITLE"
     | "UPDATE_PATIENT_BUTTON"
     | "SIGN_OUT_BUTTON"
+    | "PATIENT_AUTOCOMPLETE"
 
 export type TI18nData = {
     ENG: string;
@@ -205,6 +206,9 @@ const i18n: TI18n = {
         },
         SIGN_OUT_BUTTON: {
             ENG: "Sign Out"
+        },
+        PATIENT_AUTOCOMPLETE: {
+            ENG: "Select Patient"
         }
     },
     setLanguage(language: TLanguage) {

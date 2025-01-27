@@ -13,7 +13,7 @@ const GetEventsForm = ComponentThemeWrapper(() => {
             variant="contained"
             color="primary"
             size={'large'}
-            onClick={() => getEventsStore().getEvents()}
+            onClick={() => getEventsStore().getEvents(1)}
             sx={{ml: 3, mt: 2, mb: 2, minWidth: "15%"}}
         >
             {i18n.get('SHOW_EVENTS')}

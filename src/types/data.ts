@@ -36,12 +36,12 @@ export type TInstrument = {
 
 export type TEvent = {
     id: number
-    admin_id: number,
+    time: string,
+    admin: number,
     patient: TPatient,
     agents: TAgent[],
     category: TEventCategory,
     event_status: TEventStatus,
-    time: Date,
     is_deleted: boolean,
     created_at: string,
     updated_at: string,

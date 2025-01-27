@@ -47,22 +47,28 @@ const Navbar = () => {
                 {isInLoginPage ? null : <Toolbar>
                     <Box>
                         <Tabs
+                            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                            //@ts-ignore
+                            textColor={"text.primary"}
                             value={getNavigationStore().selectedTab.get()}
+                            role="navigation"
                             onChange={(_, newValue) => {
+                                console.log("newValue", newValue, typeof newValue)
                                 getNavigationStore().setSelectedTab(newValue)
                             }}
-                            sx={{
-                                '& .Mui-selected': {
-                                    color: "white", // Change this to your desired color,
-                                    textDecoration: "underline"
-                                },
-                            }}
+                            // sx={{
+                            //     '& .Mui-selected': {
+                            //         color: "white", // Change this to your desired color,
+                            //         textDecoration: "underline"
+                            //     },
+                            // }}
                         >
                             {NAVBAR_ENTRIES.map((entry) => {
                                 return (
-                                    <Tab key={entry.link} label={i18n.get(entry.title)}
+                                    <Tab  tabIndex={entry.id} key={entry.link} label={i18n.get(entry.title)}
                                          component={Link}
-                                         to={entry.link}/>
+                                         to={entry.link}
+                                    />
                                 )
                             })}
                         </Tabs>

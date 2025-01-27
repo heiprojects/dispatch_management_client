@@ -23,6 +23,11 @@ class PatientsStore {
     dateOfBirth = observable.box<string>("2024-06-01");
     name = observable.box("");
 
+    isAutoCompleteLoading = observable.box<boolean>(false)
+    patientNameQuery = observable.box<string>("")
+    patientsQueryResult = observable.box<TPatient[]>([])
+
+
     isCreatePatientSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
             && this.location.get().length > 0
@@ -109,6 +114,24 @@ class PatientsStore {
         runInAction(() => {
             this.name.set(value);
         });
+    }
+
+    setPatientNameQuery = (value: string) => {
+        runInAction(() => {
+            this.patientNameQuery.set(value);
+        })
+    }
+
+    setPatientsQueryResult = (patients: TPatient[]) => {
+        runInAction(() => {
+            this.patientsQueryResult.set(patients)
+        })
+    }
+
+    setAutoCompleteLoading = (isLoading: boolean) => {
+        runInAction(() => {
+            this.isAutoCompleteLoading.set(isLoading)
+        })
     }
 
     checkUnique = (patient: TPatient) => {
@@ -256,9 +279,38 @@ class PatientsStore {
                 })
             }
         }
-
     }
 
+    getPatientsByPatientName = async () => {
+        if(this.isAutoCompleteLoading.get()){
+            return;
+        }
+        this.setAutoCompleteLoading(true);
+
+        const patientNameQuery = this.patientNameQuery.get();
+        const result = await apiAdapter.getPatientsByNames(patientNameQuery)
+        console.log("result", result);
+        if (result.status === "SUCCESS") {
+            const patients = result.data ?? []
+            const parsedPatients = patients.map((patient) => {
+                return {
+                    id: patient.id,
+                    admin: patient.admin,
+                    name: patient.name,
+                    location: patient.location,
+                    date_of_birth: patient.date_of_birth,
+                    is_active: patient.is_active,
+                    created_at: dateHelper.getFormattedDate(new Date(patient.created_at)),
+                    updated_at: dateHelper.getFormattedDate(new Date(patient.updated_at)),
+                }
+            })
+            runInAction(() => {
+                this.setPatientsQueryResult(parsedPatients)
+            })
+        }
+
+        this.setAutoCompleteLoading(false)
+    }
 }
 
 const getPatientsStore = memoize(() => new PatientsStore(), () =>

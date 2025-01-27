@@ -66,10 +66,19 @@ export type TSignInResponse = TApiResponse<{
     admin_id: number
 }>
 
+export type TCreateEventRequest = {
+    time:string,
+    is_deleted: number,
+    admin: number,
+    patient:number,
+    category: number,
+    event_status: number
+}
+
 export type TGetEventsResponse = {
     "count": number,
-    "next": number,
-    "previous": number,
+    "next": string,
+    "previous": string,
     "results": TEvent[]
 }
 

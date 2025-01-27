@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {Typography, Box} from '@mui/material';
 import EventTable from "./components/EventsTable.tsx";
 import CustomModal from "../../shared/ui-components/CustomModal";
@@ -11,15 +11,9 @@ import UpdateEventForm from "./components/UpdateEventForm.tsx";
 import FloatingAddButton from "../../shared/ui-components/FloatingAddButton";
 
 const EventsPage = ComponentThemeWrapper(() => {
-    const [open, setOpen] = useState(false);
-
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
-
-    const handleClose = () => {
-        setOpen(false);
-    };
+    useEffect(() => {
+        getEventsStore().getEvents(1)
+    }, []);
 
     return (
         <>
@@ -32,14 +26,16 @@ const EventsPage = ComponentThemeWrapper(() => {
             <Box sx={{width: '100%', mt: 4}}>
                 <EventTable/>
             </Box>
-            <FloatingAddButton onClick={handleClickOpen}/>
+            <FloatingAddButton onClick={() => getEventsStore().setIsCreateModalOpen(true)}/>
             <CustomModal content={
-                <AddEventForm handleClose={handleClose}/>
-            } modalTitle={"CREATE_EVENT_MODAL_TITLE"} handleClose={handleClose} isOpen={open}
+                <AddEventForm handleClose={() => getEventsStore().setIsCreateModalOpen(false)}/>
+            } modalTitle={"CREATE_EVENT_MODAL_TITLE"} handleClose={() => getEventsStore().setIsCreateModalOpen(false)}
+                         isOpen={getEventsStore().isCreateModalOpen.get()}
             />
             <CustomModal content={
                 <UpdateEventForm handleClose={getEventsStore().closeEditEventModal}/>
-            } modalTitle={"UPDATE_EVENT_MODAL_TITLE"} handleClose={getEventsStore().closeEditEventModal} isOpen={getEventsStore().isEditModalOpen.get()}
+            } modalTitle={"UPDATE_EVENT_MODAL_TITLE"} handleClose={getEventsStore().closeEditEventModal}
+                         isOpen={getEventsStore().isEditModalOpen.get()}
             />
         </>
     );

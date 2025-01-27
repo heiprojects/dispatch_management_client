@@ -82,6 +82,7 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                 type="submit"
                 variant="contained"
                 color="primary"
+                size={"large"}
                 disabled={!getAgentsStore().isCreateAgentSubmitButtonEnabled.get()}
                 sx={{mt: 3, mb: 2}}
             >

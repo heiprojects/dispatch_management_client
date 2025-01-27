@@ -2,17 +2,24 @@ import {memoize} from "lodash";
 import {observable, runInAction} from "mobx";
 import {TEvent} from "../../types/data.ts";
 import apiAdapter from "../../api";
+import dateHelper from "../../utils/dateHelper.ts";
+import {TCreateEventRequest} from "../../types/server.ts";
+import getAuthStore from "../auth";
 
 
 class EventsStore {
     events = observable.box<TEvent[]>([])
+    totalRows = observable.box<number>(0)
+    previous = observable.box<number>(0)
+    next = observable.box<number>(0)
 
+    isLoading = observable.box<boolean>(false)
     errorMessage = observable.box<string>("")
+    isCreateModalOpen = observable.box<boolean>(false)
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
-    selectedAgentsIDs = observable.box<number[]>([])
-    selectedPatientsIDs = observable.box<number[]>([])
+    selectedPatientsID = observable.box<number>(-1)
     isAIAssisted = observable.box<boolean>(true)
 
     setID = (id: number) => {
@@ -27,6 +34,45 @@ class EventsStore {
         })
     }
 
+    addEvent = (event: TEvent) => {
+        runInAction(() => {
+            this.events.get().push(event)
+        })
+    }
+
+    updateEvent = (event: TEvent) => {
+        const agentIndex = this.events.get().findIndex(e => e.id === event.id)
+        if (agentIndex > -1) {
+            runInAction(() => {
+                this.events.get()[agentIndex] = event
+            })
+        }
+    }
+
+    setIsLoading = (isLoading: boolean) => {
+        runInAction(() => {
+            this.isLoading.set(isLoading)
+        })
+    }
+
+    setTotalRows = (totalRows: number) => {
+        runInAction(() => {
+            this.totalRows.set(totalRows)
+        })
+    }
+
+    setPrevious = (previous: number) => {
+        runInAction(() => {
+            this.previous.set(previous)
+        })
+    }
+
+    setNext = (next: number) => {
+        runInAction(() => {
+            this.next.set(next)
+        })
+    }
+
     setErrorMessage = (errorMessage: string) => {
         runInAction(
             () => {
@@ -35,21 +81,22 @@ class EventsStore {
         )
     }
 
+    setIsCreateModalOpen = (isOpen: boolean) => {
+        runInAction(() => {
+            this.isCreateModalOpen.set(isOpen)
+        })
+
+    }
+
     setIsEditModalOpen = (isOpen: boolean) => {
         runInAction(() => {
             this.isEditModalOpen.set(isOpen)
         })
     }
 
-    setSelectedAgentsIDs = (selectedAgentsIDs: number[]) => {
+    setSelectedPatientsID = (selectedPatientsID: number) => {
         runInAction(() => {
-            this.selectedAgentsIDs.set(selectedAgentsIDs)
-        })
-    }
-
-    setSelectedPatientsIDs = (selectedPatientsIDs: number[]) => {
-        runInAction(() => {
-            this.selectedPatientsIDs.set(selectedPatientsIDs)
+            this.selectedPatientsID.set(selectedPatientsID)
         })
     }
 
@@ -59,16 +106,63 @@ class EventsStore {
         })
     }
 
-    getEvents = async () => {
-        const result = await apiAdapter.getEvents()
+    checkUnique = (event: TEvent) => {
+        const eventIndex = this.events.get().findIndex(e => e.id === event.id)
+        return eventIndex === -1;
+    }
+
+    getEvents = async (pageNumber: number) => {
+        if (this.isLoading.get()) {
+            return
+        }
+        this.setIsLoading(true)
+
+        const result = await apiAdapter.getEvents(pageNumber)
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {
-            const eventsData = result.data
-            const events = eventsData?.results ?? []
-            this.setEvents(events)
+            const events = result.data?.results ?? []
+            const count = result.data?.count ?? 0
+            const next = result.data?.next ?? "=0"
+            const nextNumber = parseInt(next.split("=")[1])
+            const previous = result.data?.previous ?? "=0"
+            const previousNumber = parseInt(previous.split("=")[1])
+
+            events.forEach((event: TEvent) => {
+                const parsedEvent = {
+                    id: event.id ?? -1,
+                    time: dateHelper.getFormattedDate(new Date(event.time)) ?? "",
+                    admin: event.admin ?? -1,
+                    patient: event.patient ?? {},
+                    agents: event.agents ?? [],
+                    category: event.category ?? "",
+                    event_status: event.event_status ?? "",
+                    is_deleted: event.is_deleted ?? false,
+                    created_at: dateHelper.getFormattedDate(new Date(event.created_at)) ?? "",
+                    updated_at: dateHelper.getFormattedDate(new Date(event.updated_at)) ?? ""
+                }
+                if (this.checkUnique(event)) {
+                    this.addEvent(parsedEvent)
+                } else {
+                    this.updateEvent(parsedEvent)
+                }
+            })
+
+            runInAction(() => {
+                this.setNext(nextNumber)
+                this.setPrevious(previousNumber)
+                this.setTotalRows(count)
+            })
         } else {
             const errorMessage = result.error.errorMessage ?? ""
             this.setErrorMessage(errorMessage)
+        }
+        this.setIsLoading(false)
+    }
+
+    loadMore = async () => {
+        const next = this.next.get()
+        if (next !== 0) {
+            await this.getEvents(next)
         }
     }
 
@@ -85,19 +179,38 @@ class EventsStore {
         })
     }
 
+    createEvent = async () => {
+        const newEvent: TCreateEventRequest = {
+            admin: getAuthStore().admin_id.get(),
+            patient: this.selectedPatientsID.get(),
+            category: 1,
+            event_status: 1,
+            time: "",
+            is_deleted: 0
+        }
+        const result = await apiAdapter.createEvent(newEvent)
+        const code = result.status ?? "ERROR"
+        if (code === "SUCCESS") {
+            if (result?.data) {
+                this.addEvent(result?.data)
+            }
+        }
+    }
+
     deleteEvent = async (row: TEvent) => {
         const targetEventID = row.id
-        const deactivatedEventIndex = this.events.get().findIndex(agent => agent.id === targetEventID)
-        if (deactivatedEventIndex === -1) {
+        const deletedEventIndex = this.events.get().findIndex(event => event.id === targetEventID)
+        if (deletedEventIndex === -1) {
             return
         }
 
         const result = await apiAdapter.deleteEvent({id: targetEventID})
         const status = result.status ?? 'ERROR'
         if (status === "SUCCESS") {
-            if (deactivatedEventIndex > -1) {
+            if (deletedEventIndex > -1) {
                 runInAction(() => {
-                    this.events.get()[deactivatedEventIndex].is_deleted = true
+                    const filteredEvents = this.events.get().filter(event => event.id !== targetEventID)
+                    this.setEvents(filteredEvents)
                 })
             }
         }

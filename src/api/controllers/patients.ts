@@ -63,6 +63,15 @@ const patientsAPIAdapter = {
             type: "PRIVATE"
         })
     },
+
+    async getPatientsByNames(nameQuery: string): Promise<CustomApiPostResponse<TPatient[]>> {
+        return apiRequest<TPatient[]>({
+            method: "GET",
+            data: {},
+            path: `patient/autocomplete/?q=${nameQuery}`,
+            type: "PRIVATE"
+        })
+    }
 }
 export default patientsAPIAdapter
 
