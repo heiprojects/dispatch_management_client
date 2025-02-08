@@ -49,14 +49,8 @@ const InstrumentTable = ComponentThemeWrapper(() => {
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}
             onRowsPerPageChange={handleRowsPerPageChange}
-            isEditable={true}
-            onEditRow={(row: TInstrument) => {
-                getInstrumentsStore().showEditInstrumentModal(row)
-            }}
-            isDeletable={true}
-            onDeleteRow={(row:TInstrument) => {
-                getInstrumentsStore().deleteInstrument(row.id)
-            }}
+            isEditable={false}
+            isDeletable={false}
         />
     );
 });

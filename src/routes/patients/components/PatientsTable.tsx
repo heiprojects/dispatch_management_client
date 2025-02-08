@@ -50,14 +50,8 @@ const PatientTable = ComponentThemeWrapper(() => {
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}
             onRowsPerPageChange={handleRowsPerPageChange}
-            isEditable={true}
-            onEditRow={(row: TPatient) => {
-                getPatientsStore().showEditPatientModal(row)
-            }}
-            isDeactivatable={true}
-            onDeactivateRow={(row:TPatient) => {
-                getPatientsStore().changePatientStatus(row)
-            }}
+            isEditable={false}
+            isDeactivatable={false}
         />
     );
 });

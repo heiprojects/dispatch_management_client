@@ -41,14 +41,8 @@ const EventTable = ComponentThemeWrapper(() => {
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}
             onRowsPerPageChange={handleRowsPerPageChange}
-            isEditable={true}
-            onEditRow={(row: TEvent) => {
-                getEventsStore().showEditEventModal(row)
-            }}
-            isDeletable={true}
-            onDeleteRow={(row: TEvent) => {
-                getEventsStore().deleteEvent(row)
-            }}
+            isEditable={false}
+            isDeletable={false}
         />
     );
 });
