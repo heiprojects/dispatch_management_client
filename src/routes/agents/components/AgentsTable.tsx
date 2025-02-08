@@ -48,14 +48,8 @@ const AgentTable = ComponentThemeWrapper(() => {
             rowsPerPage={rowsPerPage}
             onPageChange={handlePageChange}
             onRowsPerPageChange={handleRowsPerPageChange}
-            isEditable={true}
-            onEditRow={(row: TAgent) => {
-                getAgentsStore().showEditAgentModal(row)
-            }}
-            isDeactivatable={true}
-            onDeactivateRow={(row: TAgent) => {
-                getAgentsStore().changeAgentStatus(row)
-            }}
+            isEditable={false}
+            isDeactivatable={false}
         />
     );
 });
