@@ -10,10 +10,10 @@ const instrumentsAPIAdapter = {
     async getInstruments(pageNumber: number): Promise<CustomApiPostResponse<TGetInstrumentsResponse>> {
         return apiRequest<TGetInstrumentsResponse>({method: "GET", data: {}, path: `instrument/?page=${pageNumber}`, type: "PRIVATE"})
     },
-    async updateInstrument({id, name, station, quantity, is_deleted}: TUpdateInstrumentRequest) {
+    async updateInstrument({id, name, quantity, is_deleted}: TUpdateInstrumentRequest) {
         return apiRequest<TInstrument>({
             method: "PATCH", data: {
-                 name, station, quantity, is_deleted
+                 name, quantity, is_deleted
             }, path: `instrument/${id}/`, type: "PRIVATE"
         })
     },

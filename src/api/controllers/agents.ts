@@ -7,7 +7,6 @@ const agentsAPIAdapter = {
     async createAgent({
                           name,
                           gender,
-                          station,
                           phone,
                           date_of_birth,
                           admin,
@@ -15,7 +14,7 @@ const agentsAPIAdapter = {
                       }: TCreateAgentRequest): Promise<CustomApiPostResponse<TAgent>> {
         return apiRequest<TAgent>({
             method: "POST",
-            data: {admin, name, gender, station, phone, date_of_birth, is_active},
+            data: {admin, name, gender, phone, date_of_birth, is_active},
             path: `agents/`,
             type: "PRIVATE"
         })
@@ -27,13 +26,12 @@ const agentsAPIAdapter = {
                           id,
                           name,
                           gender,
-                          station,
                           phone,
                           date_of_birth
                       }: TUpdateAgentRequest): Promise<CustomApiPostResponse<TAgent>> {
         return apiRequest<TAgent>({
             method: "PATCH",
-            data: {id, name, gender, station, phone, date_of_birth},
+            data: {id, name, gender, phone, date_of_birth},
             path: `agents/${id}/`,
             type: "PRIVATE"
         })

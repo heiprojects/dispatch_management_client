@@ -1,6 +1,6 @@
 import memoize from "lodash/memoize";
 import {computed, observable, runInAction} from "mobx";
-import {TGenderObject, TStationObject, TRoleObject, TAdmin} from "../../types/data.ts";
+import {TGenderObject, TRoleObject, TAdmin} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import {TListEntry} from "../../types/ui.ts";
 import dateHelper from "../../utils/dateHelper.ts";
@@ -10,7 +10,6 @@ class ListsStore {
     admins = observable.box<TAdmin[]>([])
     genders = observable.box<TGenderObject[]>([])
     roles = observable.box<TRoleObject[]>([])
-    stations = observable.box<TStationObject[]>([])
 
     gendersList = computed(() => {
         const gendersList: TListEntry<string>[] = this.genders.get().map((gender) => {
@@ -22,18 +21,6 @@ class ListsStore {
             return listEntry
         })
         return gendersList
-    })
-
-    stationsList = computed(() => {
-        const stationsList: TListEntry<string>[] = this.stations.get().map((station) => {
-            const listEntry: TListEntry<string> = {
-                id: station.id,
-                label: station.name,
-                value: station.name
-            }
-            return listEntry
-        })
-        return stationsList
     })
 
     rolesList = computed(() => {
@@ -54,12 +41,6 @@ class ListsStore {
         })
     }
 
-    setStations = (stations: TStationObject[]) => {
-        runInAction(() => {
-            this.stations.set(stations)
-        })
-    }
-
     setRoles = (roles: TRoleObject[]) => {
         runInAction(() => {
             this.roles.set(roles)
@@ -76,15 +57,6 @@ class ListsStore {
         return this.genders.get().find(genderObject => genderObject.id === id) ?? {id: -1, gender: ""}
     }
 
-
-    getStationObject = (id: number): TStationObject => {
-        return this.stations.get().find(stationObject => stationObject.id === id) ?? {
-            id: -1,
-            location: "",
-            name: "",
-            is_active: true
-        }
-    }
 
     getRoleObject = (id: number): TRoleObject => {
         return this.roles.get().find(roleObject => roleObject.id === id) ?? {id: -1, role: ""}
@@ -106,7 +78,6 @@ class ListsStore {
     initLists = async () => {
         await Promise.all([
             this.getGenders(),
-            this.getStations(),
             this.getRoles(),
             this.getAdmins()
         ])
@@ -142,22 +113,6 @@ class ListsStore {
         }
     }
 
-    getStations = async () => {
-        const result = await apiAdapter.getStations()
-        if (result.status === "SUCCESS") {
-            const stations = result.data?.results ?? []
-            const parsedStations = stations.map((station) => {
-                    return {
-                        id: station.id ?? -1,
-                        name: station.name ?? "",
-                        location: station.location ?? "",
-                        is_active: station.is_active ?? true
-                    }
-                }
-            )
-            this.setStations(parsedStations)
-        }
-    }
 
     getAdmins = async () => {
         const result = await apiAdapter.getAdmins()

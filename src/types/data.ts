@@ -1,11 +1,8 @@
 export type TAgent = {
     id: number,
-    admin: number,
     name: string,
     gender: number,
     phone: string,
-    station: number,
-    role: number
     date_of_birth: string,
     is_active: boolean,
     created_at: string,
@@ -78,13 +75,6 @@ export type TEventStatus = string
 export type TGenderObject = {
     "id": number,
     "gender": string
-}
-
-export type TStationObject = {
-    "id": number,
-    "name": string,
-    "location": string,
-    "is_active": true
 }
 
 export type TAuthObject = {

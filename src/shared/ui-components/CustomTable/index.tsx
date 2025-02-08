@@ -121,10 +121,6 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                                                                 (
                                                                     String(getListsStore().getGenderObject(value).gender)
                                                                 )
-                                                                : column.type === "station" && isValueNumber ?
-                                                                    (
-                                                                        String(getListsStore().getStationObject(value).name)
-                                                                    )
                                                                     :
                                                                     column.type === "role" && isValueNumber ?
                                                                         (

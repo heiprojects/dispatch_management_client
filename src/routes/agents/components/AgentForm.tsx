@@ -51,14 +51,6 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getAgentsStore().setPhone(e.target.value)
                         }}
                     />
-                    <CustomListPicker
-                        label={"STATION_INPUT_LABEL"}
-                        items={getListsStore().stationsList.get()}
-                        selectedItemID={getAgentsStore().station.get().id}
-                        onChange={(selectedItemID) => {
-                            const stationObject = getListsStore().getStationObject(selectedItemID)
-                            getAgentsStore().setStation(stationObject)
-                        }}/>
                     <CustomListPicker<string>
                         label={"GENDER_LIST_LABEL"}
                         items={getListsStore().gendersList.get()}

@@ -6,10 +6,7 @@ export const AGENTS_TABLE_COLUMNS: Array<ITableColumn<TAgent>> = [
     {id: 'name', label: 'Name'},
     {id: 'phone', label: 'Phone'},
     {id: 'gender', label: 'Gender', type: "gender"},
-    {id: 'station', label: 'Station', type: "station"},
     {id: 'date_of_birth', label: 'Date Of Birth'},
-    {id: 'role', label: "Role", type: "role"},
-    {id: 'admin', label: 'Admin', type: "admin"},
     {id: 'created_at', label: 'Added At'},
 ];
 

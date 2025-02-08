@@ -1,6 +1,6 @@
 import memoize from "lodash/memoize";
 import {computed, observable, runInAction} from "mobx";
-import {TAgent, TGenderObject, TStationObject} from "../../types/data.ts";
+import {TAgent, TGenderObject} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import dateHelper from "../../utils/dateHelper.ts";
 import {TCreateAgentRequest, TUpdateAgentRequest} from "../../types/server.ts";
@@ -8,9 +8,10 @@ import getAuthStore from "../auth";
 import getListsStore from "../lists";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
 import {isLebaneseMobileNumber} from "../../utils/phone.ts";
+import {MOCK_AGENT_DATA} from "../../constants/mock.ts";
 
 class AgentsStore {
-    agents = observable.box<TAgent[]>([])
+    agents = observable.box<TAgent[]>(MOCK_AGENT_DATA)
     totalRows = observable.box<number>(0)
     previous = observable.box<number>(0)
     next = observable.box<number>(0)
@@ -21,7 +22,6 @@ class AgentsStore {
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
-    station = observable.box<TStationObject>({id: -1, name: "", location: "", is_active: true});
     gender = observable.box<TGenderObject>({id: -1, gender: ""});
     dateOfBirth = observable.box<string>("2024-06-01");
     name = observable.box("");
@@ -35,7 +35,6 @@ class AgentsStore {
     isCreateAgentSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
             && this.isPhoneNumberValid.get()
-            && this.station.get().id > -1
             && this.gender.get().id > -1
             && this.dateOfBirth.get().length > 0
     })
@@ -112,11 +111,6 @@ class AgentsStore {
         });
     }
 
-    setStation = (value: TStationObject) => {
-        runInAction(() => {
-            this.station.set(value);
-        });
-    }
 
     setDateOfBirth = (dateOfBirth: string) => {
         runInAction(() => {
@@ -153,7 +147,6 @@ class AgentsStore {
             admin: getAuthStore().admin_id.get(),
             name: this.name.get(),
             phone: this.phone.get(),
-            station: this.station.get().id,
             date_of_birth: this.dateOfBirth.get(),
             gender: this.gender.get().id,
             is_active: true
@@ -186,12 +179,9 @@ class AgentsStore {
             agents.forEach((agent: TAgent) => {
                 const parsedAgent = {
                     id: agent.id ?? -1,
-                    admin: agent.admin ?? -1,
                     name: agent.name ?? "",
                     gender: agent.gender ?? "",
                     phone: agent.phone ?? "",
-                    station: agent.station ?? "",
-                    role: agent.role ?? -1,
                     date_of_birth: agent.date_of_birth ?? "",
                     is_active: agent.is_active ?? true,
                     created_at: dateHelper.getFormattedDate(new Date(agent.created_at ?? DEFAULT_DATE_TIME)),
@@ -226,13 +216,11 @@ class AgentsStore {
 
     showEditAgentModal = (row: TAgent) => {
         const genderObject = getListsStore().getGenderObject(row.gender)
-        const stationObject = getListsStore().getStationObject(row.station)
         runInAction(() => {
             this.setID(row.id)
             this.setName(row.name)
             this.setGender(genderObject)
             this.setPhone(row.phone)
-            this.setStation(stationObject)
             this.setDateOfBirth(row.date_of_birth)
             this.setIsEditModalOpen(true)
         })
@@ -256,7 +244,6 @@ class AgentsStore {
             id: editedAgentID,
             name: this.name.get(),
             phone: this.phone.get(),
-            station: this.station.get().id,
             date_of_birth: this.dateOfBirth.get(),
             gender: this.gender.get().id,
         }

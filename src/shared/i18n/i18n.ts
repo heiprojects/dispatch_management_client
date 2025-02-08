@@ -16,7 +16,6 @@ export type TI18nKeys =
     | "SIGN_IN_BUTTON"
     | "GENDER_LIST_LABEL"
     | "DATE_PICKER_LABEL"
-    | "STATION_INPUT_LABEL"
     | "LOCATION_INPUT_LABEL"
     | "CREATE_AGENT_BUTTON"
     | "PHONE_INPUT_LABEL"
@@ -102,9 +101,7 @@ const i18n: TI18n = {
         DATE_PICKER_LABEL: {
             ENG: "Date of Birth"
         },
-        STATION_INPUT_LABEL: {
-            ENG: "Station"
-        },
+
         LOCATION_INPUT_LABEL: {
             ENG: "Location"
         },

@@ -1,12 +1,11 @@
 import memoize from "lodash/memoize";
 import {computed, observable, runInAction} from "mobx";
-import { TInstrument, TStationObject} from "../../types/data.ts";
+import { TInstrument} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import dateHelper from "../../utils/dateHelper.ts";
 import {TCreateInstrumentRequest, TUpdateInstrumentRequest} from "../../types/server.ts";
 import getAuthStore from "../auth";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
-import getListsStore from "../lists";
 
 class InstrumentsStore {
     instruments = observable.box<TInstrument[]>([])
@@ -20,13 +19,11 @@ class InstrumentsStore {
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
-    station = observable.box<TStationObject>({id: -1, name: "", location: "", is_active: true});
     quantity = observable.box<number>(-1);
     name = observable.box("")
 
     isCreateInstrumentSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
-            && this.station.get().id > -1
             && this.quantity.get() >= 0
     })
 
@@ -99,12 +96,6 @@ class InstrumentsStore {
         });
     }
 
-    setStation = (station: TStationObject) => {
-        runInAction(() => {
-            this.station.set(station);
-        });
-    }
-
     setQuantity = (quantity: number) => {
         runInAction(() => {
             this.quantity.set(quantity);
@@ -121,7 +112,6 @@ class InstrumentsStore {
         runInAction(() => {
             this.id.set(-1)
             this.name.set("")
-            this.station.set({id: -1, name: "", location: "", is_active: true})
             this.quantity.set(-1)
         })
     }
@@ -137,7 +127,6 @@ class InstrumentsStore {
         const newInstrument: TCreateInstrumentRequest = {
             admin: getAuthStore().admin_id.get(),
             name: this.name.get(),
-            station: this.station.get().id,
             quantity: this.quantity.get(),
             is_deleted: false,
         }
@@ -226,12 +215,10 @@ class InstrumentsStore {
     }
 
     showEditInstrumentModal = (row: TInstrument) => {
-        const stationObject = getListsStore().getStationObject(row.station)
         runInAction(() => {
             this.setID(row.id)
             this.setName(row.name)
             this.setQuantity(row.quantity)
-            this.setStation(stationObject)
             this.setIsEditModalOpen(true)
         })
     }
@@ -249,7 +236,6 @@ class InstrumentsStore {
             id: editedInstrumentID,
             name: this.name.get(),
             quantity: this.quantity.get(),
-            station: this.station.get().id,
             is_deleted: false
         }
         const result = await apiAdapter.updateInstrument(instrumentUpdateData)
