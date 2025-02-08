@@ -42,7 +42,7 @@ class AuthStore {
 
     signIn = async () => {
         await getListsStore().initLists()
-        getNavigationStore().replacePage("dashboard")
+        getNavigationStore().replacePage("events")
         this.setIsSignedIn(true)
     }
 

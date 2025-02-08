@@ -19,8 +19,12 @@ class EventsStore {
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
-    selectedPatientsID = observable.box<number>(-1)
-    isAIAssisted = observable.box<boolean>(true)
+    eventTitle = observable.box<string>("")
+    selectedPatientID = observable.box<number>(-1)
+    selectedAgentsID = observable.box<number[]>([])
+    selectedChiefComplaintID = observable.box<number[]>([])
+    eventTime = observable.box<string>("")
+    eventNote = observable.box<string>("")
 
     setID = (id: number) => {
         runInAction(() => {
@@ -94,17 +98,44 @@ class EventsStore {
         })
     }
 
-    setSelectedPatientsID = (selectedPatientsID: number) => {
+    setEventTitle = (eventTitle: string ) => {
         runInAction(() => {
-            this.selectedPatientsID.set(selectedPatientsID)
+            this.eventTitle.set(eventTitle)
         })
     }
 
-    setIsAIAssisted = (isAIAssisted: boolean) => {
+    setSelectedPatientID = (selectedPatientID: number) => {
         runInAction(() => {
-            this.isAIAssisted.set(isAIAssisted)
+            this.selectedPatientID.set(selectedPatientID)
         })
     }
+
+
+    setSelectedAgentsID = (selectedAgentsID: number[]) => {
+        runInAction(() => {
+            this.selectedAgentsID.set(selectedAgentsID)
+        })
+    }
+
+
+    setSelectedChiefComplaintID = (selectedChiefComplaintID: number[]) => {
+        runInAction(() => {
+            this.selectedChiefComplaintID.set(selectedChiefComplaintID)
+        })
+    }
+
+    setEventTime = (eventTime: string ) => {
+        runInAction(() => {
+            this.eventTime.set(eventTime)
+        })
+    }
+
+    setEventNote = (eventNote: string ) => {
+        runInAction(() => {
+            this.eventNote.set(eventNote)
+        })
+    }
+
 
     checkUnique = (event: TEvent) => {
         const eventIndex = this.events.get().findIndex(e => e.id === event.id)
@@ -182,7 +213,7 @@ class EventsStore {
     createEvent = async () => {
         const newEvent: TCreateEventRequest = {
             admin: getAuthStore().admin_id.get(),
-            patient: this.selectedPatientsID.get(),
+            patient: this.selectedPatientID.get(),
             category: 1,
             event_status: 1,
             time: "",

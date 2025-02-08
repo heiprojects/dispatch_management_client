@@ -11,7 +11,7 @@ const CustomModal = ComponentThemeWrapper<{
 }>((props) => {
     const { content, modalTitle, isOpen, handleClose} = props
 
-    return (<Dialog open={isOpen} onClose={handleClose} fullWidth maxWidth="md">
+    return (<Dialog open={isOpen} onClose={handleClose} fullWidth maxWidth="sm">
         <DialogTitle>{i18n.get(modalTitle)}</DialogTitle>
         <DialogContent>
             {content}
