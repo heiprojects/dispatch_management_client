@@ -1,7 +1,7 @@
 import {
     Button,
     Box,
-    Grid
+    CardContent, Card
 } from '@mui/material';
 import getAgentsStore from "../../../stores/agents";
 import CustomListPicker from "../../../shared/ui-components/CustomListPicker";
@@ -26,8 +26,15 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
              }}
              noValidate
              sx={{mt: 1, display: "flex", flexDirection: "column", justifyContent: "center"}}>
-            <Grid container spacing={2}>
-                <Grid item xs={4}>
+            <Card
+                style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    padding: '20px',
+                    gap: '20px',
+                }}
+            >
+                <CardContent style={{display: 'flex', flexDirection: 'column', gap: '20px'}}>
                     <CustomTextInput
                         label={"NAME_INPUT_LABEL"}
                         value={getAgentsStore().name.get()}
@@ -35,8 +42,6 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getAgentsStore().setName(e.target.value)
                         }}
                     />
-                </Grid>
-                <Grid item xs={4}>
                     <CustomTextInput
                         label={"PHONE_INPUT_LABEL"}
                         value={getAgentsStore().phone.get()}
@@ -46,8 +51,6 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getAgentsStore().setPhone(e.target.value)
                         }}
                     />
-                </Grid>
-                <Grid item xs={4}>
                     <CustomListPicker
                         label={"STATION_INPUT_LABEL"}
                         items={getListsStore().stationsList.get()}
@@ -56,8 +59,6 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                             const stationObject = getListsStore().getStationObject(selectedItemID)
                             getAgentsStore().setStation(stationObject)
                         }}/>
-                </Grid>
-                <Grid item xs={4}>
                     <CustomListPicker<string>
                         label={"GENDER_LIST_LABEL"}
                         items={getListsStore().gendersList.get()}
@@ -67,8 +68,6 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getAgentsStore().setGender(genderObject)
                         }}
                     />
-                </Grid>
-                <Grid item xs={4}>
                     <DatePickerComponent
                         label={"DATE_PICKER_LABEL"}
                         selectedDate={getAgentsStore().dateOfBirth.get()}
@@ -76,18 +75,18 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getAgentsStore().setDateOfBirth(date)
                         }}
                     />
-                </Grid>
-            </Grid>
-            <Button
-                type="submit"
-                variant="contained"
-                color="primary"
-                size={"large"}
-                disabled={!getAgentsStore().isCreateAgentSubmitButtonEnabled.get()}
-                sx={{mt: 3, mb: 2}}
-            >
-                {i18n.get(actionLabel)}
-            </Button>
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        color="primary"
+                        size={"large"}
+                        disabled={!getAgentsStore().isCreateAgentSubmitButtonEnabled.get()}
+                        sx={{mt: 3, mb: 2}}
+                    >
+                        {i18n.get(actionLabel)}
+                    </Button>
+                </CardContent>
+            </Card>
         </Box>
     );
 });
