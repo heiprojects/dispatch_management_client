@@ -1,7 +1,7 @@
 import {
     Button,
     Box,
-    Grid
+    CardContent, Card
 } from '@mui/material';
 import getPatientsStore from "../../../stores/patients";
 import {observer} from "mobx-react-lite";
@@ -24,8 +24,15 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
              }}
              noValidate
              sx={{mt: 1, display: "flex", flexDirection: "column", justifyContent: "center"}}>
-            <Grid container spacing={2}>
-                <Grid item xs={4}>
+            <Card
+                style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    padding: '20px',
+                    gap: '20px',
+                }}
+            >
+                <CardContent style={{display: 'flex', flexDirection: 'column', gap: '20px'}}>
                     <CustomTextInput
                         label={"NAME_INPUT_LABEL"}
                         value={getPatientsStore().name.get()}
@@ -33,16 +40,14 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getPatientsStore().setName(e.target.value)
                         }}
                     />
-                </Grid>
-                <Grid item xs={4}>
+
                     <CustomTextInput
                         label={"LOCATION_INPUT_LABEL"}
                         value={getPatientsStore().location.get()}
                         onChange={(e) => {
                             getPatientsStore().setLocation(e.target.value)
                         }}/>
-                </Grid>
-                <Grid item xs={4}>
+
                     <DatePickerComponent
                         label={"DATE_PICKER_LABEL"}
                         selectedDate={getPatientsStore().dateOfBirth.get()}
@@ -51,17 +56,17 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getPatientsStore().setDateOfBirth(date)
                         }}
                     />
-                </Grid>
-            </Grid>
-            <Button
-                type="submit"
-                variant="contained"
-                color="primary"
-                disabled={!getPatientsStore().isCreatePatientSubmitButtonEnabled.get()}
-                sx={{mt: 3, mb: 2}}
-            >
-                {i18n.get(actionLabel)}
-            </Button>
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        color="primary"
+                        disabled={!getPatientsStore().isCreatePatientSubmitButtonEnabled.get()}
+                        sx={{mt: 3, mb: 2}}
+                    >
+                        {i18n.get(actionLabel)}
+                    </Button>
+                </CardContent>
+            </Card>
         </Box>
     );
 });
