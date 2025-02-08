@@ -35,7 +35,7 @@ export type TI18nKeys =
     | "DEACTIVATE_COLUMN"
     | "DELETE_COLUMN"
     | "UPDATE_AGENT_BUTTON"
-    | "GENDER_NONE"
+    | "NONE_VALUE"
     | "GENDER_MALE"
     | "GENDER_FEMALE"
     | "HAPPENING_NOW"
@@ -50,6 +50,7 @@ export type TI18nKeys =
     | "UPDATE_PATIENT_BUTTON"
     | "SIGN_OUT_BUTTON"
     | "PATIENT_AUTOCOMPLETE"
+    | "COUNTRY_CODE_LABEL"
 
 export type TI18nData = {
     ENG: string;
@@ -168,7 +169,7 @@ const i18n: TI18n = {
         UPDATE_AGENT_MODAL_TITLE: {
             ENG: "Update Agents"
         },
-        GENDER_NONE: {
+        NONE_VALUE: {
             ENG: "None"
         },
         GENDER_MALE: {
@@ -206,6 +207,9 @@ const i18n: TI18n = {
         },
         PATIENT_AUTOCOMPLETE: {
             ENG: "Select Patient"
+        },
+        COUNTRY_CODE_LABEL: {
+            ENG: "Country Code"
         }
     },
     setLanguage(language: TLanguage) {

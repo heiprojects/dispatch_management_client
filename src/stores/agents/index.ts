@@ -7,8 +7,9 @@ import {TCreateAgentRequest, TUpdateAgentRequest} from "../../types/server.ts";
 import getAuthStore from "../auth";
 import getListsStore from "../lists";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
-import {isLebaneseMobileNumber} from "../../utils/phone.ts";
+import {isValidLebanesePhoneNumber, isValidPhoneNumber} from "../../utils/phone.ts";
 import {MOCK_AGENT_DATA} from "../../constants/mock.ts";
+import {LEBANON_COUNTRY_CODE_ID, TCountryCode} from "../../constants/country-phone-codes.ts";
 
 class AgentsStore {
     agents = observable.box<TAgent[]>(MOCK_AGENT_DATA)
@@ -25,15 +26,20 @@ class AgentsStore {
     gender = observable.box<TGenderObject>({id: -1, gender: ""});
     dateOfBirth = observable.box<string>("2024-06-01");
     name = observable.box("");
+    countryCode = observable.box<TCountryCode>("+961");
+    countryCodeID = observable.box<number>(LEBANON_COUNTRY_CODE_ID);
     phone = observable.box("");
 
     isPhoneNumberValid = computed(() => {
-        return this.phone.get().length > 0
-            && isLebaneseMobileNumber(this.phone.get())
+        const phoneNumber = this.phone.get()
+        return phoneNumber.length > 0
+            && isValidPhoneNumber(phoneNumber)
+            && !(this.countryCode.get() === "+961" && !isValidLebanesePhoneNumber(phoneNumber))
     })
 
     isCreateAgentSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
+            && this.countryCodeID.get()
             && this.isPhoneNumberValid.get()
             && this.gender.get().id > -1
             && this.dateOfBirth.get().length > 0
@@ -136,6 +142,17 @@ class AgentsStore {
         });
     }
 
+    setCountryCode = (value: TCountryCode) => {
+        runInAction(() => {
+            this.countryCode.set(value);
+        });
+    }
+
+    setCountryCodeID = (value: number) => {
+        runInAction(() => {
+            this.countryCodeID.set(value);
+        });
+    }
 
     checkUnique = (agent: TAgent) => {
         const agentIndex = this.agents.get().findIndex(a => a.id === agent.id)

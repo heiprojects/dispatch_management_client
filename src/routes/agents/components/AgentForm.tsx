@@ -10,6 +10,7 @@ import DatePickerComponent from "../../../shared/ui-components/CustomDatePicker"
 import CustomTextInput from "../../../shared/ui-components/CustomTextInput";
 import i18n, {TI18nKeys} from "../../../shared/i18n/i18n.ts";
 import getListsStore from "../../../stores/lists";
+import AgentPhoneInput from "./AgentPhoneInput.tsx";
 
 const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
     actionLabel: TI18nKeys,
@@ -42,20 +43,12 @@ const AgentForm = observer(({actionLabel, handleClose, onSubmit}: {
                             getAgentsStore().setName(e.target.value)
                         }}
                     />
-                    <CustomTextInput
-                        label={"PHONE_INPUT_LABEL"}
-                        value={getAgentsStore().phone.get()}
-                        maxLength={8}
-                        error={getAgentsStore().phone.get().length > 0 && !getAgentsStore().isPhoneNumberValid.get()}
-                        onChange={(e) => {
-                            getAgentsStore().setPhone(e.target.value)
-                        }}
-                    />
+                    <AgentPhoneInput />
                     <CustomListPicker<string>
                         label={"GENDER_LIST_LABEL"}
                         items={getListsStore().gendersList.get()}
                         selectedItemID={getAgentsStore().gender.get().id}
-                        onChange={(selectedItemID) => {
+                        onChangeID={(selectedItemID) => {
                             const genderObject = getListsStore().getGenderObject(selectedItemID)
                             getAgentsStore().setGender(genderObject)
                         }}

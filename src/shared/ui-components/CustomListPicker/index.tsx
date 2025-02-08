@@ -1,4 +1,4 @@
-import {FormControl, InputLabel, MenuItem, Select, SelectChangeEvent} from '@mui/material';
+import {FormControl, InputLabel, MenuItem, Select, SelectChangeEvent, SxProps, Theme} from '@mui/material';
 import i18n, {TI18nKeys} from "../../i18n/i18n.ts";
 import {TListEntry} from "../../../types/ui.ts";
 import {observer} from "mobx-react-lite";
@@ -7,14 +7,22 @@ const ListPicker = <T, >(props: {
     label: TI18nKeys
     items: TListEntry<T>[],
     selectedItemID: number,
-    onChange: (selectedItemID: number) => void
+    onChange?: (selectedItemValue: T) => void
+    onChangeID?: (selectedItemID: number) => void
+    sx?: SxProps<Theme>
+    showDefault?: boolean
 }) => {
-    const {label, items, selectedItemID, onChange} = props;
+    const {
+        label, items, selectedItemID, onChange = () => {
+        }, onChangeID = () => {
+        }, sx, showDefault = true
+    } = props;
 
     const handleChange = (event: SelectChangeEvent<number>) => {
         const selectedItem = items.find(item => item.id === event.target.value);
         if (selectedItem) {
-            onChange(selectedItem.id);
+            onChange(selectedItem.value);
+            onChangeID(selectedItem.id)
         }
     };
 
@@ -22,7 +30,7 @@ const ListPicker = <T, >(props: {
 
     return (
         <FormControl
-            sx={{marginTop: 2, marginBottom: 2}}
+            sx={{marginTop: 2, marginBottom: 2, ...sx}}
             fullWidth>
             <InputLabel
                 id="list-picker-label" color={"secondary"}>{i18n.get(label)}</InputLabel>
@@ -32,9 +40,11 @@ const ListPicker = <T, >(props: {
                 onChange={handleChange}
                 label={selectedItem.label}
             >
-                <MenuItem value="">
-                    <em>None</em>
-                </MenuItem>
+                {
+                    showDefault ? <MenuItem value="">
+                        <em>{i18n.get("NONE_VALUE")}</em>
+                    </MenuItem> : null
+                }
                 {items.map((item) => (
                     <MenuItem key={item.id} value={item.id}>
                         {item.label}
