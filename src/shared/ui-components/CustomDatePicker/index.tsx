@@ -5,11 +5,12 @@ import {ChangeEvent} from "react";
 type DatePickerProps = {
     label: TI18nKeys;
     selectedDate: string
+    disabled?: boolean
     onChange: (date: string) => void;
 };
 
 const DatePickerComponent = (props: DatePickerProps) => {
-    const {label, selectedDate, onChange} = props;
+    const {label, selectedDate, onChange, disabled = false} = props;
 
     const handleDateChange = (event: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
         onChange(event.target.value);
@@ -17,6 +18,7 @@ const DatePickerComponent = (props: DatePickerProps) => {
 
     return (
         <TextField
+            disabled={disabled}
             margin="normal"
             required
             fullWidth

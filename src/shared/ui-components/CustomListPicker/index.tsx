@@ -10,12 +10,14 @@ const ListPicker = <T, >(props: {
     onChange?: (selectedItemValue: T) => void
     onChangeID?: (selectedItemID: number) => void
     sx?: SxProps<Theme>
+    disabled?: boolean
     showDefault?: boolean
 }) => {
     const {
         label, items, selectedItemID, onChange = () => {
         }, onChangeID = () => {
-        }, sx, showDefault = true
+        }, sx, showDefault = true,
+        disabled = false
     } = props;
 
     const handleChange = (event: SelectChangeEvent<number>) => {
@@ -30,6 +32,7 @@ const ListPicker = <T, >(props: {
 
     return (
         <FormControl
+            disabled={disabled}
             sx={{marginTop: 2, marginBottom: 2, ...sx}}
             fullWidth>
             <InputLabel

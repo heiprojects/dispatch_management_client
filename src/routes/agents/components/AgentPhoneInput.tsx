@@ -5,10 +5,12 @@ import {COUNTRY_PHONE_CODES, TCountryCode} from "../../../constants/country-phon
 import CustomListPicker from "../../../shared/ui-components/CustomListPicker";
 import {ComponentThemeWrapper} from "../../../shared/theme";
 
-const AgentPhoneInput = ComponentThemeWrapper(() => {
+const AgentPhoneInput = ComponentThemeWrapper((props: {disabled: boolean}) => {
+    const { disabled = false } = props;
     return (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <CustomListPicker<TCountryCode>
+                disabled={disabled}
                 showDefault={false}
                 label={"COUNTRY_CODE_LABEL"}
                 items={COUNTRY_PHONE_CODES}
@@ -23,6 +25,7 @@ const AgentPhoneInput = ComponentThemeWrapper(() => {
 
             {/* Phone Number Input */}
             <CustomTextInput
+                disabled={disabled}
                 label={"PHONE_INPUT_LABEL"}
                 value={getAgentsStore().phone.get()}
                 maxLength={8}

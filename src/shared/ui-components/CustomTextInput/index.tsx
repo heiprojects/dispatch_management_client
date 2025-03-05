@@ -1,6 +1,6 @@
-import { ComponentThemeWrapper } from "../../theme";
-import i18n, { TI18nKeys } from "../../i18n/i18n.ts";
-import { TextField } from "@mui/material";
+import {ComponentThemeWrapper} from "../../theme";
+import i18n, {TI18nKeys} from "../../i18n/i18n.ts";
+import {TextField} from "@mui/material";
 
 type TCustomTextInputProps = {
     value: string;
@@ -10,12 +10,14 @@ type TCustomTextInputProps = {
     maxLength?: number;
     error?: boolean; // Add error prop
     helperText?: string; // Add helperText prop for error messages
+    disabled?: boolean
 }
 
 const CustomTextInput = ComponentThemeWrapper<TCustomTextInputProps>((props) => {
-    const { type = "text", label, onChange, value, maxLength, error, helperText } = props;
+    const {type = "text", label, onChange, value, maxLength, error, helperText, disabled = false} = props;
     return (
         <TextField
+            disabled={disabled}
             margin="normal"
             required
             fullWidth
@@ -26,7 +28,7 @@ const CustomTextInput = ComponentThemeWrapper<TCustomTextInputProps>((props) => 
             value={value}
             onChange={onChange}
             defaultValue={""}
-            inputProps={{ maxLength }}
+            inputProps={{maxLength}}
             error={error} // Use the error prop
             helperText={error ? helperText : ''} // Show helper text if there is an error
             sx={{

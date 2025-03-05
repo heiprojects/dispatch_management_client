@@ -34,7 +34,7 @@ export type TI18nKeys =
     | "EDIT_COLUMN"
     | "DEACTIVATE_COLUMN"
     | "DELETE_COLUMN"
-    | "UPDATE_AGENT_BUTTON"
+    | "DELETE_AGENT_BUTTON"
     | "NONE_VALUE"
     | "GENDER_MALE"
     | "GENDER_FEMALE"
@@ -164,8 +164,8 @@ const i18n: TI18n = {
         DELETE_COLUMN: {
             ENG: "Delete"
         },
-        UPDATE_AGENT_BUTTON: {
-            ENG: "Update agent"
+        DELETE_AGENT_BUTTON: {
+            ENG: "Delete agent"
         },
         UPDATE_AGENT_MODAL_TITLE: {
             ENG: "Update Agents"

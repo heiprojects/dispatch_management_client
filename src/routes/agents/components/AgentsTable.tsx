@@ -33,6 +33,10 @@ const AgentTable = ComponentThemeWrapper(() => {
         setPage(0);
     };
 
+    const onRowClick = (row: TAgent) => {
+        getAgentsStore().showEditAgentModal(row)
+    }
+
     const agents = getAgentsStore().agents.get()
     const totalRows = getAgentsStore().totalRows.get()
 
@@ -50,6 +54,7 @@ const AgentTable = ComponentThemeWrapper(() => {
             onRowsPerPageChange={handleRowsPerPageChange}
             isEditable={false}
             isDeactivatable={false}
+            onRowClick={onRowClick}
         />
     );
 });

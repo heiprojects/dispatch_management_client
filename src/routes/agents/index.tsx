@@ -7,7 +7,7 @@ import GetAgentsForm from "./components/GetAgentsForm.tsx";
 import CreateAgentForm from "./components/CreateAgentForm.tsx";
 import {ComponentThemeWrapper} from "../../shared/theme";
 import getAgentsStore from "../../stores/agents";
-import UpdateAgentForm from "./components/UpdateAgentForm.tsx";
+import DeleteAgentForm from "./components/DeleteAgentForm.tsx";
 
 const AgentsPage = ComponentThemeWrapper(() => {
     useEffect(() => {
@@ -38,7 +38,7 @@ const AgentsPage = ComponentThemeWrapper(() => {
             } modalTitle={"CREATE_AGENT_MODAL_TITLE"} handleClose={getAgentsStore().closeCreateAgentModal} isOpen={getAgentsStore().isCreateModalOpen.get()}
             />
             <CustomModal content={
-                <UpdateAgentForm handleClose={getAgentsStore().closeEditAgentModal}/>
+                <DeleteAgentForm handleClose={getAgentsStore().closeEditAgentModal}/>
             } modalTitle={"UPDATE_AGENT_MODAL_TITLE"} handleClose={getAgentsStore().closeEditAgentModal} isOpen={getAgentsStore().isEditModalOpen.get()}
             />
         </>

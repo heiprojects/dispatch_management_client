@@ -50,6 +50,7 @@ interface CustomTableProps<T extends TWithIsActiveOrDeleted> {
     onDeactivateRow?: (row: T) => void;
     isDeletable?: boolean,
     onDeleteRow?: (row: T) => void
+    onRowClick?: (row: T) => void
 }
 
 const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
@@ -70,9 +71,9 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                                                                       onDeactivateRow = () => {
                                                                       },
                                                                       isDeletable = false,
-                                                                      onDeleteRow = () => {
-                                                                      },
-                                                                  }: CustomTableProps<T>) => {
+                                                                      onDeleteRow = () => {},
+                                                                    onRowClick = () => {}
+}: CustomTableProps<T>) => {
     const paginatedData = data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
 
     return (
@@ -105,7 +106,7 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                         <TableBody>
                             {paginatedData.length > 0 ? (
                                 paginatedData.map((row, index) => (
-                                    <TableRow key={index}>
+                                    <TableRow key={index} onClick={() => onRowClick(row)}>
                                         {columns.map((column) => {
                                                 const value = row[column.id]
                                                 const isValueNumber = typeof value === "number"

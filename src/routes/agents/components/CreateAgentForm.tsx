@@ -4,7 +4,7 @@ import AgentForm from "./AgentForm.tsx";
 
 const CreateAgentForm = observer(({handleClose}: { handleClose: () => void }) => {
     return (
-        <AgentForm actionLabel={"CREATE_AGENT_BUTTON"} handleClose={handleClose} onSubmit={async () => {
+        <AgentForm actionLabel={"CREATE_AGENT_BUTTON"} isEditable={true} actionType={"add"} handleClose={handleClose} onSubmit={async () => {
             getAgentsStore().createAgent()
         }}/>);
 });

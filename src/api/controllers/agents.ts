@@ -53,23 +53,13 @@ const agentsAPIAdapter = {
             type: "PRIVATE"
         })
     },
-    async deactivateAgent({
+    async deleteAgent({
                               id,
                           }: { id: number }): Promise<CustomApiPostResponse<object>> {
         return apiRequest<TAgent>({
             method: "POST",
             data: {id},
-            path: `agents/${id}/deactivate/`,
-            type: "PRIVATE"
-        })
-    },
-    async activateAgent({
-                            id,
-                        }: { id: number }): Promise<CustomApiPostResponse<object>> {
-        return apiRequest<TAgent>({
-            method: "POST",
-            data: {id},
-            path: `agents/${id}/activate/`,
+            path: `agents/${id}/delete/`,
             type: "PRIVATE"
         })
     },

@@ -119,6 +119,15 @@ class AgentsStore {
         })
     }
 
+    removeAgent = (agentID: number) => {
+        const agentIndex = this.agents.get().findIndex(a => a.id === agentID)
+        if (agentIndex > -1) {
+            runInAction(() => {
+                this.agents.set(this.agents.get().filter((_, index) => index !== agentIndex));
+            })
+        }
+    }
+
     updateAgent = (agent: TAgent) => {
         const agentIndex = this.agents.get().findIndex(a => a.id === agent.id)
         if (agentIndex > -1) {
@@ -306,26 +315,20 @@ class AgentsStore {
         }
     }
 
-    changeAgentStatus = async (row: TAgent) => {
-        const targetAgentID = row.id
-        const deactivatedAgentIndex = this.agents.get().findIndex(agent => agent.id === targetAgentID)
-        if (deactivatedAgentIndex === -1) {
+    deleteAgent = async () => {
+        const targetAgentID = this.id.get();
+        const deletedAgentIndex = this.agents.get().findIndex(agent => agent.id === targetAgentID)
+        if (deletedAgentIndex === -1) {
             return
         }
 
-        const currentStatus = this.agents.get()[deactivatedAgentIndex].is_active
-        let result;
-        if (currentStatus) {
-            result = await apiAdapter.deactivateAgent({id: targetAgentID})
-        } else {
-            result = await apiAdapter.activateAgent({id: targetAgentID})
-        }
-
+        const result = await apiAdapter.deleteAgent({id: targetAgentID})
+        console.log("result",result)
         const status = result.status ?? 'ERROR'
         if (status === "SUCCESS") {
-            if (deactivatedAgentIndex > -1) {
+            if (deletedAgentIndex > -1) {
                 runInAction(() => {
-                    this.agents.get()[deactivatedAgentIndex].is_active = !currentStatus
+                    this.removeAgent(targetAgentID)
                 })
             }
         }
@@ -333,12 +336,12 @@ class AgentsStore {
 
     getAgentsByAgentName = async () => {
         const agentsNameQuery = this.agentsNameQuery.get();
-        if(agentsNameQuery === ""){
+        if (agentsNameQuery === "") {
             this.setAgentsQueryResult([])
             return;
         }
 
-        if(this.isAutoCompleteLoading.get()){
+        if (this.isAutoCompleteLoading.get()) {
             return;
         }
         this.setIsAutoCompleteLoading(true);
