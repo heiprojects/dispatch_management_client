@@ -1,5 +1,4 @@
 import axios from 'axios';
-import config from '../../config/index';
 
 export type CustomError = {
     errorCode: string;
@@ -24,7 +23,6 @@ export const apiRequest = async <T>({
     data: unknown;
     type: 'PUBLIC' | 'PRIVATE';
 }): Promise<CustomApiPostResponse<T>> => {
-    console.log("API REQUEST", "method", method, "path", path, "data", data)
     try {
         const publicHeaders: { [key: string]: string } = {
             'Content-Type': 'application/json',
@@ -37,14 +35,13 @@ export const apiRequest = async <T>({
         const headers = type === 'PRIVATE' ? privateHeaders : publicHeaders;
 
         const response = await axios<T>({
-            url: `${config.API_URL}${path}`,
+            url: `/api/${path}`,
             method,
             headers,
             data
         });
 
         const serverData = response.data ?? {} as T;
-        console.log("serverData", serverData)
         const serverStatusCodeDefined = response.status ?? 404;
         const serverStatus = serverStatusCodeDefined >= 200 && serverStatusCodeDefined < 300 ? 'SUCCESS' : 'ERROR';
         const errorCode = '';
@@ -61,7 +58,6 @@ export const apiRequest = async <T>({
             }
         };
     } catch (err) {
-        console.error("err", err)
         const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
         return {
             data: undefined,
