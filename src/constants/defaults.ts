@@ -3,8 +3,8 @@ import {TAdmin} from "../types/data.ts";
 
 export const DEFAULT_ADMIN: TAdmin = {
     id: 1,
-    username: "SEF_Admin",
-    password: "123",
+    username: "Wanes",
+    password: "123456",
     is_active: true,
     created_at: "2024-06-16T19:02:52.694777Z",
     updated_at: "2024-06-16T19:02:52.694837Z",

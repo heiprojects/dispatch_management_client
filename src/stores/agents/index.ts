@@ -8,11 +8,10 @@ import getAuthStore from "../auth";
 import getListsStore from "../lists";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
 import {isValidLebanesePhoneNumber, isValidPhoneNumber} from "../../utils/phone.ts";
-import {MOCK_AGENT_DATA} from "../../constants/mock.ts";
 import {LEBANON_COUNTRY_CODE_ID, TCountryCode} from "../../constants/country-phone-codes.ts";
 
 class AgentsStore {
-    agents = observable.box<TAgent[]>(MOCK_AGENT_DATA)
+    agents = observable.box<TAgent[]>([])
     totalRows = observable.box<number>(0)
     previous = observable.box<number>(0)
     next = observable.box<number>(0)
@@ -30,6 +29,10 @@ class AgentsStore {
     countryCodeID = observable.box<number>(LEBANON_COUNTRY_CODE_ID);
     phone = observable.box("");
 
+    isAutoCompleteLoading = observable.box<boolean>(false)
+    agentsNameQuery = observable.box<string>("")
+    agentsQueryResult = observable.box<TAgent[]>([])
+
     isPhoneNumberValid = computed(() => {
         const phoneNumber = this.phone.get()
         return phoneNumber.length > 0
@@ -44,6 +47,33 @@ class AgentsStore {
             && this.gender.get().id > -1
             && this.dateOfBirth.get().length > 0
     })
+
+    agentsOptions = computed((): { id: number; name: string }[] => {
+        const data = this.agentsQueryResult.get()
+        return data.map((p) => ({
+            id: p.id,
+            name: p.name,
+        }))
+    })
+
+    setAgentsNameQuery = (query: string) => {
+        runInAction(() => {
+            this.agentsNameQuery.set(query)
+        })
+    }
+
+    setAgentsQueryResult = (result: TAgent[]) => {
+        runInAction(() => {
+            this.agentsQueryResult.set(result)
+        })
+    }
+
+    setIsAutoCompleteLoading = (isLoading: boolean) => {
+        runInAction(() => {
+            this.isAutoCompleteLoading.set(isLoading)
+        })
+    }
+
 
     setIsLoading = (isLoading: boolean) => {
         runInAction(() => {
@@ -299,7 +329,40 @@ class AgentsStore {
                 })
             }
         }
+    }
 
+    getAgentsByAgentName = async () => {
+        const agentsNameQuery = this.agentsNameQuery.get();
+        if(agentsNameQuery === ""){
+            this.setAgentsQueryResult([])
+            return;
+        }
+
+        if(this.isAutoCompleteLoading.get()){
+            return;
+        }
+        this.setIsAutoCompleteLoading(true);
+
+        const result = await apiAdapter.getAgentsByNames(agentsNameQuery)
+        if (result.status === "SUCCESS") {
+            const agents = result.data ?? []
+            const parsedAgents = agents.map((agent) => {
+                return {
+                    id: agent.id ?? -1,
+                    name: agent.name ?? "",
+                    gender: agent.gender ?? "",
+                    phone: agent.phone ?? "",
+                    date_of_birth: agent.date_of_birth ?? "",
+                    is_active: agent.is_active ?? true,
+                    created_at: dateHelper.getFormattedDate(new Date(agent.created_at ?? DEFAULT_DATE_TIME)),
+                    updated_at: dateHelper.getFormattedDate(new Date(agent.updated_at ?? DEFAULT_DATE_TIME)),
+                }
+            })
+            runInAction(() => {
+                this.setAgentsQueryResult(parsedAgents)
+            })
+        }
+        this.setIsAutoCompleteLoading(false)
     }
 
 }

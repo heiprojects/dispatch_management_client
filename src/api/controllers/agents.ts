@@ -14,13 +14,30 @@ const agentsAPIAdapter = {
                       }: TCreateAgentRequest): Promise<CustomApiPostResponse<TAgent>> {
         return apiRequest<TAgent>({
             method: "POST",
-            data: {admin, name, gender, phone, date_of_birth, is_active},
+            // HT99 to remove: is_busy: false, has_car_available: true, station: 1, role: 1
+            data: {
+                admin,
+                name,
+                gender,
+                phone,
+                date_of_birth,
+                is_active,
+                is_busy: false,
+                has_car_available: true,
+                station: 1,
+                role: 1
+            },
             path: `agents/`,
             type: "PRIVATE"
         })
     },
     async getAgents(pageNumber: number): Promise<CustomApiPostResponse<TGetAgentsResponse>> {
-        return apiRequest<TGetAgentsResponse>({method: "GET", data: {}, path: `agents/?page=${pageNumber}`, type: "PRIVATE"})
+        return apiRequest<TGetAgentsResponse>({
+            method: "GET",
+            data: {},
+            path: `agents/?page=${pageNumber}`,
+            type: "PRIVATE"
+        })
     },
     async updateAgent({
                           id,
@@ -56,6 +73,14 @@ const agentsAPIAdapter = {
             type: "PRIVATE"
         })
     },
+    async getAgentsByNames(nameQuery: string): Promise<CustomApiPostResponse<TAgent[]>> {
+        return apiRequest<TAgent[]>({
+            method: "GET",
+            data: {},
+            path: `agents/autocomplete/?q=${nameQuery}`,
+            type: "PRIVATE"
+        })
+    }
 }
 export default agentsAPIAdapter
 

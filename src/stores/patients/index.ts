@@ -27,6 +27,13 @@ class PatientsStore {
     patientNameQuery = observable.box<string>("")
     patientsQueryResult = observable.box<TPatient[]>([])
 
+    patientsOptions = computed((): { id: number; name: string }[] => {
+        const data = this.patientsQueryResult.get()
+        return data.map((p) => ({
+            id: p.id,
+            name: p.name,
+        }))
+    })
 
     isCreatePatientSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
@@ -282,14 +289,18 @@ class PatientsStore {
     }
 
     getPatientsByPatientName = async () => {
+        const patientNameQuery = this.patientNameQuery.get();
+        if(patientNameQuery === ""){
+            this.setPatientsQueryResult([])
+            return;
+        }
+
         if(this.isAutoCompleteLoading.get()){
             return;
         }
         this.setAutoCompleteLoading(true);
 
-        const patientNameQuery = this.patientNameQuery.get();
         const result = await apiAdapter.getPatientsByNames(patientNameQuery)
-        console.log("result", result);
         if (result.status === "SUCCESS") {
             const patients = result.data ?? []
             const parsedPatients = patients.map((patient) => {

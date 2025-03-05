@@ -51,6 +51,7 @@ export type TI18nKeys =
     | "SIGN_OUT_BUTTON"
     | "PATIENT_AUTOCOMPLETE"
     | "COUNTRY_CODE_LABEL"
+    | "AGENT_AUTOCOMPLETE"
 
 export type TI18nData = {
     ENG: string;
@@ -207,6 +208,9 @@ const i18n: TI18n = {
         },
         PATIENT_AUTOCOMPLETE: {
             ENG: "Select Patient"
+        },
+        AGENT_AUTOCOMPLETE: {
+            ENG: "Select Agent"
         },
         COUNTRY_CODE_LABEL: {
             ENG: "Country Code"

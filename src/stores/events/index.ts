@@ -1,5 +1,5 @@
 import {memoize} from "lodash";
-import {observable, runInAction} from "mobx";
+import {computed, observable, runInAction} from "mobx";
 import {TEvent} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import dateHelper from "../../utils/dateHelper.ts";
@@ -25,6 +25,16 @@ class EventsStore {
     selectedChiefComplaintID = observable.box<number[]>([])
     eventTime = observable.box<string>("")
     eventNote = observable.box<string>("")
+
+
+    isCreateEventSubmitButtonEnabled = computed(() => {
+        return this.eventTitle.get().length > 0
+            && this.eventNote.get().length > 0
+            && this.eventTime.get().length > 0
+            && this.selectedPatientID.get() !== -1
+            && this.selectedChiefComplaintID.get().length > 0
+            && this.selectedAgentsID.get().length > 0
+    })
 
     setID = (id: number) => {
         runInAction(() => {
