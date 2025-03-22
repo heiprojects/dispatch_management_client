@@ -145,6 +145,15 @@ class PatientsStore {
         return this.patients.get().findIndex((p) => p.id === patient.id) === -1
     }
 
+    removePatient = (patientID: number) => {
+        const agentIndex = this.patients.get().findIndex(a => a.id === patientID)
+        if (agentIndex > -1) {
+            runInAction(() => {
+                this.patients.set(this.patients.get().filter((_, index) => index !== agentIndex));
+            })
+        }
+    }
+
     createPatient = async () => {
         const newPatient: TCreatePatientRequest = {
             admin: getAuthStore().admin_id.get(),
@@ -263,27 +272,18 @@ class PatientsStore {
     }
 
 
-    changePatientStatus = async (row: TPatient) => {
-        const targetPatientID = row.id
+    deactivatePatient = async () => {
+        const targetPatientID = this.id.get();
         const deactivatedPatientIndex = this.patients.get().findIndex(patient => patient.id === targetPatientID)
         if (deactivatedPatientIndex === -1) {
             return
         }
 
-        const currentStatus = this.patients.get()[deactivatedPatientIndex].is_active
-        let result;
-        if (currentStatus) {
-            result = await apiAdapter.deactivatePatient({id: targetPatientID})
-        } else {
-            result = await apiAdapter.activatePatient({id: targetPatientID})
-        }
-
+        const result = await apiAdapter.deactivatePatient({id: targetPatientID})
         const status = result.status ?? 'ERROR'
         if (status === "SUCCESS") {
             if (deactivatedPatientIndex > -1) {
-                runInAction(() => {
-                    this.patients.get()[deactivatedPatientIndex].is_active = !currentStatus
-                })
+               this.removePatient(targetPatientID);
             }
         }
     }

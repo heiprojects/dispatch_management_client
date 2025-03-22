@@ -4,8 +4,11 @@ import getEventsStore from "../../../stores/events";
 
 const AddEventForm = observer(({handleClose}: { handleClose: () => void }) => {
     return (
-        <EventForm actionLabel={"CREATE_EVENT_BUTTON"} handleClose={handleClose} onSubmit={async () => {
-            getEventsStore()
+        <EventForm actionType={"add"} isEditable={true}
+                   isEnabled={getEventsStore().isCreateEventSubmitButtonEnabled.get()}
+                   actionLabel={"CREATE_EVENT_BUTTON"} handleClose={handleClose} onSubmit={async () => {
+            await getEventsStore().createEvent()
+            handleClose()
         }}/>);
 });
 

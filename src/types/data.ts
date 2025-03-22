@@ -37,8 +37,7 @@ export type TEvent = {
     admin: number,
     patient: TPatient,
     agents: TAgent[],
-    category: TEventCategory,
-    event_status: TEventStatus,
+    chief_complaint: TChiefComplaint,
     is_deleted: boolean,
     created_at: string,
     updated_at: string,
@@ -86,6 +85,11 @@ export type TAuthObject = {
 export type TRoleObject = {
     id: number,
     role: string
+}
+
+export type TChiefComplaint = {
+    id: number,
+    type: string
 }
 
 export type TPermissionID = 1 | 2 | 3 | 4 | 5 | 6;

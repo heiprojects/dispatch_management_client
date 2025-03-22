@@ -6,7 +6,7 @@ import GetPatientsForm from "./components/GetPatientsForm.tsx";
 import PatientTable from "./components/PatientsTable.tsx";
 import CreatePatientForm from "./components/CreatePatientForm.tsx";
 import getPatientsStore from "../../stores/patients";
-import UpdatePatientForm from "./components/UpdatePatientForm.tsx";
+import DeletePatientForm from "./components/DeletePatientForm.tsx";
 import FloatingAddButton from "../../shared/ui-components/FloatingAddButton";
 
 const PatientsRoute = ComponentThemeWrapper(() => {
@@ -32,7 +32,7 @@ const PatientsRoute = ComponentThemeWrapper(() => {
                          isOpen={getPatientsStore().isCreateModalOpen.get()}
             />
             <CustomModal content={
-                <UpdatePatientForm handleClose={getPatientsStore().closeEditPatientModal}/>
+                <DeletePatientForm handleClose={getPatientsStore().closeEditPatientModal}/>
             } modalTitle={"UPDATE_PATIENT_MODAL_TITLE"} handleClose={getPatientsStore().closeEditPatientModal}
                          isOpen={getPatientsStore().isEditModalOpen.get()}
             />

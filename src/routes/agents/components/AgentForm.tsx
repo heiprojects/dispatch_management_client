@@ -12,10 +12,11 @@ import i18n, {TI18nKeys} from "../../../shared/i18n/i18n.ts";
 import getListsStore from "../../../stores/lists";
 import AgentPhoneInput from "./AgentPhoneInput.tsx";
 
-const AgentForm = observer(({actionLabel, actionType, isEditable, handleClose, onSubmit}: {
+const AgentForm = observer(({actionLabel, actionType, isEnabled, isEditable, handleClose, onSubmit}: {
     actionLabel: TI18nKeys,
     actionType: "add" | "delete"
     isEditable: boolean
+    isEnabled: boolean
     handleClose: () => void,
     onSubmit: () => Promise<void>
 }) => {
@@ -70,7 +71,7 @@ const AgentForm = observer(({actionLabel, actionType, isEditable, handleClose, o
                         variant="contained"
                         color={actionType === "add"? "primary": "error"}
                         size={"large"}
-                        disabled={!getAgentsStore().isCreateAgentSubmitButtonEnabled.get()}
+                        disabled={!isEnabled}
                         sx={{mt: 3, mb: 2}}
                     >
                         {i18n.get(actionLabel)}

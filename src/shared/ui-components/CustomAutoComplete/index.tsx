@@ -6,6 +6,7 @@ import i18n, {TI18nKeys} from "../../i18n/i18n.ts";
 
 interface CustomAutocompleteProps {
     isLoading: boolean;
+    isEnabled: boolean;
     options: { id: number, name: string }[];
     queryString: string;
     setQueryString: (query: string) => void;
@@ -15,6 +16,7 @@ interface CustomAutocompleteProps {
 }
 
 const CustomAutocomplete: React.FC<CustomAutocompleteProps> = ({
+                                                                   isEnabled,
                                                                    isLoading,
                                                                    options,
                                                                    queryString,
@@ -39,6 +41,7 @@ const CustomAutocomplete: React.FC<CustomAutocompleteProps> = ({
 
     return (
         <Autocomplete
+            disabled={!isEnabled}
             options={[...options, 'Add New Option']}
             getOptionLabel={(option) => {
                 if (typeof option === "string") {

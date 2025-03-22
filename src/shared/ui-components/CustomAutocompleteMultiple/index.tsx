@@ -6,6 +6,7 @@ import i18n, {TI18nKeys} from "../../i18n/i18n.ts";
 
 interface CustomAutocompleteProps {
     isLoading: boolean;
+    isEnabled: boolean;
     options: { id: number, name: string }[];
     queryString: string;
     setQueryString: (query: string) => void;
@@ -15,19 +16,23 @@ interface CustomAutocompleteProps {
 }
 
 const CustomAutocompleteMultiple: React.FC<CustomAutocompleteProps> = ({
-                                                                   isLoading,
-                                                                   options,
-                                                                   queryString,
-                                                                   setQueryString,
-                                                                   setOptions,
-                                                                   onAddNewValuePressed,
-                                                                   label
-                                                               }) => {
+                                                                           isLoading,
+                                                                           isEnabled,
+                                                                           options,
+                                                                           queryString,
+                                                                           setQueryString,
+                                                                           setOptions,
+                                                                           onAddNewValuePressed,
+                                                                           label
+                                                                       }) => {
     const handleInputChange = (_: React.ChangeEvent<object>, value: string) => {
         setQueryString(value);
     };
 
-    const handleOptionSelect = (_: React.ChangeEvent<object>, value: string | { id: number, name: string } | { id: number, name: string }[] | null) => {
+    const handleOptionSelect = (_: React.ChangeEvent<object>, value: string | { id: number, name: string } | {
+        id: number,
+        name: string
+    }[] | null) => {
         if (typeof value === "string") {
             if (value === 'Add New Option') {
                 onAddNewValuePressed();
@@ -44,7 +49,8 @@ const CustomAutocompleteMultiple: React.FC<CustomAutocompleteProps> = ({
     return (
         <Autocomplete
             multiple
-            options={[...options, { id: -1, name: 'Add New Option' }]}
+            disabled={!isEnabled}
+            options={[...options, {id: -1, name: 'Add New Option'}]}
             getOptionLabel={(option) => {
                 if (typeof option === "string") {
                     return option;

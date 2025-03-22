@@ -1,13 +1,13 @@
 import React, {useState} from 'react';
 import CustomTable from "../../../shared/ui-components/CustomTable";
-import {TEvent} from "../../../types/data.ts";
+import { TEvent} from "../../../types/data.ts";
 import getEventsStore from "../../../stores/events";
 import {ComponentThemeWrapper} from "../../../shared/theme";
 import {EVENTS_TABLE_COLUMNS} from "../../../constants/tables.ts";
 
 const EventTable = ComponentThemeWrapper(() => {
     const [order, setOrder] = useState<'asc' | 'desc'>('asc');
-    const [orderBy, setOrderBy] = useState<keyof TEvent>('category');
+    const [orderBy, setOrderBy] = useState<keyof TEvent>('chief_complaint');
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
 
@@ -27,6 +27,10 @@ const EventTable = ComponentThemeWrapper(() => {
         setPage(0);
     };
 
+    const onRowClick = (row: TEvent) => {
+        getEventsStore().showEditEventModal(row)
+    }
+
     const events = getEventsStore().events.get()
 
     return (
@@ -43,6 +47,7 @@ const EventTable = ComponentThemeWrapper(() => {
             onRowsPerPageChange={handleRowsPerPageChange}
             isEditable={false}
             isDeletable={false}
+            onRowClick={onRowClick}
         />
     );
 });

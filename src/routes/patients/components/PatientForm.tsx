@@ -9,8 +9,11 @@ import DatePickerComponent from "../../../shared/ui-components/CustomDatePicker"
 import CustomTextInput from "../../../shared/ui-components/CustomTextInput";
 import i18n, {TI18nKeys} from "../../../shared/i18n/i18n.ts";
 
-const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
+const PatientForm = observer(({actionLabel, actionType, isEnabled, isEditable, handleClose, onSubmit}: {
     actionLabel: TI18nKeys,
+    actionType: "add" | "delete"
+    isEditable: boolean
+    isEnabled: boolean
     handleClose: () => void,
     onSubmit: () => Promise<void>
 }) => {
@@ -34,6 +37,7 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
             >
                 <CardContent style={{display: 'flex', flexDirection: 'column', gap: '20px'}}>
                     <CustomTextInput
+                        disabled={!isEditable}
                         label={"NAME_INPUT_LABEL"}
                         value={getPatientsStore().name.get()}
                         onChange={(e) => {
@@ -42,6 +46,7 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
                     />
 
                     <CustomTextInput
+                        disabled={!isEditable}
                         label={"LOCATION_INPUT_LABEL"}
                         value={getPatientsStore().location.get()}
                         onChange={(e) => {
@@ -49,6 +54,7 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
                         }}/>
 
                     <DatePickerComponent
+                        disabled={!isEditable}
                         label={"DATE_PICKER_LABEL"}
                         selectedDate={getPatientsStore().dateOfBirth.get()}
                         onChange={(date) => {
@@ -59,8 +65,8 @@ const PatientForm = observer(({actionLabel, handleClose, onSubmit}: {
                     <Button
                         type="submit"
                         variant="contained"
-                        color="primary"
-                        disabled={!getPatientsStore().isCreatePatientSubmitButtonEnabled.get()}
+                        color={actionType === "add"? "primary": "error"}
+                        disabled={!isEnabled}
                         sx={{mt: 3, mb: 2}}
                     >
                         {i18n.get(actionLabel)}

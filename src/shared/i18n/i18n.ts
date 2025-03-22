@@ -48,8 +48,11 @@ export type TI18nKeys =
     | "CREATE_EVENT_BUTTON"
     | "UPDATE_PATIENT_MODAL_TITLE"
     | "UPDATE_PATIENT_BUTTON"
+    | "DELETE_PATIENT_BUTTON"
+    | "DELETE_EVENT_BUTTON"
     | "SIGN_OUT_BUTTON"
     | "PATIENT_AUTOCOMPLETE"
+    | "CHIEF_COMPLAINTS_AUTOCOMPLETE"
     | "COUNTRY_CODE_LABEL"
     | "AGENT_AUTOCOMPLETE"
 
@@ -134,6 +137,9 @@ const i18n: TI18n = {
         UPDATE_PATIENT_BUTTON: {
             ENG: "Update Patient"
         },
+        DELETE_PATIENT_BUTTON: {
+            ENG: "Deactivate Patient"
+        },
         CREATE_INSTRUMENT_BUTTON: {
             ENG: "Create instrument"
         },
@@ -165,7 +171,7 @@ const i18n: TI18n = {
             ENG: "Delete"
         },
         DELETE_AGENT_BUTTON: {
-            ENG: "Delete agent"
+            ENG: "Deactivate agent"
         },
         UPDATE_AGENT_MODAL_TITLE: {
             ENG: "Update Agents"
@@ -200,6 +206,9 @@ const i18n: TI18n = {
         UPDATE_EVENT_BUTTON: {
             ENG: "Update Event"
         },
+        DELETE_EVENT_BUTTON: {
+            ENG: "Delete Event"
+        },
         CREATE_EVENT_BUTTON: {
             ENG: "Create Event"
         },
@@ -211,6 +220,9 @@ const i18n: TI18n = {
         },
         AGENT_AUTOCOMPLETE: {
             ENG: "Select Agent"
+        },
+        CHIEF_COMPLAINTS_AUTOCOMPLETE: {
+            ENG: "Select Chief Complaint"
         },
         COUNTRY_CODE_LABEL: {
             ENG: "Country Code"

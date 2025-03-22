@@ -7,7 +7,7 @@ import getEventsStore from "../../stores/events";
 import i18n from "../../shared/i18n/i18n.ts";
 import GetEventsForm from "./components/GetEventsForm.tsx";
 import AddEventForm from "./components/AddEventForm.tsx";
-import UpdateEventForm from "./components/UpdateEventForm.tsx";
+import DeleteEventForm from "./components/DeleteEventForm.tsx";
 import FloatingAddButton from "../../shared/ui-components/FloatingAddButton";
 
 const EventsPage = ComponentThemeWrapper(() => {
@@ -33,7 +33,7 @@ const EventsPage = ComponentThemeWrapper(() => {
                          isOpen={getEventsStore().isCreateModalOpen.get()}
             />
             <CustomModal content={
-                <UpdateEventForm handleClose={getEventsStore().closeEditEventModal}/>
+                <DeleteEventForm handleClose={getEventsStore().closeEditEventModal}/>
             } modalTitle={"UPDATE_EVENT_MODAL_TITLE"} handleClose={getEventsStore().closeEditEventModal}
                          isOpen={getEventsStore().isEditModalOpen.get()}
             />

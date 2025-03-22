@@ -1,4 +1,4 @@
-import {TAdmin, TAgent, TEvent, TGenderObject, TInstrument, TPatient, TRoleObject} from "./data"
+import {TAdmin, TAgent, TChiefComplaint, TEvent, TGenderObject, TInstrument, TPatient, TRoleObject} from "./data"
 
 
 export type TApiResponse<T> = {
@@ -35,6 +35,14 @@ export type TGeRolesResponse = {
     "results": TRoleObject[]
 }
 
+
+export type TGetChiefComplaintsResponse = {
+    "count": number,
+    "next": number,
+    "previous": number,
+    "results": TChiefComplaint[]
+}
+
 export type TGetAdminsResponse = {
     "count": number,
     "next": number,
@@ -65,8 +73,8 @@ export type TCreateEventRequest = {
     is_deleted: number,
     admin: number,
     patient:number,
-    category: number,
-    event_status: number
+    agents: number[],
+    chief_complaint: number
 }
 
 export type TGetEventsResponse = {

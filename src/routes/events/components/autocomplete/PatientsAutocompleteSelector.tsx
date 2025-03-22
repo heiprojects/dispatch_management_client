@@ -20,12 +20,13 @@ const onAddNewValuePressed = () => {
     getNavigationStore().navigateTo('patients');
 }
 
-const PatientsAutocompleteSelector = ComponentThemeWrapper(() => {
+const PatientsAutocompleteSelector = ComponentThemeWrapper<{ isEnabled: boolean }>(({isEnabled}) => {
     const data = getPatientsStore().patientsOptions.get();
     const isLoading = getPatientsStore().isAutoCompleteLoading.get();
     const queryString = getPatientsStore().patientNameQuery.get();
 
     return <CustomAutoComplete
+        isEnabled={isEnabled}
         label="PATIENT_AUTOCOMPLETE"
         isLoading={isLoading}
         options={data}

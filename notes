@@ -1,0 +1,17 @@
+create agents:  DONE
+- remove station DONE
+- remove role DONE
+- remove Has car available DONE
+
+
+i need a router for category, so that i can get them through the auto complete
+
+
+create events:
+- accept category
+- accept agents input
+
+
+- need route to delete agent
+
+- need route to delete patient

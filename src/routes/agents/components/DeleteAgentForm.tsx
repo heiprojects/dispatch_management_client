@@ -4,8 +4,9 @@ import AgentForm from "./AgentForm.tsx";
 
 const DeleteAgentForm = observer(({handleClose}: { handleClose: () => void }) => {
     return (
-        <AgentForm actionLabel={"DELETE_AGENT_BUTTON"} isEditable={false} actionType={"delete"} handleClose={handleClose} onSubmit={async () => {
-            await getAgentsStore().deleteAgent()
+        <AgentForm actionLabel={"DELETE_AGENT_BUTTON"} isEditable={false} isEnabled={true} actionType={"delete"}
+                   handleClose={handleClose} onSubmit={async () => {
+            await getAgentsStore().deactivateAgent()
         }}/>);
 });
 

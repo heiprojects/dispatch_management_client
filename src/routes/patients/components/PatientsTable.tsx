@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import CustomTable from "../../../shared/ui-components/CustomTable";
-import {TPatient} from "../../../types/data.ts";
+import { TPatient} from "../../../types/data.ts";
 import getPatientsStore from "../../../stores/patients";
 import {ComponentThemeWrapper} from "../../../shared/theme";
 import {PATIENTS_TABLE_COLUMNS} from "../../../constants/tables.ts";
@@ -35,6 +35,10 @@ const PatientTable = ComponentThemeWrapper(() => {
         setPage(0);
     };
 
+    const onRowClick = (row: TPatient) => {
+        getPatientsStore().showEditPatientModal(row)
+    }
+
     const patients = getPatientsStore().patients.get()
     const totalRows = getPatientsStore().totalRows.get()
 
@@ -52,6 +56,7 @@ const PatientTable = ComponentThemeWrapper(() => {
             onRowsPerPageChange={handleRowsPerPageChange}
             isEditable={false}
             isDeactivatable={false}
+            onRowClick={onRowClick}
         />
     );
 });

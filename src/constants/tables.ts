@@ -32,13 +32,10 @@ export const INSTRUMENTS_TABLE_COLUMNS: Array<ITableColumn<TInstrument>> = [
 
 export const EVENTS_TABLE_COLUMNS: Array<ITableColumn<TEvent>> = [
     {id: 'id', label: 'ID'},
-    {id: 'admin', label: 'Admin ID', type: "admin"},
+    {id: 'admin', label: 'Admin', type: "admin"},
     {id: 'patient', label: 'Patient'},
-    // {id: 'agents', label: "Agents"},
-    {id: 'category', label: "Category"},
-    {id: "event_status", label: "Event Status"},
+    {id: 'agents', label: "Agents"},
+    {id: 'chief_complaint', label: "Chief Complaint"},
     {id: 'time', label: "Time"},
-    {id: 'is_deleted', label: "Is Deleted"},
-    {id: 'created_at', label: 'Created On'},
-    {id: 'updated_at', label: 'Updated On'},
+    {id: 'created_at', label: 'Created On'}
 ]

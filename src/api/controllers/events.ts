@@ -5,15 +5,15 @@ import {TEvent} from "../../types/data.ts";
 const eventsAPIAdapter = {
     async createEvent({
                           patient,
-                          category,
+                          chief_complaint,
+                          agents,
                           time,
                           admin,
-                          is_deleted,
-                          event_status
+                          is_deleted
                       }: TCreateEventRequest): Promise<CustomApiPostResponse<TEvent>> {
         return apiRequest<TEvent>({
             method: "POST",
-            data: {admin, patient, category, time, is_deleted, event_status},
+            data: {admin, patient, chief_complaint, time, is_deleted, agents},
             path: `event/`,
             type: "PRIVATE"
         })

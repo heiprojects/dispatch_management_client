@@ -14,7 +14,6 @@ const agentsAPIAdapter = {
                       }: TCreateAgentRequest): Promise<CustomApiPostResponse<TAgent>> {
         return apiRequest<TAgent>({
             method: "POST",
-            // HT99 to remove: is_busy: false, has_car_available: true, station: 1, role: 1
             data: {
                 admin,
                 name,
@@ -22,10 +21,7 @@ const agentsAPIAdapter = {
                 phone,
                 date_of_birth,
                 is_active,
-                is_busy: false,
-                has_car_available: true,
-                station: 1,
-                role: 1
+                is_busy: false
             },
             path: `agents/`,
             type: "PRIVATE"
@@ -53,13 +49,13 @@ const agentsAPIAdapter = {
             type: "PRIVATE"
         })
     },
-    async deleteAgent({
+    async deactivateAgent({
                               id,
                           }: { id: number }): Promise<CustomApiPostResponse<object>> {
         return apiRequest<TAgent>({
             method: "POST",
             data: {id},
-            path: `agents/${id}/delete/`,
+            path: `agents/${id}/deactivate/`,
             type: "PRIVATE"
         })
     },

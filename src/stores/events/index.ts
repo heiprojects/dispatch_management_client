@@ -19,20 +19,18 @@ class EventsStore {
     isEditModalOpen = observable.box<boolean>(false)
 
     id = observable.box<number>(-1);
-    eventTitle = observable.box<string>("")
+    eventLocation = observable.box<string>("")
     selectedPatientID = observable.box<number>(-1)
     selectedAgentsID = observable.box<number[]>([])
-    selectedChiefComplaintID = observable.box<number[]>([])
+    selectedChiefComplaintID = observable.box<number>(-1)
     eventTime = observable.box<string>("")
     eventNote = observable.box<string>("")
 
 
     isCreateEventSubmitButtonEnabled = computed(() => {
-        return this.eventTitle.get().length > 0
-            && this.eventNote.get().length > 0
-            && this.eventTime.get().length > 0
+        return this.eventTime.get().length > 0
             && this.selectedPatientID.get() !== -1
-            && this.selectedChiefComplaintID.get().length > 0
+            && this.selectedChiefComplaintID.get() !== -1
             && this.selectedAgentsID.get().length > 0
     })
 
@@ -108,9 +106,9 @@ class EventsStore {
         })
     }
 
-    setEventTitle = (eventTitle: string ) => {
+    setEventLocation = (eventLocation: string) => {
         runInAction(() => {
-            this.eventTitle.set(eventTitle)
+            this.eventLocation.set(eventLocation)
         })
     }
 
@@ -128,22 +126,31 @@ class EventsStore {
     }
 
 
-    setSelectedChiefComplaintID = (selectedChiefComplaintID: number[]) => {
+    setSelectedChiefComplaintID = (selectedChiefComplaintID: number) => {
         runInAction(() => {
             this.selectedChiefComplaintID.set(selectedChiefComplaintID)
         })
     }
 
-    setEventTime = (eventTime: string ) => {
+    setEventTime = (eventTime: string) => {
         runInAction(() => {
             this.eventTime.set(eventTime)
         })
     }
 
-    setEventNote = (eventNote: string ) => {
+    setEventNote = (eventNote: string) => {
         runInAction(() => {
             this.eventNote.set(eventNote)
         })
+    }
+
+    removeEvent = (agentID: number) => {
+        const eventIndex = this.events.get().findIndex(a => a.id === agentID)
+        if (eventIndex > -1) {
+            runInAction(() => {
+                this.events.set(this.events.get().filter((_, index) => index !== eventIndex));
+            })
+        }
     }
 
 
@@ -175,8 +182,7 @@ class EventsStore {
                     admin: event.admin ?? -1,
                     patient: event.patient ?? {},
                     agents: event.agents ?? [],
-                    category: event.category ?? "",
-                    event_status: event.event_status ?? "",
+                    chief_complaint: event.chief_complaint ?? "",
                     is_deleted: event.is_deleted ?? false,
                     created_at: dateHelper.getFormattedDate(new Date(event.created_at)) ?? "",
                     updated_at: dateHelper.getFormattedDate(new Date(event.updated_at)) ?? ""
@@ -224,11 +230,12 @@ class EventsStore {
         const newEvent: TCreateEventRequest = {
             admin: getAuthStore().admin_id.get(),
             patient: this.selectedPatientID.get(),
-            category: 1,
-            event_status: 1,
-            time: "",
+            agents: this.selectedAgentsID.get(),
+            chief_complaint: this.selectedChiefComplaintID.get(),
+            time: this.eventTime.get(),
             is_deleted: 0
         }
+        console.log("newEvent", newEvent)
         const result = await apiAdapter.createEvent(newEvent)
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {
@@ -238,8 +245,8 @@ class EventsStore {
         }
     }
 
-    deleteEvent = async (row: TEvent) => {
-        const targetEventID = row.id
+    deleteEvent = async () => {
+        const targetEventID = this.id.get()
         const deletedEventIndex = this.events.get().findIndex(event => event.id === targetEventID)
         if (deletedEventIndex === -1) {
             return
@@ -249,10 +256,7 @@ class EventsStore {
         const status = result.status ?? 'ERROR'
         if (status === "SUCCESS") {
             if (deletedEventIndex > -1) {
-                runInAction(() => {
-                    const filteredEvents = this.events.get().filter(event => event.id !== targetEventID)
-                    this.setEvents(filteredEvents)
-                })
+                this.removeEvent(targetEventID)
             }
         }
     }

@@ -4,7 +4,9 @@ import getPatientsStore from "../../../stores/patients";
 
 const CreatePatientForm = observer(({handleClose}: { handleClose: () => void }) => {
     return (
-        <PatientForm actionLabel={"CREATE_PATIENT_BUTTON"} handleClose={handleClose} onSubmit={async () => {
+        <PatientForm actionType={"add"} isEditable={true}
+                     isEnabled={getPatientsStore().isCreatePatientSubmitButtonEnabled.get()}
+                     actionLabel={"CREATE_PATIENT_BUTTON"} handleClose={handleClose} onSubmit={async () => {
             getPatientsStore().createPatient()
         }}/>);
 });

@@ -42,7 +42,7 @@ class AgentsStore {
 
     isCreateAgentSubmitButtonEnabled = computed(() => {
         return this.name.get().length > 0
-            && this.countryCodeID.get()
+            && this.countryCodeID.get() > -1
             && this.isPhoneNumberValid.get()
             && this.gender.get().id > -1
             && this.dateOfBirth.get().length > 0
@@ -223,6 +223,7 @@ class AgentsStore {
         this.setIsLoading(true)
 
         const result = await apiAdapter.getAgents(pageNumber)
+        console.log("result - getAgents", result)
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {
             const agents = result.data?.results ?? []
@@ -315,18 +316,17 @@ class AgentsStore {
         }
     }
 
-    deleteAgent = async () => {
+    deactivateAgent = async () => {
         const targetAgentID = this.id.get();
-        const deletedAgentIndex = this.agents.get().findIndex(agent => agent.id === targetAgentID)
-        if (deletedAgentIndex === -1) {
+        const agentIndexToDeactivate = this.agents.get().findIndex(agent => agent.id === targetAgentID)
+        if (agentIndexToDeactivate === -1) {
             return
         }
 
-        const result = await apiAdapter.deleteAgent({id: targetAgentID})
-        console.log("result",result)
+        const result = await apiAdapter.deactivateAgent({id: targetAgentID})
         const status = result.status ?? 'ERROR'
         if (status === "SUCCESS") {
-            if (deletedAgentIndex > -1) {
+            if (agentIndexToDeactivate > -1) {
                 runInAction(() => {
                     this.removeAgent(targetAgentID)
                 })

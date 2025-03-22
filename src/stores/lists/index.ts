@@ -1,6 +1,6 @@
 import memoize from "lodash/memoize";
 import {computed, observable, runInAction} from "mobx";
-import {TGenderObject, TRoleObject, TAdmin} from "../../types/data.ts";
+import {TGenderObject, TRoleObject, TAdmin, TChiefComplaint} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import {TListEntry} from "../../types/ui.ts";
 import dateHelper from "../../utils/dateHelper.ts";
@@ -10,6 +10,7 @@ class ListsStore {
     admins = observable.box<TAdmin[]>([])
     genders = observable.box<TGenderObject[]>([])
     roles = observable.box<TRoleObject[]>([])
+    chiefComplaints = observable.box<TChiefComplaint[]>([])
 
     gendersList = computed(() => {
         const gendersList: TListEntry<string>[] = this.genders.get().map((gender) => {
@@ -35,6 +36,18 @@ class ListsStore {
         return rolesList
     })
 
+    chiefComplaintList = computed(() => {
+        const chiefComplaintList: TListEntry<string>[] = this.chiefComplaints.get().map((role) => {
+            const listEntry: TListEntry<string> = {
+                id: role.id,
+                label: role.type,
+                value: role.type
+            }
+            return listEntry
+        })
+        return chiefComplaintList
+    })
+
     setGenders = (genders: TGenderObject[]) => {
         runInAction(() => {
             this.genders.set(genders)
@@ -53,6 +66,12 @@ class ListsStore {
         })
     }
 
+    setChiefComplaints = (chiefComplaintList: TChiefComplaint[]) => {
+        runInAction(() => {
+            this.chiefComplaints.set(chiefComplaintList)
+        })
+    }
+
     getGenderObject = (id: number): TGenderObject => {
         return this.genders.get().find(genderObject => genderObject.id === id) ?? {id: -1, gender: ""}
     }
@@ -60,6 +79,13 @@ class ListsStore {
 
     getRoleObject = (id: number): TRoleObject => {
         return this.roles.get().find(roleObject => roleObject.id === id) ?? {id: -1, role: ""}
+    }
+
+    getChiefComplaintObject = (id: number): TChiefComplaint => {
+        return this.chiefComplaints.get().find(chiefComplainObject => chiefComplainObject.id === id) ?? {
+            id: -1,
+            type: ""
+        }
     }
 
     getAdminObject = (id: number): TAdmin => {
@@ -79,7 +105,8 @@ class ListsStore {
         await Promise.all([
             this.getGenders(),
             this.getRoles(),
-            this.getAdmins()
+            this.getAdmins(),
+            this.getChiefComplaints()
         ])
     }
 
@@ -110,6 +137,21 @@ class ListsStore {
                 }
             )
             this.setRoles(parsedRoles)
+        }
+    }
+
+    getChiefComplaints = async () => {
+        const result = await apiAdapter.getChiefComplaints();
+        if (result.status === "SUCCESS") {
+            const chiefComplaints = result.data?.results ?? []
+            const parsedChiefComplaints = chiefComplaints.map((role) => {
+                    return {
+                        id: role.id ?? -1,
+                        type: role.type ?? "",
+                    }
+                }
+            )
+            this.setChiefComplaints(parsedChiefComplaints)
         }
     }
 
