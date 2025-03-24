@@ -29,20 +29,14 @@ const CustomAutocompleteMultiple: React.FC<CustomAutocompleteProps> = ({
         setQueryString(value);
     };
 
-    const handleOptionSelect = (_: React.ChangeEvent<object>, value: string | { id: number, name: string } | {
+    const handleOptionSelect = (_: React.ChangeEvent<object>, value: {
         id: number,
         name: string
-    }[] | null) => {
-        if (typeof value === "string") {
-            if (value === 'Add New Option') {
-                onAddNewValuePressed();
-            }
-        } else if (value) {
-            if (Array.isArray(value)) {
-                setOptions(value);
-            } else {
-                setOptions([value]);
-            }
+    }[]) => {
+        if (value.some(option => option.id === -1)) {
+            onAddNewValuePressed()
+        } else {
+            setOptions(value);
         }
     };
 
@@ -50,15 +44,9 @@ const CustomAutocompleteMultiple: React.FC<CustomAutocompleteProps> = ({
         <Autocomplete
             multiple
             disabled={!isEnabled}
-            options={[...options, {id: -1, name: 'Add New Option'}]}
+            options={options.length === 0 ? [{id: -1, name: 'Add New Option'}] : options}
             getOptionLabel={(option) => {
-                if (typeof option === "string") {
-                    return option;
-                } else if (option.id === -1) {
-                    return option.name;
-                } else {
-                    return option.name;
-                }
+                return option.name;
             }}
             onInputChange={handleInputChange}
             inputValue={queryString}

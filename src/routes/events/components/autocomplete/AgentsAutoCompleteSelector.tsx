@@ -10,10 +10,8 @@ const setQueryString = (query: string) => {
 }
 
 const setOptions = (options: { id: number; name: string }[]) => {
-    if (options.length > 0) {
-        const optionsIDs = options.map(({id}) => id);
-        getEventsStore().setSelectedAgentsID(optionsIDs);
-    }
+    const optionsIDs = options.map(({id}) => id);
+    getEventsStore().setSelectedAgentsID(optionsIDs);
 }
 
 const onAddNewValuePressed = () => {
