@@ -1,4 +1,3 @@
-// /src/components/BlockerPopup.tsx
 import {Dialog, DialogTitle, DialogContent, DialogActions, Button, Typography} from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';

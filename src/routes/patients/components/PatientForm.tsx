@@ -58,7 +58,6 @@ const PatientForm = observer(({actionLabel, actionType, isEnabled, isEditable, h
                         label={"DATE_PICKER_LABEL"}
                         selectedDate={getPatientsStore().dateOfBirth.get()}
                         onChange={(date) => {
-                            console.warn("e.target.value, DATE OF BIRTH", date)
                             getPatientsStore().setDateOfBirth(date)
                         }}
                     />

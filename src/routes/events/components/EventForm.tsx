@@ -29,12 +29,8 @@ const EventForm = ComponentThemeWrapper(({actionLabel, actionType, isEnabled, is
             }}
         >
             <CardContent style={{display: 'flex', flexDirection: 'column', gap: '20px'}}>
-                {/* Patient Dropdown (single selection) */}
                 <PatientsAutocompleteSelector isEnabled={isEditable}/>
-
-                {/* Agents Dropdown (multiple selection) */}
                 <AgentsAutocompleteSelector isEnabled={isEditable}/>
-
                 <ChiefComplaintsAutocompleteSelector isEnabled={isEditable}/>
 
                 {/* Time Field */}

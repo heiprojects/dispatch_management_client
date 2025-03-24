@@ -24,10 +24,6 @@ class Theme {
 
             colors: {
                 ...themeColors
-            },
-            getFontSize: (size: number) => {
-                const valueNeeded = Math.sqrt(size - 5) / 2;
-                return `${valueNeeded}vmin`;
             }
         };
     });

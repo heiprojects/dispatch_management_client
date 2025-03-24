@@ -3,7 +3,7 @@ import {computed, observable, runInAction} from "mobx";
 import {TPatient} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import getAuthStore from "../auth";
-import {TCreatePatientRequest, TUpdatePatientRequest} from "../../types/server.ts";
+import {TCreatePatientRequest} from "../../types/server.ts";
 import dateHelper from "../../utils/dateHelper.ts";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
 
@@ -249,26 +249,6 @@ class PatientsStore {
         runInAction(() => {
             this.setIsEditModalOpen(false)
         })
-    }
-
-    updatePatientData = async () => {
-        const editedPatientID = this.id.get()
-        const patientUpdateData: TUpdatePatientRequest = {
-            id: editedPatientID,
-            name: this.name.get(),
-            location: this.location.get(),
-            date_of_birth: this.dateOfBirth.get(),
-        }
-        const result = await apiAdapter.updatePatient(patientUpdateData)
-        const status = result.status ?? 'ERROR'
-        if (status === "SUCCESS") {
-            const updatedPatientIndex = this.patients.get().findIndex(patient => patient.id === editedPatientID)
-            if (updatedPatientIndex > -1) {
-                runInAction(() => {
-                    this.patients.get()[updatedPatientIndex] = Object.assign(this.patients.get()[updatedPatientIndex], patientUpdateData)
-                })
-            }
-        }
     }
 
 

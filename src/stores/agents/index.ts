@@ -3,7 +3,7 @@ import {computed, observable, runInAction} from "mobx";
 import {TAgent, TGenderObject} from "../../types/data.ts";
 import apiAdapter from "../../api";
 import dateHelper from "../../utils/dateHelper.ts";
-import {TCreateAgentRequest, TUpdateAgentRequest} from "../../types/server.ts";
+import {TCreateAgentRequest} from "../../types/server.ts";
 import getAuthStore from "../auth";
 import getListsStore from "../lists";
 import {DEFAULT_DATE_TIME} from "../../constants/defaults.ts";
@@ -223,7 +223,6 @@ class AgentsStore {
         this.setIsLoading(true)
 
         const result = await apiAdapter.getAgents(pageNumber)
-        console.log("result - getAgents", result)
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {
             const agents = result.data?.results ?? []
@@ -293,27 +292,6 @@ class AgentsStore {
         runInAction(() => {
             this.setIsEditModalOpen(false)
         })
-    }
-
-    updateAgentData = async () => {
-        const editedAgentID = this.id.get()
-        const agentUpdateData: TUpdateAgentRequest = {
-            id: editedAgentID,
-            name: this.name.get(),
-            phone: this.phone.get(),
-            date_of_birth: this.dateOfBirth.get(),
-            gender: this.gender.get().id,
-        }
-        const result = await apiAdapter.updateAgent(agentUpdateData)
-        const status = result.status ?? 'ERROR'
-        if (status === "SUCCESS") {
-            const updatedAgentIndex = this.agents.get().findIndex(agent => agent.id === editedAgentID)
-            if (updatedAgentIndex > -1) {
-                runInAction(() => {
-                    this.agents.get()[updatedAgentIndex] = Object.assign(this.agents.get()[updatedAgentIndex], agentUpdateData)
-                })
-            }
-        }
     }
 
     deactivateAgent = async () => {

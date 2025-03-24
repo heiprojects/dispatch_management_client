@@ -28,8 +28,7 @@ export const apiRequest = async <T>({
             'Content-Type': 'application/json',
         };
         const privateHeaders: { [key: string]: string } = {
-            ...publicHeaders,
-            // 'adminID': `${getAuthStore().admin.get().id}`
+            ...publicHeaders
         };
 
         const headers = type === 'PRIVATE' ? privateHeaders : publicHeaders;

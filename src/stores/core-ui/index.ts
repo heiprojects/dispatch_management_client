@@ -1,5 +1,5 @@
-import { memoize } from "lodash";
-import {computed, observable} from "mobx";
+import {memoize} from "lodash";
+import {observable} from "mobx";
 
 class CoreUIStore {
     windowWidth = observable.box<number>(window.innerWidth);
@@ -10,22 +10,12 @@ class CoreUIStore {
         window.addEventListener("load", () => this.onWindowResize());
     }
 
-    isAppRotated = computed(() => {
-        const windowWidth = this.windowWidth.get();
-        const windowHeight = this.windowHeight.get();
-        return windowWidth < windowHeight
-    })
 
     onWindowResize = () => {
         const innerWidth = window.innerWidth;
         const innerHeight = window.innerHeight;
         this.windowWidth.set(innerWidth);
         this.windowHeight.set(innerHeight);
-    };
-
-    destroy = () => {
-        window.removeEventListener("resize", this.onWindowResize);
-        window.removeEventListener("load", this.onWindowResize);
     };
 }
 

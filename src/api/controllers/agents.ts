@@ -1,6 +1,6 @@
 import {TAgent} from "../../types/data.ts";
 import {apiRequest, CustomApiPostResponse} from "../utils/fetch.ts";
-import {TCreateAgentRequest, TGetAgentsResponse, TUpdateAgentRequest} from "../../types/server.ts";
+import {TCreateAgentRequest, TGetAgentsResponse} from "../../types/server.ts";
 
 
 const agentsAPIAdapter = {
@@ -32,20 +32,6 @@ const agentsAPIAdapter = {
             method: "GET",
             data: {},
             path: `agents/?page=${pageNumber}`,
-            type: "PRIVATE"
-        })
-    },
-    async updateAgent({
-                          id,
-                          name,
-                          gender,
-                          phone,
-                          date_of_birth
-                      }: TUpdateAgentRequest): Promise<CustomApiPostResponse<TAgent>> {
-        return apiRequest<TAgent>({
-            method: "PATCH",
-            data: {id, name, gender, phone, date_of_birth},
-            path: `agents/${id}/`,
             type: "PRIVATE"
         })
     },

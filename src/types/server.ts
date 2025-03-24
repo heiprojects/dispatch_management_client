@@ -84,20 +84,6 @@ export type TGetEventsResponse = {
     "results": TEvent[]
 }
 
-export type TUpdateAgentRequest = {
-    id: number,
-    name: string,
-    date_of_birth: string,
-    gender: number,
-    phone: string
-}
-
-export type TUpdatePatientRequest = {
-    id: number,
-    name: string,
-    date_of_birth: string,
-    location: string,
-}
 
 export type TCreateAgentRequest = {
     admin: number, // Admin ID

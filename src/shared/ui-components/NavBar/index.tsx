@@ -53,15 +53,8 @@ const Navbar = () => {
                             value={getNavigationStore().selectedTab.get()}
                             role="navigation"
                             onChange={(_, newValue) => {
-                                console.log("newValue", newValue, typeof newValue)
                                 getNavigationStore().setSelectedTab(newValue)
                             }}
-                            // sx={{
-                            //     '& .Mui-selected': {
-                            //         color: "white", // Change this to your desired color,
-                            //         textDecoration: "underline"
-                            //     },
-                            // }}
                         >
                             {NAVBAR_ENTRIES.map((entry) => {
                                 return (

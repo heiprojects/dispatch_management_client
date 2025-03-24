@@ -214,7 +214,6 @@ class EventsStore {
     }
 
     showEditEventModal = (row: TEvent) => {
-        console.log("row",row)
         runInAction(() => {
             this.setID(row.id)
             this.setEventTime(row.time)
@@ -240,7 +239,6 @@ class EventsStore {
             time: this.eventTime.get(),
             is_deleted: 0
         }
-        console.log("newEvent", newEvent)
         const result = await apiAdapter.createEvent(newEvent)
         const code = result.status ?? "ERROR"
         if (code === "SUCCESS") {

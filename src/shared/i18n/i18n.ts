@@ -44,10 +44,8 @@ export type TI18nKeys =
     | "CREATE_EVENT_MODAL_TITLE"
     | "UPDATE_EVENT_MODAL_TITLE"
     | "SHOW_EVENTS"
-    | "UPDATE_EVENT_BUTTON"
     | "CREATE_EVENT_BUTTON"
     | "UPDATE_PATIENT_MODAL_TITLE"
-    | "UPDATE_PATIENT_BUTTON"
     | "DELETE_PATIENT_BUTTON"
     | "DELETE_EVENT_BUTTON"
     | "SIGN_OUT_BUTTON"
@@ -134,9 +132,6 @@ const i18n: TI18n = {
         UPDATE_PATIENT_MODAL_TITLE: {
             ENG: "Update patients"
         },
-        UPDATE_PATIENT_BUTTON: {
-            ENG: "Update Patient"
-        },
         DELETE_PATIENT_BUTTON: {
             ENG: "Deactivate Patient"
         },
@@ -202,9 +197,6 @@ const i18n: TI18n = {
         },
         SHOW_EVENTS: {
             ENG: "Refresh Events"
-        },
-        UPDATE_EVENT_BUTTON: {
-            ENG: "Update Event"
         },
         DELETE_EVENT_BUTTON: {
             ENG: "Delete Event"
