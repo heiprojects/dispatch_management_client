@@ -27,7 +27,6 @@ const CustomTextInput = ComponentThemeWrapper<TCustomTextInputProps>((props) => 
             type={type}
             value={value}
             onChange={onChange}
-            defaultValue={""}
             inputProps={{maxLength}}
             error={error} // Use the error prop
             helperText={error ? helperText : ''} // Show helper text if there is an error
