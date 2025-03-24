@@ -11,6 +11,7 @@ interface CustomAutocompleteProps {
     queryString: string;
     setQueryString: (query: string) => void;
     setOptions: (options: { id: number, name: string }[]) => void;
+    shouldShowAddNewOption: boolean;
     onAddNewValuePressed: () => void
     label: TI18nKeys
 }
@@ -22,7 +23,9 @@ const CustomAutocomplete: React.FC<CustomAutocompleteProps> = ({
                                                                    queryString,
                                                                    setQueryString,
                                                                    setOptions,
-                                                                   onAddNewValuePressed,
+                                                                   shouldShowAddNewOption = false,
+                                                                   onAddNewValuePressed = () => {
+                                                                   },
                                                                    label
                                                                }) => {
     const handleInputChange = (_: React.ChangeEvent<object>, value: string) => {
@@ -42,7 +45,7 @@ const CustomAutocomplete: React.FC<CustomAutocompleteProps> = ({
     return (
         <Autocomplete
             disabled={!isEnabled}
-            options={[...options, 'Add New Option']}
+            options={shouldShowAddNewOption ? [...options, 'Add New Option'] : options}
             getOptionLabel={(option) => {
                 if (typeof option === "string") {
                     return option

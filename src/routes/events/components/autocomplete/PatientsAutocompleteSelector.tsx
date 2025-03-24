@@ -33,6 +33,7 @@ const PatientsAutocompleteSelector = ComponentThemeWrapper<{ isEnabled: boolean 
         queryString={queryString}
         setQueryString={setQueryString}
         setOptions={setOptions}
+        shouldShowAddNewOption={true}
         onAddNewValuePressed={onAddNewValuePressed}
     />
 })

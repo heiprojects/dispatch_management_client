@@ -1,5 +1,4 @@
 import getEventsStore from "../../../../stores/events";
-import getNavigationStore from "../../../../stores/navigation";
 import {ComponentThemeWrapper} from "../../../../shared/theme";
 import getChiefComplaintsStore from "../../../../stores/chiefComplaints";
 import CustomAutoComplete from "../../../../shared/ui-components/CustomAutoComplete";
@@ -15,10 +14,6 @@ const setOptions = (options: { id: number; name: string }[]) => {
     }
 }
 
-const onAddNewValuePressed = () => {
-    getNavigationStore().navigateTo('patients');
-}
-
 const ChiefComplaintsAutocompleteSelector = ComponentThemeWrapper<{isEnabled: boolean}>(({isEnabled}) => {
     const data = getChiefComplaintsStore().chiefComplaintsOptions.get();
     const isLoading = getChiefComplaintsStore().isAutoCompleteLoading.get();
@@ -31,8 +26,9 @@ const ChiefComplaintsAutocompleteSelector = ComponentThemeWrapper<{isEnabled: bo
         options={data}
         queryString={queryString}
         setQueryString={setQueryString}
+        shouldShowAddNewOption={false}
+        onAddNewValuePressed={() => {}}
         setOptions={setOptions}
-        onAddNewValuePressed={onAddNewValuePressed}
     />
 })
 export default ChiefComplaintsAutocompleteSelector
