@@ -214,8 +214,13 @@ class EventsStore {
     }
 
     showEditEventModal = (row: TEvent) => {
+        console.log("row",row)
         runInAction(() => {
             this.setID(row.id)
+            this.setEventTime(row.time)
+            this.setSelectedAgentsID(row.agents)
+            this.setSelectedPatientID(row.patient)
+            this.setSelectedChiefComplaintID(row.chief_complaint)
             this.setIsEditModalOpen(true)
         })
     }

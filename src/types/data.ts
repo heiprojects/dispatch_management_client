@@ -35,9 +35,9 @@ export type TEvent = {
     id: number
     time: string,
     admin: number,
-    patient: TPatient,
-    agents: TAgent[],
-    chief_complaint: TChiefComplaint,
+    patient: number,
+    agents: number[],
+    chief_complaint: number,
     is_deleted: boolean,
     created_at: string,
     updated_at: string,
