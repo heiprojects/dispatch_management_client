@@ -113,8 +113,8 @@ class ListsStore {
     getGenders = async () => {
         const result = await apiAdapter.getGenders()
         if (result.status === "SUCCESS") {
-            const stations = result.data?.results ?? []
-            const parsedGenders = stations.map((gender) => {
+            const genders = result.data?.results ?? []
+            const parsedGenders = genders.map((gender) => {
                     return {
                         id: gender.id ?? -1,
                         gender: gender.gender ?? "",

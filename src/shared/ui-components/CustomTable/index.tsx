@@ -20,7 +20,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import Link from '@mui/material/Link';
 import i18n from "../../i18n/i18n.ts";
 import {ITableColumn} from "../../../types/data.ts";
-import getListsStore from "../../../stores/lists";
 
 
 interface TWithIsActive {
@@ -71,9 +70,11 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                                                                       onDeactivateRow = () => {
                                                                       },
                                                                       isDeletable = false,
-                                                                      onDeleteRow = () => {},
-                                                                    onRowClick = () => {}
-}: CustomTableProps<T>) => {
+                                                                      onDeleteRow = () => {
+                                                                      },
+                                                                      onRowClick = () => {
+                                                                      }
+                                                                  }: CustomTableProps<T>) => {
     const paginatedData = data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
 
     return (
@@ -109,32 +110,16 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                                     <TableRow key={index} onClick={() => onRowClick(row)}>
                                         {columns.map((column) => {
                                                 const value = row[column.id]
-                                                const isValueNumber = typeof value === "number"
                                                 return <TableCell key={String(column.id)}>
                                                     {
                                                         column.type === 'link' ? (
-                                                                <Link href={String(row[column.id])} target="_blank"
-                                                                      rel="noopener noreferrer">
-                                                                    {String(row[column.id])}
-                                                                </Link>
-                                                            ) :
-                                                            column.type === "gender" && isValueNumber ?
-                                                                (
-                                                                    String(getListsStore().getGenderObject(value).gender)
-                                                                )
-                                                                    :
-                                                                    column.type === "role" && isValueNumber ?
-                                                                        (
-                                                                            String(getListsStore().getRoleObject(value).role)
-                                                                        )
-                                                                        :
-                                                                        column.type === "admin" && isValueNumber ?
-                                                                            (
-                                                                                String(getListsStore().getAdminObject(value).username)
-                                                                            )
-                                                                            : (
-                                                                                String(value)
-                                                                            )}
+                                                            <Link href={String(row[column.id])} target="_blank"
+                                                                  rel="noopener noreferrer">
+                                                                {String(row[column.id])}
+                                                            </Link>
+                                                        ) : (
+                                                            String(value)
+                                                        )}
                                                 </TableCell>
                                             }
                                         )}
