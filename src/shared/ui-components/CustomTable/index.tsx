@@ -1,3 +1,5 @@
+import './CustomTable.css'; // Import the CSS file
+
 import {
     Container,
     Box,
@@ -107,7 +109,7 @@ const CustomTable = observer(<T extends TWithIsActiveOrDeleted, >({
                         <TableBody>
                             {paginatedData.length > 0 ? (
                                 paginatedData.map((row, index) => (
-                                    <TableRow key={index} onClick={() => onRowClick(row)}>
+                                    <TableRow key={index} onClick={() => onRowClick(row)} className="table-row-hover">
                                         {columns.map((column) => {
                                                 const value = row[column.id]
                                                 return <TableCell key={String(column.id)}>

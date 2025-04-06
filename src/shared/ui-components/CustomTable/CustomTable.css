@@ -1,0 +1,8 @@
+.table-row-hover {
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.table-row-hover:hover {
+    background-color: #5ab0d1;
+}
