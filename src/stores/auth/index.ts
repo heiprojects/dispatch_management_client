@@ -98,9 +98,19 @@ class AuthStore {
         }
     }
 
-    signOut = async () => {
-        this.setIsSignedIn(false)
-        getNavigationStore().replacePage("")
+    logout = async () => {
+        this.setIsLoading(true)
+        try {
+            const result = await apiAdapter.logout();
+            if (result.status === "SUCCESS") {
+                this.setIsSignedIn(false)
+                this.setAdminID(-1)
+                getNavigationStore().replacePage("")
+            }
+            this.setIsLoading(false)
+        } catch (exception){
+            this.setIsLoading(false)
+        }
     }
 
     destroySession = () => {

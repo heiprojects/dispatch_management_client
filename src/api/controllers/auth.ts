@@ -21,5 +21,13 @@ export const authApiAdapter = {
             path: `api/auth-check/`,
             type: "PUBLIC"
         })
+    },
+    async logout(){
+        return apiRequest<TSignInResponse>({
+            method: "POST",
+            data: {},
+            path: `api/logout/`,
+            type: "PUBLIC"
+        })
     }
 }

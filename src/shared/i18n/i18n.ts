@@ -213,7 +213,7 @@ const i18n: TI18n = {
             ENG: "Create Event"
         },
         SIGN_OUT_BUTTON: {
-            ENG: "Sign Out"
+            ENG: "Log Out"
         },
         PATIENT_AUTOCOMPLETE: {
             ENG: "Select Patient"

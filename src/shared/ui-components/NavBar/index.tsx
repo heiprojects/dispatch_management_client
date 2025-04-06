@@ -36,7 +36,7 @@ const Navbar = () => {
                             variant="contained"
                             color="secondary"
                             onClick={async () => {
-                                await getAuthStore().signOut()
+                                await getAuthStore().logout()
                             }}
                         >
                             {i18n.get("SIGN_OUT_BUTTON")}
