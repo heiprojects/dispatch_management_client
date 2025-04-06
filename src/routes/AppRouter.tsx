@@ -7,12 +7,14 @@ import LoginRoute from "./login";
 import ItemsRoute from "./instruments";
 import React from "react";
 import getNavigationStore from "../stores/navigation";
+import getAuthStore from "../stores/auth";
 
 const AppRouter = () => {
     const navigator = useNavigate();
 
     React.useEffect(() => {
         getNavigationStore().setNavigator(navigator)
+        getAuthStore().checkIsLoggedIn()
     }, [])
 
     return <Routes>

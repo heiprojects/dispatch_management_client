@@ -10,10 +10,6 @@ import CustomPasswordInput from "../../shared/ui-components/CustomPasswordInput"
 import LoginButton from "./LoginButton.tsx";
 
 const Login: React.FC = observer(() => {
-    React.useEffect(() => {
-        getAuthStore().checkIsLoggedIn()
-    }, [])
-
     return (
         <Box sx={{display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 8}}>
             <Avatar sx={{m: 1, bgcolor: 'secondary.main'}}>

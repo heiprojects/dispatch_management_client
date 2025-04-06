@@ -1,29 +1,25 @@
 import memoize from "lodash/memoize";
-import {observable, runInAction} from "mobx";
+import {computed, observable, runInAction} from "mobx";
 import getNavigationStore from "../navigation";
 import apiAdapter from "../../api";
 import getListsStore from "../lists";
 
 class AuthStore {
     admin_id = observable.box<number>(-1)
-    isSignedIn = observable.box<boolean>(false)
 
     username = observable.box<string>("");
     password = observable.box<string>("");
-    shouldShowPassword = observable.box<boolean>(false)
     isLoading = observable.box<boolean>(false)
     errorMessage = observable.box<string>("")
+
+    isLoggedIn = computed(() => {
+        return this.admin_id.get() !== -1
+    })
 
 
     setAdminID = (adminID: number) => {
         runInAction(() => {
             this.admin_id.set(adminID)
-        })
-    }
-
-    setIsSignedIn = (isSignedIn: boolean) => {
-        runInAction(() => {
-            this.isSignedIn.set(isSignedIn)
         })
     }
 
@@ -45,11 +41,6 @@ class AuthStore {
         })
     }
 
-    setShowPassword = (showPassword: boolean) => {
-        runInAction(() => {
-            this.shouldShowPassword.set(showPassword);
-        })
-    }
 
     setErrorMessage = (errorMessage: string) => {
         runInAction(() => {
@@ -62,14 +53,15 @@ class AuthStore {
         try {
             const result = await apiAdapter.checkIsLoggedIn();
             if (result.status === "SUCCESS") {
-                const adminID = result.data?.user_id ?? -1
+                const adminID = result.data?.id ?? -1
                 this.setAdminID(adminID)
                 getNavigationStore().replacePage("events")
-                this.setIsSignedIn(true)
                 await getListsStore().initLists()
+            }else {
+                this.destroySession()
             }
             this.setIsLoading(false)
-        } catch (exception){
+        } catch (exception) {
             this.setIsLoading(false)
         }
     }
@@ -86,7 +78,6 @@ class AuthStore {
                 const adminID = result.data?.user_id ?? -1
                 this.setAdminID(adminID)
                 getNavigationStore().replacePage("events")
-                this.setIsSignedIn(true)
                 await getListsStore().initLists()
             } else {
                 this.setErrorMessage("Username or Password incorrect")
@@ -103,12 +94,11 @@ class AuthStore {
         try {
             const result = await apiAdapter.logout();
             if (result.status === "SUCCESS") {
-                this.setIsSignedIn(false)
                 this.setAdminID(-1)
                 getNavigationStore().replacePage("")
             }
             this.setIsLoading(false)
-        } catch (exception){
+        } catch (exception) {
             this.setIsLoading(false)
         }
     }
@@ -116,7 +106,6 @@ class AuthStore {
     destroySession = () => {
         getNavigationStore().replacePage("")
         this.setAdminID(-1)
-        this.setIsSignedIn(false)
     }
 }
 

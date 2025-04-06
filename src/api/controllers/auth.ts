@@ -1,4 +1,4 @@
-import {TSignInResponse} from "../../types/server.ts";
+import {TCheckLoggedInResponse, TSignInResponse} from "../../types/server.ts";
 import {apiRequest, CustomApiPostResponse} from "../utils/fetch.ts";
 
 
@@ -15,7 +15,7 @@ export const authApiAdapter = {
         })
     },
     async checkIsLoggedIn(){
-        return apiRequest<TSignInResponse>({
+        return apiRequest<TCheckLoggedInResponse>({
             method: "GET",
             data: {},
             path: `api/auth-check/`,

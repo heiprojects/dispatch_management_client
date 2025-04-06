@@ -34,6 +34,10 @@ export type TSignInResponse = {
     user_id: number
 }
 
+export type TCheckLoggedInResponse = {
+    id: number
+}
+
 export type TCreateEventRequest = {
     time:string,
     is_deleted: number,

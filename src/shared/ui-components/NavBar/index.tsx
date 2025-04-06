@@ -1,19 +1,21 @@
-import {AppBar, Toolbar, Typography, Tabs, Tab, Box, Button} from '@mui/material';
+import {AppBar, Toolbar, Typography, Tabs, Tab, Box} from '@mui/material';
 import {styled} from '@mui/system';
 import {NAVBAR_ENTRIES} from "../../../constants/navigation.ts";
 import {Link, useLocation} from 'react-router-dom';
 import i18n from "../../i18n/i18n.ts";
 import getNavigationStore from "../../../stores/navigation";
-import getAuthStore from "../../../stores/auth";
+import {observer} from "mobx-react-lite";
+import LogoutButton from "./LogoutButton.tsx";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 //@ts-ignore
 const Offset = styled('div')(({theme}) => theme.mixins.toolbar);
 
-const Navbar = () => {
+const Navbar = observer(() => {
 
     const location = useLocation()
     const isInLoginPage = location.pathname === "/"
+
 
     return (
         <>
@@ -32,15 +34,7 @@ const Navbar = () => {
                         justifyContent: 'flex-end',
                         alignItems: 'center'
                     }}>
-                        {getAuthStore().isSignedIn.get() ? <Button
-                            variant="contained"
-                            color="secondary"
-                            onClick={async () => {
-                                await getAuthStore().logout()
-                            }}
-                        >
-                            {i18n.get("SIGN_OUT_BUTTON")}
-                        </Button> : null}
+                        <LogoutButton />
                     </Box>
                 </Box>
 
@@ -71,6 +65,6 @@ const Navbar = () => {
             <Offset/>
         </>
     );
-};
+});
 
 export default Navbar;
