@@ -1,11 +1,25 @@
 import {TSignInResponse} from "../../types/server.ts";
+import {apiRequest, CustomApiPostResponse} from "../utils/fetch.ts";
 
 
 export const authApiAdapter = {
-    async signIn({email, password}: { email: string, password: string }): Promise<TSignInResponse> {
-        console.log("email", email, "password", password)
-        return {
-            data: {admin_id: 1, token: "TOKEN"}, status: "SUCCESS"
-        }
+    async login({username, password}: {
+        username: string,
+        password: string
+    }): Promise<CustomApiPostResponse<TSignInResponse>> {
+        return apiRequest<TSignInResponse>({
+            method: "POST",
+            data: {username, password},
+            path: `api/token/`,
+            type: "PUBLIC"
+        })
+    },
+    async checkIsLoggedIn(){
+        return apiRequest<TSignInResponse>({
+            method: "GET",
+            data: {},
+            path: `api/auth-check/`,
+            type: "PUBLIC"
+        })
     }
 }

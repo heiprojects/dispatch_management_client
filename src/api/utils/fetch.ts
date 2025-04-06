@@ -1,4 +1,5 @@
-import axios from 'axios';
+import axios, {AxiosError} from 'axios';
+import getAuthStore from "../../stores/auth";
 
 export type CustomError = {
     errorCode: string;
@@ -37,11 +38,12 @@ export const apiRequest = async <T>({
             url: `/api/${path}`,
             method,
             headers,
-            data
+            data,
+            withCredentials: true
         });
 
         const serverData = response.data ?? {} as T;
-        const serverStatusCodeDefined = response.status ?? 404;
+        const serverStatusCodeDefined = response.status ?? 200;
         const serverStatus = serverStatusCodeDefined >= 200 && serverStatusCodeDefined < 300 ? 'SUCCESS' : 'ERROR';
         const errorCode = '';
         const errorMessage = '';
@@ -56,8 +58,14 @@ export const apiRequest = async <T>({
                 errorCode
             }
         };
-    } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
+    } catch (error) {
+        const parsedError = <AxiosError><unknown>error
+        const serverStatusCodeDefined = parsedError?.response?.status ?? 404;
+        if (serverStatusCodeDefined === 401) {
+            getAuthStore().destroySession();
+        }
+
+        const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred';
         return {
             data: undefined,
             status: 'ERROR',

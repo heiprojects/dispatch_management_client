@@ -7,14 +7,12 @@ import LoginRoute from "./login";
 import ItemsRoute from "./instruments";
 import React from "react";
 import getNavigationStore from "../stores/navigation";
-import getListsStore from "../stores/lists";
 
 const AppRouter = () => {
     const navigator = useNavigate();
 
     React.useEffect(() => {
         getNavigationStore().setNavigator(navigator)
-        getListsStore().initLists()
     }, [])
 
     return <Routes>

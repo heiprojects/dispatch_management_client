@@ -1,10 +1,4 @@
-import {TAdmin, TAgent, TChiefComplaint, TEvent, TGenderObject, TInstrument, TPatient, TRoleObject} from "./data"
-
-
-export type TApiResponse<T> = {
-    data: T,
-    status: "ERROR" | "SUCCESS"
-}
+import {TAgent, TEvent, TGenderObject, TInstrument, TPatient} from "./data"
 
 export type TGetAgentsResponse = {
     "count": number,
@@ -28,28 +22,6 @@ export type TGetGendersResponse = {
 }
 
 
-export type TGeRolesResponse = {
-    "count": number,
-    "next": number,
-    "previous": number,
-    "results": TRoleObject[]
-}
-
-
-export type TGetChiefComplaintsResponse = {
-    "count": number,
-    "next": number,
-    "previous": number,
-    "results": TChiefComplaint[]
-}
-
-export type TGetAdminsResponse = {
-    "count": number,
-    "next": number,
-    "previous": number,
-    "results": TAdmin[]
-}
-
 export type TGetInstrumentsResponse = {
     "count": number,
     "next": string,
@@ -58,15 +30,9 @@ export type TGetInstrumentsResponse = {
 }
 
 
-export type TCreateAgentResponse = TApiResponse<{
-    agentID: number
-}>
-
-
-export type TSignInResponse = TApiResponse<{
-    token: string
-    admin_id: number
-}>
+export type TSignInResponse = {
+    user_id: number
+}
 
 export type TCreateEventRequest = {
     time:string,

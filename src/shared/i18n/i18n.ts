@@ -53,6 +53,8 @@ export type TI18nKeys =
     | "CHIEF_COMPLAINTS_AUTOCOMPLETE"
     | "COUNTRY_CODE_LABEL"
     | "AGENT_AUTOCOMPLETE"
+    | "USERNAME"
+    | "PASSWORD"
 
 export type TI18nData = {
     ENG: string;
@@ -68,6 +70,12 @@ export type TI18n = {
 const i18n: TI18n = {
     language: observable.box<TLanguage>("ENG"),
     LANGUAGES: {
+        USERNAME: {
+            ENG: "Username"
+        },
+        PASSWORD: {
+            ENG: "Password"
+        },
         PROJECT_TITLE: {
             ENG: "Dispatch System",
         },
